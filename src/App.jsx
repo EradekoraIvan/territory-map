@@ -35,6 +35,14 @@ export default function App() {
 
   const myTerritories = territories.filter((t) => t.status === 'mine');
 
+  const handleNextTerritory = () => {
+    if (!selectedTerritory || myTerritories.length <= 1) return;
+    const currentIndex = myTerritories.findIndex((t) => t.id === selectedTerritory.id);
+    const nextIndex = (currentIndex + 1) % myTerritories.length;
+    const next = myTerritories[nextIndex];
+    setSelectedTerritory({ ...next, name: next.title || next.name, district: next.areaName || next.district });
+  };
+
   const handleRequest = (id) => {
     setRequestSent((prev) => ({ ...prev, [id]: true }));
   };
@@ -112,6 +120,8 @@ export default function App() {
           onRequest={handleRequest}
           onReturnTerritory={handleReturnTerritory}
           requestSent={!!requestSent[selectedTerritory.id]}
+          myCount={myTerritories.length}
+          onSwitchTerritory={handleNextTerritory}
         />
       )}
       {isHelpOpen && <HelpModal isOpen={isHelpOpen} onClose={handleCloseHelp} />}

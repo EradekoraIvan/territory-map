@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { ChevronUp, ChevronDown, CheckCircle2 } from 'lucide-react';
+import { ChevronUp, CheckCircle2 } from 'lucide-react';
 
 export default function BottomSheet({ myTerritories = [], isCollapsed, onToggle, onSelectTerritory }) {
   const touchStartY = useRef(0);
@@ -66,8 +66,8 @@ export default function BottomSheet({ myTerritories = [], isCollapsed, onToggle,
               {myTerritories.length}
             </span>
           </div>
-          <div style={{ transition: 'transform 0.3s cubic-bezier(0.22, 1, 0.36, 1)', transform: isCollapsed ? 'rotate(0deg)' : 'rotate(180deg)', display: 'flex', alignItems: 'center', color: '#64748b' }}>
-            {isCollapsed ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
+          <div style={{ transform: isCollapsed ? 'rotate(0deg)' : 'rotate(180deg)', transition: 'transform 0.3s ease', display: 'flex', alignItems: 'center', color: '#64748b' }}>
+            <ChevronUp size={20} />
           </div>
         </div>
       </div>

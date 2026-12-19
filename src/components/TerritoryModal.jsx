@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, Plus, Trash2, AlertTriangle, Users, ChevronDown, ChevronUp } from 'lucide-react';
+import { Plus, Trash2, AlertTriangle, Users, ArrowLeftRight } from 'lucide-react';
 const EMPLOYEES_POOL = [
   'Марина Шевченко',
   'Сергей Бондаренко',
@@ -10,7 +10,7 @@ const EMPLOYEES_POOL = [
   'Игорь Ткаченко',
   'Наталья Савченко',
 ];
-export default function TerritoryModal({ territory, onClose, onRequest, requestSent, initialMinimized = false, onReturnTerritory }) {
+export default function TerritoryModal({ territory, onClose, onRequest, requestSent, initialMinimized = false, onReturnTerritory, myCount = 0, onSwitchTerritory }) {
   if (!territory) return null;
   const isMine = territory.status === 'mine';
   const isFreeOrStale = territory.status === 'free' || territory.status === 'stale';
@@ -18,24 +18,46 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
   const districtOnly = (territory.district || '').split('/')[0].trim();
   const [isMinimized, setIsMinimized] = useState(initialMinimized);
   const [confirmReturn, setConfirmReturn] = useState(false);
+  
+  const [notesByTerritory, setNotesByTerritory] = useState({});
+  const [partnersByTerritory, setPartnersByTerritory] = useState({});
+
+  const territoryId = territory.id;
+  const notes = notesByTerritory[territoryId] || [];
+  const setNotes = (newNotes) => {
+    setNotesByTerritory(prev => ({
+      ...prev,
+      [territoryId]: typeof newNotes === 'function' ? newNotes(prev[territoryId] || []) : newNotes
+    }));
+  };
+
+  const partners = partnersByTerritory[territoryId] || [];
+  const setPartners = (newPartners) => {
+    setPartnersByTerritory(prev => ({
+      ...prev,
+      [territoryId]: typeof newPartners === 'function' ? newPartners(prev[territoryId] || []) : newPartners
+    }));
+  };
+
   useEffect(() => {
     setIsMinimized(initialMinimized);
     setConfirmReturn(false);
-  }, [territory?.id, initialMinimized]);
+  }, [territoryId, initialMinimized]);
+
   const [activeTab, setActiveTab] = useState(null);
-  const [notes, setNotes] = useState([]);
   const [refusals, setRefusals] = useState(territory.refusals || []);
   const [refAddress, setRefAddress] = useState('');
   const [refNote, setRefNote] = useState('');
   const [refDate, setRefDate] = useState(new Date().toISOString().slice(0, 10));
-  const [partners, setPartners] = useState([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [touchStartY, setTouchStartY] = useState(null);
   const handleTouchStart = (e) => setTouchStartY(e.touches[0].clientY);
   const handleSwipeDown = (e) => {
     if (touchStartY === null) return;
     const diff = e.changedTouches[0].clientY - touchStartY;
-    if (diff > 45) setIsMinimized(true);
+    if (diff > 45) {
+      onClose();
+    }
     setTouchStartY(null);
   };
   const handleSwipeUp = (e) => {
@@ -130,19 +152,11 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
               {districtOnly && !isMinimized && <div style={{ fontSize: '13px', color: '#475569', marginTop: '2px' }}>Район: {districtOnly}</div>}
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <button 
-                onClick={(e) => { 
-                  e.stopPropagation(); 
-                  setIsMinimized(!isMinimized); 
-                }} 
-                title={isMinimized ? "Развернуть" : "Свернуть вниз"} 
-                style={{ background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: '50%', width: '32px', height: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: '#2563eb' }}
-              >
-                <ChevronDown size={18} style={{ transform: isMinimized ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 0.3s ease' }} />
-              </button>
-              <button onClick={(e) => { e.stopPropagation(); onClose(); }} title="Закрыть" style={{ background: '#f1f5f9', border: 'none', borderRadius: '50%', width: '32px', height: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: '#475569' }}>
-                <X size={16} />
-              </button>
+              {isMine && myCount > 1 && (
+                <button type="button" onClick={onSwitchTerritory} title="Следующий мой участок" style={{ background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: '50%', width: '34px', height: '34px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: '#2563eb', flexShrink: 0 }}>
+                  <ArrowLeftRight size={17} />
+                </button>
+              )}
             </div>
           </div>
         </div>
@@ -150,7 +164,7 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
           <div style={{ display: 'flex', flexDirection: 'column', flex: 1, overflow: 'hidden' }}>
         {isClosed && (
           <div style={{ marginTop: '12px', padding: '12px', background: '#fef2f2', borderRadius: '10px', color: '#991b1b', fontSize: '14px' }}>
-            {territory.status === 'occupied' ? `🔒 Участок занят другим сотрудником до ${territory.until || '15.03.2027'}.` : `⏳ Участок на обязательном отдыхе (6 мес.) до ${territory.until || '10.05.2027'}.`}
+            {territory.status === 'occupied' ? `🔒 Участок занят до ${territory.until || '15.03.2027'}.` : `⏳ Участок на обязательном отдыхе (6 мес.) до ${territory.until || '10.05.2027'}.`}
           </div>
         )}
         {isFreeOrStale && (
@@ -159,7 +173,7 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
               Участок свободен. После подтверждения руководителя вам откроются заметки и история «грубых отказов».
             </div>
             <button onClick={() => onRequest && onRequest(territory.id)} disabled={requestSent} style={{ width: '100%', padding: '13px', borderRadius: '10px', border: 'none', background: requestSent ? '#94a3b8' : '#2563eb', color: '#fff', fontWeight: '700', fontSize: '14.5px', cursor: requestSent ? 'default' : 'pointer' }}>
-              {requestSent ? '⏳ Запрос отправлен руководителю' : 'Запросить участок'}
+              {requestSent ? '⏳ Запрос отправлен' : 'Запросить участок'}
             </button>
           </div>
         )}
