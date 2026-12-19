@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { Plus, Trash2, AlertTriangle, Users, ArrowLeftRight } from 'lucide-react';
-import { Plus, Trash2, AlertTriangle, Users, ArrowLeftRight, ChevronDown } from 'lucide-react';
 const EMPLOYEES_POOL = [
   'Марина Шевченко',
   'Сергей Бондаренко',
@@ -22,7 +21,6 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
   
   const [notesByTerritory, setNotesByTerritory] = useState({});
   const [partnersByTerritory, setPartnersByTerritory] = useState({});
-  const [expandedNoteId, setExpandedNoteId] = useState(null);
 
   const territoryId = territory.id;
   const notes = notesByTerritory[territoryId] || [];
@@ -45,7 +43,6 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
     setIsMinimized(initialMinimized);
     setConfirmReturn(false);
     setActiveTab(null);
-    setExpandedNoteId(null);
   }, [territoryId, initialMinimized]);
 
   const [activeTab, setActiveTab] = useState(null);
@@ -115,11 +112,7 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
       }}
     >
       <div 
-        onClick={(e) => { 
-          e.stopPropagation(); 
-          if (activeTab && !isMinimized) setActiveTab(null); 
-          if (expandedNoteId && !isMinimized) setExpandedNoteId(null);
-        }} 
+        onClick={(e) => { e.stopPropagation(); if (activeTab && !isMinimized) setActiveTab(null); }} 
         onTouchStart={handleTouchStart}
         onTouchEnd={isMinimized ? handleSwipeUp : handleSwipeDown}
         onClickCapture={() => {
@@ -210,94 +203,20 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
                   <div style={{ fontSize: '13.5px', fontWeight: '700', color: '#1e293b', marginBottom: '8px' }}>Личные заметки</div>
                   {notes.length > 0 && (
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', marginBottom: '8px' }}>
-                      {notes.map((n) => {
-                        const isExpanded = expandedNoteId === n.id || n.text.trim() === '';
-                        return (
-                          <div key={n.id} onClick={(e) => e.stopPropagation()} style={{ display: 'flex', alignItems: isExpanded ? 'flex-start' : 'center', gap: '6px' }}>
-                            {isExpanded ? (
-                              <>
-                                <textarea
-                                  autoFocus
-                                  onFocus={handleInputFocus}
-                                  placeholder="Введите заметку..."
-                                  value={n.text}
-                                  onChange={(e) => setNotes(notes.map((item) => (item.id === n.id ? { ...item, text: e.target.value } : item)))}
-                                  style={{ flex: 1, boxSizing: 'border-box', padding: '9px 10px', background: '#fff', borderRadius: '8px', fontSize: '13.5px', border: '1px solid #cbd5e1', resize: 'vertical', minHeight: '60px', fontFamily: 'inherit' }}
-                                />
-                                <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', flexShrink: 0 }}>
-                                  <button
-                                    type="button"
-                                    disabled={n.text.trim().length === 0}
-                                    onClick={() => setExpandedNoteId(null)}
-                                    title="Свернуть заметку"
-                                    style={{
-                                      width: '34px', height: '34px', borderRadius: '8px', border: '1px solid #cbd5e1',
-                                      background: n.text.trim().length > 0 ? '#f8fafc' : '#f1f5f9',
-                                      color: n.text.trim().length > 0 ? '#334155' : '#94a3b8',
-                                      display: 'flex', alignItems: 'center', justifyContent: 'center',
-                                      cursor: n.text.trim().length > 0 ? 'pointer' : 'not-allowed'
-                                    }}
-                                  >
-                                    <ChevronDown size={15} style={{ transform: 'rotate(180deg)' }} />
-                                  </button>
-                                  <button
-                                    type="button"
-                                    onClick={() => setNotes(notes.filter((item) => item.id !== n.id))}
-                                    title="Удалить заметку"
-                                    style={{
-                                      width: '34px', height: '34px', borderRadius: '8px', border: '1px solid #fecdd3',
-                                      background: '#fff1f2', color: '#e11d48',
-                                      display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer'
-                                    }}
-                                  >
-                                    <Trash2 size={15} />
-                                  </button>
-                                </div>
-                              </>
-                            ) : (
-                              <div
-                                onClick={() => setExpandedNoteId(n.id)}
-                                style={{
-                                  flex: 1, boxSizing: 'border-box', padding: '9px 10px', background: '#fff',
-                                  borderRadius: '8px', fontSize: '13.5px', border: '1px solid #cbd5e1',
-                                  display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-                                  gap: '8px', cursor: 'pointer', overflow: 'hidden'
-                                }}
-                              >
-                                <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', flex: 1, color: '#0f172a' }}>
-                                  {n.text}
-                                </span>
-                                <div style={{ display: 'flex', alignItems: 'center', gap: '4px', flexShrink: 0 }} onClick={(e) => e.stopPropagation()}>
-                                  <button
-                                    type="button"
-                                    onClick={() => setExpandedNoteId(n.id)}
-                                    title="Развернуть заметку"
-                                    style={{
-                                      width: '30px', height: '30px', borderRadius: '6px', border: '1px solid #cbd5e1',
-                                      background: '#f8fafc', color: '#334155',
-                                      display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer'
-                                    }}
-                                  >
-                                    <ChevronDown size={15} />
-                                  </button>
-                                  <button
-                                    type="button"
-                                    onClick={() => setNotes(notes.filter((item) => item.id !== n.id))}
-                                    title="Удалить заметку"
-                                    style={{
-                                      width: '30px', height: '30px', borderRadius: '6px', border: '1px solid #fecdd3',
-                                      background: '#fff1f2', color: '#e11d48',
-                                      display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer'
-                                    }}
-                                  >
-                                    <Trash2 size={15} />
-                                  </button>
-                                </div>
-                              </div>
-                            )}
-                          </div>
-                        );
-                      })}
+                      {notes.map((n) => (
+                        <div key={n.id} style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                          <input
+                            type="text"
+                            autoFocus
+                            onFocus={handleInputFocus}
+                            placeholder="Введите заметку..."
+                            value={n.text}
+                            onChange={(e) => setNotes(notes.map((item) => (item.id === n.id ? { ...item, text: e.target.value } : item)))}
+                            style={{ flex: 1, boxSizing: 'border-box', padding: '9px 10px', background: '#fff', borderRadius: '8px', fontSize: '13.5px', border: '1px solid #cbd5e1' }}
+                          />
+                          <button type="button" onClick={() => setNotes(notes.filter((item) => item.id !== n.id))} title="Удалить заметку" style={{ flexShrink: 0, width: '34px', height: '34px', borderRadius: '8px', border: '1px solid #fecdd3', background: '#fff1f2', color: '#e11d48', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}><Trash2 size={15} /></button>
+                        </div>
+                      ))}
                     </div>
                   )}
                   {(() => {
@@ -306,11 +225,7 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
                       <button
                         type="button"
                         disabled={!canAddNote}
-                        onClick={() => {
-                          const newId = Date.now();
-                          setNotes([...notes, { id: newId, text: '' }]);
-                          setExpandedNoteId(newId);
-                        }}
+                        onClick={() => setNotes([...notes, { id: Date.now(), text: '' }])}
                         style={{ width: '100%', padding: '9px', borderRadius: '8px', border: 'none', background: canAddNote ? '#16a34a' : '#cbd5e1', color: '#fff', fontWeight: '600', fontSize: '13.5px', cursor: canAddNote ? 'pointer' : 'not-allowed' }}
                       >
                         + Добавить заметку
