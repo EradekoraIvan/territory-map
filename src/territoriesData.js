@@ -5,9 +5,9 @@ export const INITIAL_TERRITORIES = [
   {
     id: 101,
     title: 'Участок №101',
-    status: 'free',
-    color: '#2563eb',
-    fillColor: '#3b82f6',
+    status: 'mine',
+    color: '#16a34a',
+    fillColor: '#22c55e',
     polygon: [
       [48.4715, 35.0305],
       [48.4735, 35.0380],
@@ -16,7 +16,8 @@ export const INITIAL_TERRITORIES = [
     ],
     areaName: 'пр. Дмитрия Яворницкого (северная сторона)',
     lastVisit: '10.01.2027',
-    addresses: 140
+    addresses: 140,
+    assignedUntil: '15.06.2027'
   },
   {
     id: 102,

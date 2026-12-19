@@ -10,15 +10,17 @@ const EMPLOYEES_POOL = [
   'Игорь Ткаченко',
   'Наталья Савченко',
 ];
-export default function TerritoryModal({ territory, onClose, onRequest, requestSent, initialMinimized = false }) {
+export default function TerritoryModal({ territory, onClose, onRequest, requestSent, initialMinimized = false, onReturnTerritory }) {
   if (!territory) return null;
   const isMine = territory.status === 'mine';
   const isFreeOrStale = territory.status === 'free' || territory.status === 'stale';
   const isClosed = territory.status === 'occupied' || territory.status === 'resting';
   const districtOnly = (territory.district || '').split('/')[0].trim();
   const [isMinimized, setIsMinimized] = useState(initialMinimized);
+  const [confirmReturn, setConfirmReturn] = useState(false);
   useEffect(() => {
     setIsMinimized(initialMinimized);
+    setConfirmReturn(false);
   }, [territory?.id, initialMinimized]);
   const [activeTab, setActiveTab] = useState(null);
   const [notes, setNotes] = useState([]);
@@ -212,6 +214,39 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
                     );
                   })()}
                 </div>
+              )}
+              {activeTab === null && (
+                !confirmReturn ? (
+                  <button
+                    type="button"
+                    onClick={() => setConfirmReturn(true)}
+                    style={{ width: '100%', padding: '10px', borderRadius: '10px', border: '1px solid #cbd5e1', background: '#ffffff', color: '#334155', fontWeight: '700', fontSize: '13.5px', cursor: 'pointer' }}
+                  >
+                    ✅ Сдать участок
+                  </button>
+                ) : (
+                  <div style={{ padding: '12px', background: '#f8fafc', borderRadius: '10px', border: '1px solid #cbd5e1', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                    <div style={{ fontSize: '13.5px', color: '#334155', fontWeight: '500', lineHeight: '1.4' }}>
+                      Сдать участок? Личные заметки и группа будут очищены, а участок уйдёт на обязательный отдых на 6 мес. (грубые отказы сохранятся).
+                    </div>
+                    <div style={{ display: 'flex', gap: '8px' }}>
+                      <button
+                        type="button"
+                        onClick={() => setConfirmReturn(false)}
+                        style={{ flex: 1, padding: '9px', borderRadius: '8px', border: '1px solid #cbd5e1', background: '#ffffff', color: '#334155', fontWeight: '600', fontSize: '13.5px', cursor: 'pointer' }}
+                      >
+                        Отмена
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => { setNotes([]); setPartners([]); setConfirmReturn(false); onReturnTerritory && onReturnTerritory(territory.id); }}
+                        style={{ flex: 1, padding: '9px', borderRadius: '8px', border: 'none', background: '#16a34a', color: '#ffffff', fontWeight: '600', fontSize: '13.5px', cursor: 'pointer' }}
+                      >
+                        Да, сдать
+                      </button>
+                    </div>
+                  </div>
+                )
               )}
               {activeTab === 'refusal' && (
                 <div onClick={(e) => e.stopPropagation()} style={{ padding: '10px', background: '#fff1f2', borderRadius: '10px', border: '1px solid #fecdd3' }}>

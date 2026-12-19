@@ -11,9 +11,8 @@ import './App.css';
 
 export default function App() {
   const [session, setSession] = useState(() => getStoredSession());
-  const [territories] = useState(INITIAL_TERRITORIES);
+  const [territories, setTerritories] = useState(INITIAL_TERRITORIES);
   const [selectedTerritory, setSelectedTerritory] = useState(null);
-  const [initialMinimized, setInitialMinimized] = useState(false);
   const [isHelpOpen, setIsHelpOpen] = useState(false);
   const [isCollapsed, setIsCollapsed] = useState(true);
   const [requestSent, setRequestSent] = useState({});
@@ -22,13 +21,6 @@ export default function App() {
     if (session && session.token) {
       const seen = localStorage.getItem('rules_seen');
       if (!seen) setIsHelpOpen(true);
-
-      const myT = territories.filter((t) => t.status === 'mine');
-      if (!selectedTerritory && myT.length > 0) {
-        const first = myT[0];
-        setSelectedTerritory({ ...first, name: first.title || first.name, district: first.areaName || first.district });
-        setInitialMinimized(true);
-      }
     }
   }, [session]);
 
@@ -45,6 +37,17 @@ export default function App() {
 
   const handleRequest = (id) => {
     setRequestSent((prev) => ({ ...prev, [id]: true }));
+  };
+
+  const handleReturnTerritory = (id) => {
+    setTerritories((prev) =>
+      prev.map((t) =>
+        t.id === id
+          ? { ...t, status: 'resting', until: '6 мес. отдыха', notes: [], partners: [] }
+          : t
+      )
+    );
+    setSelectedTerritory(null);
   };
 
   return (
@@ -90,7 +93,6 @@ export default function App() {
                   <div style={{ fontSize: '12px', color: '#475569', marginTop: '2px' }}>{t.areaName || t.district}</div>
                   <button
                     onClick={() => {
-                      setInitialMinimized(false);
                       setSelectedTerritory({ ...t, name: t.title || t.name, district: t.areaName || t.district });
                     }}
                     style={{ marginTop: '8px', width: '100%', padding: '6px 10px', background: '#2563eb', color: '#fff', border: 'none', borderRadius: '6px', cursor: 'pointer', fontSize: '12px', fontWeight: '600' }}
@@ -106,22 +108,23 @@ export default function App() {
       {selectedTerritory && (
         <TerritoryModal
           territory={selectedTerritory}
-          initialMinimized={initialMinimized}
           onClose={() => setSelectedTerritory(null)}
           onRequest={handleRequest}
+          onReturnTerritory={handleReturnTerritory}
           requestSent={!!requestSent[selectedTerritory.id]}
         />
       )}
       {isHelpOpen && <HelpModal isOpen={isHelpOpen} onClose={handleCloseHelp} />}
-      <BottomSheet
-        myTerritories={myTerritories}
-        isCollapsed={isCollapsed}
-        onToggle={() => setIsCollapsed(!isCollapsed)}
-        onSelectTerritory={(t) => {
-          setInitialMinimized(false);
-          setSelectedTerritory({ ...t, name: t.title || t.name, district: t.areaName || t.district });
-        }}
-      />
+      {!selectedTerritory && (
+        <BottomSheet
+          myTerritories={myTerritories}
+          isCollapsed={isCollapsed}
+          onToggle={() => setIsCollapsed(!isCollapsed)}
+          onSelectTerritory={(t) => {
+            setSelectedTerritory({ ...t, name: t.title || t.name, district: t.areaName || t.district });
+          }}
+        />
+      )}
     </div>
   );
 }
