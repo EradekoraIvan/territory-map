@@ -183,26 +183,34 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
                   {notes.length > 0 && (
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', marginBottom: '8px' }}>
                       {notes.map((n) => (
-                        <input
-                          key={n.id}
-                          type="text"
-                          autoFocus
-                          onFocus={handleInputFocus}
-                          placeholder="Введите заметку..."
-                          value={n.text}
-                          onChange={(e) => setNotes(notes.map((item) => (item.id === n.id ? { ...item, text: e.target.value } : item)))}
-                          style={{ width: '100%', boxSizing: 'border-box', padding: '9px 10px', background: '#fff', borderRadius: '8px', fontSize: '13.5px', border: '1px solid #cbd5e1' }}
-                        />
+                        <div key={n.id} style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                          <input
+                            type="text"
+                            autoFocus
+                            onFocus={handleInputFocus}
+                            placeholder="Введите заметку..."
+                            value={n.text}
+                            onChange={(e) => setNotes(notes.map((item) => (item.id === n.id ? { ...item, text: e.target.value } : item)))}
+                            style={{ flex: 1, boxSizing: 'border-box', padding: '9px 10px', background: '#fff', borderRadius: '8px', fontSize: '13.5px', border: '1px solid #cbd5e1' }}
+                          />
+                          <button type="button" onClick={() => setNotes(notes.filter((item) => item.id !== n.id))} title="Удалить заметку" style={{ flexShrink: 0, width: '34px', height: '34px', borderRadius: '8px', border: '1px solid #fecdd3', background: '#fff1f2', color: '#e11d48', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}><Trash2 size={15} /></button>
+                        </div>
                       ))}
                     </div>
                   )}
-                  <button
-                    type="button"
-                    onClick={() => setNotes([...notes, { id: Date.now(), text: '' }])}
-                    style={{ width: '100%', padding: '9px', borderRadius: '8px', border: 'none', background: '#16a34a', color: '#fff', fontWeight: '600', fontSize: '13.5px', cursor: 'pointer' }}
-                  >
-                    + Добавить заметку
-                  </button>
+                  {(() => {
+                    const canAddNote = notes.length === 0 || notes[notes.length - 1].text.trim().length > 0;
+                    return (
+                      <button
+                        type="button"
+                        disabled={!canAddNote}
+                        onClick={() => setNotes([...notes, { id: Date.now(), text: '' }])}
+                        style={{ width: '100%', padding: '9px', borderRadius: '8px', border: 'none', background: canAddNote ? '#16a34a' : '#cbd5e1', color: '#fff', fontWeight: '600', fontSize: '13.5px', cursor: canAddNote ? 'pointer' : 'not-allowed' }}
+                      >
+                        + Добавить заметку
+                      </button>
+                    );
+                  })()}
                 </div>
               )}
               {activeTab === 'refusal' && (
