@@ -42,10 +42,12 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
   useEffect(() => {
     setIsMinimized(initialMinimized);
     setConfirmReturn(false);
+    setActiveTab(null);
   }, [territoryId, initialMinimized]);
 
   const [activeTab, setActiveTab] = useState(null);
-  const [refusals, setRefusals] = useState(territory.refusals || []);
+  const [refusalsByTerritory, setRefusalsByTerritory] = useState({});
+  const refusals = refusalsByTerritory[territory.id] ?? (territory.refusals || []);
   const [refAddress, setRefAddress] = useState('');
   const [refNote, setRefNote] = useState('');
   const [refDate, setRefDate] = useState(new Date().toISOString().slice(0, 10));
@@ -72,7 +74,10 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
   const handleAddRefusal = (e) => {
     e.preventDefault();
     if (!refAddress.trim() || !refNote.trim()) return;
-    setRefusals([...refusals, { id: Date.now(), address: refAddress.trim(), note: refNote.trim(), date: refDate }]);
+    setRefusalsByTerritory((prev) => ({
+      ...prev,
+      [territory.id]: [...refusals, { id: Date.now(), address: refAddress.trim(), note: refNote.trim(), date: refDate }],
+    }));
     setRefAddress('');
     setRefNote('');
     setActiveTab(null);
