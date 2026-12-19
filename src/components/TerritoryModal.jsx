@@ -164,33 +164,47 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
 
         {isMine && (
           <>
-            <div style={{ flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '10px', paddingTop: '10px', paddingBottom: '8px' }}>
-              <div style={{ padding: '10px', background: '#f8fafc', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
-                <div style={{ fontSize: '13.5px', fontWeight: '700', color: '#1e293b', marginBottom: '8px' }}>Личные заметки</div>
-                {notes.length > 0 && (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', marginBottom: '8px' }}>
-                    {notes.map((n) => (
-                      <input
-                        key={n.id}
-                        type="text"
-                        autoFocus
-                        onFocus={handleInputFocus}
-                        placeholder="Введите заметку..."
-                        value={n.text}
-                        onChange={(e) => setNotes(notes.map((item) => (item.id === n.id ? { ...item, text: e.target.value } : item)))}
-                        style={{ width: '100%', boxSizing: 'border-box', padding: '9px 10px', background: '#fff', borderRadius: '8px', fontSize: '13.5px', border: '1px solid #cbd5e1' }}
-                      />
-                    ))}
-                  </div>
-                )}
-                <button
-                  type="button"
-                  onClick={() => setNotes([...notes, { id: Date.now(), text: '' }])}
-                  style={{ width: '100%', padding: '9px', borderRadius: '8px', border: 'none', background: '#16a34a', color: '#fff', fontWeight: '600', fontSize: '13.5px', cursor: 'pointer' }}
+            <div 
+              onTouchStart={(e) => e.stopPropagation()}
+              onTouchEnd={(e) => e.stopPropagation()}
+              style={{ flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '10px', paddingTop: '10px', paddingBottom: '8px' }}
+            >
+              {activeTab !== null ? (
+                <div 
+                  onClick={() => setActiveTab(null)} 
+                  style={{ padding: '9px 12px', background: '#f8fafc', borderRadius: '10px', border: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', cursor: 'pointer', fontSize: '13.5px', fontWeight: '700', color: '#475569' }}
                 >
-                  + Добавить заметку
-                </button>
-              </div>
+                  <span>📝 Личные заметки ({notes.length})</span>
+                  <span style={{ fontSize: '12px', color: '#2563eb' }}>Развернуть</span>
+                </div>
+              ) : (
+                <div style={{ padding: '10px', background: '#f8fafc', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
+                  <div style={{ fontSize: '13.5px', fontWeight: '700', color: '#1e293b', marginBottom: '8px' }}>Личные заметки</div>
+                  {notes.length > 0 && (
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', marginBottom: '8px' }}>
+                      {notes.map((n) => (
+                        <input
+                          key={n.id}
+                          type="text"
+                          autoFocus
+                          onFocus={handleInputFocus}
+                          placeholder="Введите заметку..."
+                          value={n.text}
+                          onChange={(e) => setNotes(notes.map((item) => (item.id === n.id ? { ...item, text: e.target.value } : item)))}
+                          style={{ width: '100%', boxSizing: 'border-box', padding: '9px 10px', background: '#fff', borderRadius: '8px', fontSize: '13.5px', border: '1px solid #cbd5e1' }}
+                        />
+                      ))}
+                    </div>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setNotes([...notes, { id: Date.now(), text: '' }])}
+                    style={{ width: '100%', padding: '9px', borderRadius: '8px', border: 'none', background: '#16a34a', color: '#fff', fontWeight: '600', fontSize: '13.5px', cursor: 'pointer' }}
+                  >
+                    + Добавить заметку
+                  </button>
+                </div>
+              )}
               {activeTab === 'refusal' && (
                 <div onClick={(e) => e.stopPropagation()} style={{ padding: '10px', background: '#fff1f2', borderRadius: '10px', border: '1px solid #fecdd3' }}>
                   {refusals.length > 0 && (
