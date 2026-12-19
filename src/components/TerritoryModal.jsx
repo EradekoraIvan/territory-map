@@ -19,7 +19,6 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
   const isClosed = territory.status === 'occupied' || territory.status === 'resting';
   const districtOnly = (territory.district || '').split('/')[0].trim();
   const [isMinimized, setIsMinimized] = useState(initialMinimized);
-  const [isVisible, setIsVisible] = useState(false);
   const [confirmReturn, setConfirmReturn] = useState(false);
   
   const [notesByTerritory, setNotesByTerritory] = useState({});
@@ -44,13 +43,10 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
   };
 
   useEffect(() => {
-    setIsVisible(false);
     setIsMinimized(initialMinimized);
     setConfirmReturn(false);
     setActiveTab(null);
     setExpandedNoteId(null);
-    const frame = requestAnimationFrame(() => setIsVisible(true));
-    return () => cancelAnimationFrame(frame);
   }, [territoryId, initialMinimized]);
 
   const [activeTab, setActiveTab] = useState(null);
@@ -111,14 +107,24 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
         position: 'fixed', 
         inset: 0, 
         pointerEvents: isMinimized ? 'none' : 'auto',
-        backgroundColor: isMinimized || !isVisible ? 'rgba(15, 23, 42, 0)' : 'rgba(15, 23, 42, 0.45)', 
+        backgroundColor: isMinimized ? 'rgba(15, 23, 42, 0)' : 'rgba(15, 23, 42, 0.45)', 
         display: 'flex', 
         alignItems: 'flex-end', 
         justifyContent: 'center', 
         zIndex: 1150,
-        transition: 'background-color 0.3s ease'
+        animation: 'overlayFadeIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards'
       }}
     >
+      <style>{`
+        @keyframes sheetSlideUp {
+          from { transform: translateY(100%); }
+          to { transform: translateY(0); }
+        }
+        @keyframes overlayFadeIn {
+          from { opacity: 0; }
+          to { opacity: 1; }
+        }
+      `}</style>
       <div 
         onClick={(e) => { 
           e.stopPropagation(); 
@@ -148,8 +154,9 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
           overflow: 'hidden',
           pointerEvents: 'auto',
           cursor: isMinimized ? 'pointer' : 'default',
-          transform: isVisible ? 'translateY(0)' : 'translateY(100%)',
-          transition: 'transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), height 0.34s cubic-bezier(0.22, 1, 0.36, 1)'
+          transform: 'none',
+          animation: 'sheetSlideUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+          transition: 'height 0.34s cubic-bezier(0.22, 1, 0.36, 1)'
         }}
       >
         <div onTouchStart={handleTouchStart} onTouchEnd={isMinimized ? handleSwipeUp : handleSwipeDown} style={{ display: 'flex', flexDirection: 'column', paddingBottom: '8px', borderBottom: '1px solid #f1f5f9', flexShrink: 0 }}>
