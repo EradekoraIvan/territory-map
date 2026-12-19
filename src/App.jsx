@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { MapContainer, TileLayer, Polygon, Popup } from 'react-leaflet';
+import { MapContainer, TileLayer, Polygon, Popup, useMapEvents } from 'react-leaflet';
 import { INITIAL_ZOOM, INITIAL_TERRITORIES } from './territoriesData';
 import HelpModal from './components/HelpModal';
 import BottomSheet from './components/BottomSheet';
@@ -9,6 +9,16 @@ import { getStoredSession, clearSession } from './services/api';
 import { LogOut } from 'lucide-react';
 import './App.css';
 
+function AutoClosePopup() {
+  const map = useMapEvents({
+    dragstart: () => {
+      map.closePopup();
+    },
+  });
+  return null;
+}
+
+
 export default function App() {
   const [session, setSession] = useState(() => getStoredSession());
   const [territories, setTerritories] = useState(INITIAL_TERRITORIES);
@@ -16,6 +26,11 @@ export default function App() {
   const [isHelpOpen, setIsHelpOpen] = useState(false);
   const [isCollapsed, setIsCollapsed] = useState(true);
   const [requestSent, setRequestSent] = useState({});
+
+  const closeMapPopup = () => {
+    const closeBtn = document.querySelector('.leaflet-popup-close-button');
+    if (closeBtn) closeBtn.click();
+  };
 
   useEffect(() => {
     if (session && session.token) {
@@ -36,6 +51,7 @@ export default function App() {
   const myTerritories = territories.filter((t) => t.status === 'mine');
 
   const handleNextTerritory = () => {
+    closeMapPopup();
     if (!selectedTerritory || myTerritories.length <= 1) return;
     const currentIndex = myTerritories.findIndex((t) => t.id === selectedTerritory.id);
     const nextIndex = (currentIndex + 1) % myTerritories.length;
@@ -81,6 +97,7 @@ export default function App() {
       <div className="map-wrapper">
         <MapContainer center={[48.4647, 35.0462]} zoom={INITIAL_ZOOM} style={{ width: '100%', height: '100%' }} zoomControl={false}>
           <TileLayer attribution='&copy; OpenStreetMap contributors' url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
+          <AutoClosePopup />
           {territories.map((t) => {
             let fillColor = '#3b82f6';
             let color = '#2563eb';
@@ -100,7 +117,8 @@ export default function App() {
                   <div style={{ fontWeight: 'bold', fontSize: '14px' }}>{t.title || t.name}</div>
                   <div style={{ fontSize: '12px', color: '#475569', marginTop: '2px' }}>{t.areaName || t.district}</div>
                   <button
-                    onClick={() => {
+                    onClick={(e) => {
+                      e.target.closest('.leaflet-popup')?.querySelector('.leaflet-popup-close-button')?.click();
                       setSelectedTerritory({ ...t, name: t.title || t.name, district: t.areaName || t.district });
                     }}
                     style={{ marginTop: '8px', width: '100%', padding: '6px 10px', background: '#2563eb', color: '#fff', border: 'none', borderRadius: '6px', cursor: 'pointer', fontSize: '12px', fontWeight: '600' }}
@@ -125,16 +143,18 @@ export default function App() {
         />
       )}
       {isHelpOpen && <HelpModal isOpen={isHelpOpen} onClose={handleCloseHelp} />}
-      {!selectedTerritory && (
-        <BottomSheet
-          myTerritories={myTerritories}
-          isCollapsed={isCollapsed}
-          onToggle={() => setIsCollapsed(!isCollapsed)}
-          onSelectTerritory={(t) => {
-            setSelectedTerritory({ ...t, name: t.title || t.name, district: t.areaName || t.district });
-          }}
-        />
-      )}
+      <BottomSheet
+        myTerritories={myTerritories}
+        isCollapsed={isCollapsed}
+        onToggle={() => {
+          closeMapPopup();
+          setIsCollapsed(!isCollapsed);
+        }}
+        onSelectTerritory={(t) => {
+          closeMapPopup();
+          setSelectedTerritory({ ...t, name: t.title || t.name, district: t.areaName || t.district });
+        }}
+      />
     </div>
   );
 }

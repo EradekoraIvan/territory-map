@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Plus, Trash2, AlertTriangle, Users, ArrowLeftRight, ChevronDown } from 'lucide-react';
+import { Plus, Trash2, AlertTriangle, Users, ArrowLeftRight, ChevronDown, X } from 'lucide-react';
 
 
 const EMPLOYEES_POOL = [
@@ -19,6 +19,7 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
   const isClosed = territory.status === 'occupied' || territory.status === 'resting';
   const districtOnly = (territory.district || '').split('/')[0].trim();
   const [isMinimized, setIsMinimized] = useState(initialMinimized);
+  const [isClosing, setIsClosing] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
   const [confirmReturn, setConfirmReturn] = useState(false);
   
@@ -46,6 +47,7 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
   useEffect(() => {
     setIsVisible(false);
     setIsMinimized(initialMinimized);
+    setIsClosing(false);
     setConfirmReturn(false);
     setActiveTab(null);
     setExpandedNoteId(null);
@@ -53,6 +55,13 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
     return () => cancelAnimationFrame(frame);
   }, [territoryId, initialMinimized]);
 
+  const handleSmoothClose = () => {
+    if (isClosing) return;
+    setIsClosing(true);
+    setTimeout(() => {
+      onClose();
+    }, 480);
+  };
   const [activeTab, setActiveTab] = useState(null);
   const [refusalsByTerritory, setRefusalsByTerritory] = useState({});
   const refusals = refusalsByTerritory[territory.id] ?? (territory.refusals || []);
@@ -66,7 +75,7 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
     if (touchStartY === null) return;
     const diff = e.changedTouches[0].clientY - touchStartY;
     if (diff > 45) {
-      onClose();
+      setIsMinimized(true);
     }
     setTouchStartY(null);
   };
@@ -106,17 +115,18 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
 
   return (
     <div 
-      onClick={onClose} 
+      onClick={() => { if (!isMinimized) setIsMinimized(true); }} 
       style={{ 
         position: 'fixed', 
         inset: 0, 
-        pointerEvents: isMinimized ? 'none' : 'auto',
+        pointerEvents: isMinimized || isClosing ? 'none' : 'auto',
         backgroundColor: isMinimized || !isVisible ? 'rgba(15, 23, 42, 0)' : 'rgba(15, 23, 42, 0.45)', 
+        opacity: isClosing ? 0 : 1,
         display: 'flex', 
         alignItems: 'flex-end', 
         justifyContent: 'center', 
         zIndex: 1150,
-        transition: 'background-color 0.3s ease'
+        transition: 'opacity 0.5s ease, background-color 0.5s ease'
       }}
     >
       <div 
@@ -148,8 +158,8 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
           overflow: 'hidden',
           pointerEvents: 'auto',
           cursor: isMinimized ? 'pointer' : 'default',
-          transform: isVisible ? 'translateY(0)' : 'translateY(100%)',
-          transition: 'transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), height 0.34s cubic-bezier(0.22, 1, 0.36, 1)'
+          transform: isClosing ? 'translateY(100%)' : (isVisible ? 'translateY(0)' : 'translateY(100%)'),
+          transition: 'transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), height 0.5s cubic-bezier(0.22, 1, 0.36, 1)'
         }}
       >
         <div onTouchStart={handleTouchStart} onTouchEnd={isMinimized ? handleSwipeUp : handleSwipeDown} style={{ display: 'flex', flexDirection: 'column', paddingBottom: '8px', borderBottom: '1px solid #f1f5f9', flexShrink: 0 }}>
@@ -175,6 +185,9 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
                   <ArrowLeftRight size={17} />
                 </button>
               )}
+              <button type="button" onClick={(e) => { e.stopPropagation(); handleSmoothClose(); }} title="Закрыть и вернуться к списку" style={{ background: '#f1f5f9', border: '1px solid #cbd5e1', borderRadius: '50%', width: '34px', height: '34px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: '#475569', flexShrink: 0 }}>
+                <X size={17} />
+              </button>
             </div>
           </div>
         </div>
