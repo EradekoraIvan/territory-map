@@ -1,0 +1,258 @@
+import React, { useState, useEffect } from 'react';
+import { X, Plus, Trash2, AlertTriangle, Users, ChevronDown, ChevronUp } from 'lucide-react';
+const EMPLOYEES_POOL = [
+  'Марина Шевченко',
+  'Сергей Бондаренко',
+  'Ольга Петренко',
+  'Дмитрий Мельник',
+  'Елена Кравченко',
+  'Андрей Коваленко',
+  'Игорь Ткаченко',
+  'Наталья Савченко',
+];
+export default function TerritoryModal({ territory, onClose, onRequest, requestSent, initialMinimized = false }) {
+  if (!territory) return null;
+  const isMine = territory.status === 'mine';
+  const isFreeOrStale = territory.status === 'free' || territory.status === 'stale';
+  const isClosed = territory.status === 'occupied' || territory.status === 'resting';
+  const districtOnly = (territory.district || '').split('/')[0].trim();
+  const [isMinimized, setIsMinimized] = useState(initialMinimized);
+  useEffect(() => {
+    setIsMinimized(initialMinimized);
+  }, [territory?.id, initialMinimized]);
+  const [activeTab, setActiveTab] = useState(null);
+  const [notes, setNotes] = useState([]);
+  const [refusals, setRefusals] = useState(territory.refusals || []);
+  const [refAddress, setRefAddress] = useState('');
+  const [refNote, setRefNote] = useState('');
+  const [refDate, setRefDate] = useState(new Date().toISOString().slice(0, 10));
+  const [partners, setPartners] = useState([]);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [touchStartY, setTouchStartY] = useState(null);
+  const handleTouchStart = (e) => setTouchStartY(e.touches[0].clientY);
+  const handleSwipeDown = (e) => {
+    if (touchStartY === null) return;
+    const diff = e.changedTouches[0].clientY - touchStartY;
+    if (diff > 45) setIsMinimized(true);
+    setTouchStartY(null);
+  };
+  const handleSwipeUp = (e) => {
+    if (touchStartY === null) return;
+    const diff = touchStartY - e.changedTouches[0].clientY;
+    if (diff > 30) setIsMinimized(false);
+    setTouchStartY(null);
+  };
+  const availableEmployees = EMPLOYEES_POOL.filter(
+    (name) => !partners.some((p) => p.name === name) && name.toLowerCase().includes(searchQuery.trim().toLowerCase())
+  );
+  const handleAddRefusal = (e) => {
+    e.preventDefault();
+    if (!refAddress.trim() || !refNote.trim()) return;
+    setRefusals([...refusals, { id: Date.now(), address: refAddress.trim(), note: refNote.trim(), date: refDate }]);
+    setRefAddress('');
+    setRefNote('');
+    setActiveTab(null);
+  };
+  const isRefusalValid = refAddress.trim().length > 0 && refNote.trim().length > 0;
+  const handleSelectPartner = (name) => {
+    if (partners.some((p) => p.name === name)) return;
+    setPartners([...partners, { id: Date.now(), name }]);
+    setSearchQuery('');
+  };
+  const handleClearPartners = () => setPartners([]);
+  const handleInputFocus = (e) => {
+    const el = e.target;
+    setTimeout(() => {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 250);
+  };
+
+  return (
+    <div 
+      onClick={onClose} 
+      style={{ 
+        position: 'fixed', 
+        inset: 0, 
+        pointerEvents: isMinimized ? 'none' : 'auto',
+        backgroundColor: isMinimized ? 'rgba(15, 23, 42, 0)' : 'rgba(15, 23, 42, 0.45)', 
+        display: 'flex', 
+        alignItems: 'flex-end', 
+        justifyContent: 'center', 
+        zIndex: 1150,
+        transition: 'background-color 0.3s ease'
+      }}
+    >
+      <div 
+        onClick={(e) => { e.stopPropagation(); if (activeTab && !isMinimized) setActiveTab(null); }} 
+        onTouchStart={handleTouchStart}
+        onTouchEnd={isMinimized ? handleSwipeUp : handleSwipeDown}
+        onClickCapture={() => {
+          if (isMinimized) {
+            setIsMinimized(false);
+          }
+        }}
+        style={{ 
+          backgroundColor: '#ffffff', 
+          color: '#0f172a', 
+          width: '100%', 
+          maxWidth: '600px', 
+          height: isMinimized ? '58px' : (isMine ? '82dvh' : 'auto'), 
+          maxHeight: '92dvh', 
+          borderTopLeftRadius: '18px', 
+          borderTopRightRadius: '18px', 
+          padding: '12px 16px 14px 16px', 
+          boxShadow: '0 -10px 25px rgba(0, 0, 0, 0.2)', 
+          display: 'flex', 
+          flexDirection: 'column', 
+          overflow: 'hidden',
+          pointerEvents: 'auto',
+          cursor: isMinimized ? 'pointer' : 'default',
+          transition: 'all 0.34s cubic-bezier(0.22, 1, 0.36, 1)'
+        }}
+      >
+        <div onTouchStart={handleTouchStart} onTouchEnd={isMinimized ? handleSwipeUp : handleSwipeDown} style={{ display: 'flex', flexDirection: 'column', paddingBottom: '8px', borderBottom: '1px solid #f1f5f9', flexShrink: 0 }}>
+          <div style={{ width: '36px', height: '4px', borderRadius: '999px', backgroundColor: '#cbd5e1', margin: '0 auto 6px auto' }} />
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+            <div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                <h3 style={{ margin: 0, fontSize: '17px', fontWeight: '800' }}>{territory.name || `Участок №${territory.id}`}</h3>
+                <span className={`status-pill status-${territory.status}`} style={{ fontSize: '11px', padding: '2px 8px' }}>
+                  {isMine && 'Мой'}
+                  {territory.status === 'free' && 'Свободен'}
+                  {territory.status === 'stale' && 'Залежался'}
+                  {territory.status === 'occupied' && 'Занят'}
+                  {territory.status === 'resting' && 'Отдых'}
+                </span>
+                {isMinimized && <span style={{ fontSize: '13px', color: '#64748b' }}>• Развернуть</span>}
+              </div>
+              {districtOnly && !isMinimized && <div style={{ fontSize: '13px', color: '#475569', marginTop: '2px' }}>Район: {districtOnly}</div>}
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <button 
+                onClick={(e) => { 
+                  e.stopPropagation(); 
+                  setIsMinimized(!isMinimized); 
+                }} 
+                title={isMinimized ? "Развернуть" : "Свернуть вниз"} 
+                style={{ background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: '50%', width: '32px', height: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: '#2563eb' }}
+              >
+                <ChevronDown size={18} style={{ transform: isMinimized ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 0.3s ease' }} />
+              </button>
+              <button onClick={(e) => { e.stopPropagation(); onClose(); }} title="Закрыть" style={{ background: '#f1f5f9', border: 'none', borderRadius: '50%', width: '32px', height: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: '#475569' }}>
+                <X size={16} />
+              </button>
+            </div>
+          </div>
+        </div>
+        {!isMinimized && (
+          <div style={{ display: 'flex', flexDirection: 'column', flex: 1, overflow: 'hidden' }}>
+        {isClosed && (
+          <div style={{ marginTop: '12px', padding: '12px', background: '#fef2f2', borderRadius: '10px', color: '#991b1b', fontSize: '14px' }}>
+            {territory.status === 'occupied' ? `🔒 Участок занят другим сотрудником до ${territory.until || '15.03.2027'}.` : `⏳ Участок на обязательном отдыхе (6 мес.) до ${territory.until || '10.05.2027'}.`}
+          </div>
+        )}
+        {isFreeOrStale && (
+          <div style={{ marginTop: '12px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            <div style={{ padding: '10px', background: '#f8fafc', borderRadius: '10px', fontSize: '13.5px', color: '#475569', border: '1px solid #e2e8f0' }}>
+              Участок свободен. После подтверждения руководителя вам откроются заметки и история «грубых отказов».
+            </div>
+            <button onClick={() => onRequest && onRequest(territory.id)} disabled={requestSent} style={{ width: '100%', padding: '13px', borderRadius: '10px', border: 'none', background: requestSent ? '#94a3b8' : '#2563eb', color: '#fff', fontWeight: '700', fontSize: '14.5px', cursor: requestSent ? 'default' : 'pointer' }}>
+              {requestSent ? '⏳ Запрос отправлен руководителю' : 'Запросить участок'}
+            </button>
+          </div>
+        )}
+
+        {isMine && (
+          <>
+            <div style={{ flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '10px', paddingTop: '10px', paddingBottom: '8px' }}>
+              <div style={{ padding: '10px', background: '#f8fafc', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
+                <div style={{ fontSize: '13.5px', fontWeight: '700', color: '#1e293b', marginBottom: '8px' }}>Личные заметки</div>
+                {notes.length > 0 && (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', marginBottom: '8px' }}>
+                    {notes.map((n) => (
+                      <input
+                        key={n.id}
+                        type="text"
+                        autoFocus
+                        onFocus={handleInputFocus}
+                        placeholder="Введите заметку..."
+                        value={n.text}
+                        onChange={(e) => setNotes(notes.map((item) => (item.id === n.id ? { ...item, text: e.target.value } : item)))}
+                        style={{ width: '100%', boxSizing: 'border-box', padding: '9px 10px', background: '#fff', borderRadius: '8px', fontSize: '13.5px', border: '1px solid #cbd5e1' }}
+                      />
+                    ))}
+                  </div>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setNotes([...notes, { id: Date.now(), text: '' }])}
+                  style={{ width: '100%', padding: '9px', borderRadius: '8px', border: 'none', background: '#16a34a', color: '#fff', fontWeight: '600', fontSize: '13.5px', cursor: 'pointer' }}
+                >
+                  + Добавить заметку
+                </button>
+              </div>
+              {activeTab === 'refusal' && (
+                <div onClick={(e) => e.stopPropagation()} style={{ padding: '10px', background: '#fff1f2', borderRadius: '10px', border: '1px solid #fecdd3' }}>
+                  {refusals.length > 0 && (
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '5px', marginBottom: '8px' }}>
+                      {refusals.map((r) => (
+                        <div key={r.id} style={{ padding: '7px 9px', background: '#fff', borderRadius: '6px', fontSize: '13px', border: '1px solid #fda4af' }}>
+                          <strong>{r.address}</strong> — {r.note} <span style={{ color: '#64748b' }}>({r.date})</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                  <form onSubmit={handleAddRefusal} style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                    <input type="text" placeholder="Адрес (улица, дом, кв.)" value={refAddress} onChange={(e) => setRefAddress(e.target.value)} onFocus={handleInputFocus} style={{ width: '100%', boxSizing: 'border-box', padding: '9px', borderRadius: '8px', border: '1px solid #fda4af', fontSize: '14px' }} />
+                    <input type="text" placeholder="Короткая заметка" value={refNote} onChange={(e) => setRefNote(e.target.value)} onFocus={handleInputFocus} style={{ width: '100%', boxSizing: 'border-box', padding: '9px', borderRadius: '8px', border: '1px solid #fda4af', fontSize: '14px' }} />
+                    <input type="date" value={refDate} onChange={(e) => setRefDate(e.target.value)} onFocus={handleInputFocus} style={{ width: '100%', boxSizing: 'border-box', padding: '9px', borderRadius: '8px', border: '1px solid #fda4af', fontSize: '14px' }} />
+                    <button type="submit" disabled={!isRefusalValid} style={{ padding: '10px', borderRadius: '8px', border: 'none', background: isRefusalValid ? '#e11d48' : '#cbd5e1', color: '#fff', fontWeight: '700', fontSize: '13.5px', cursor: isRefusalValid ? 'pointer' : 'not-allowed' }}>+ Сохранить отказ</button>
+                  </form>
+                </div>
+              )}
+              {activeTab === 'group' && (
+                <div onClick={(e) => e.stopPropagation()} style={{ padding: '10px', background: '#f0fdf4', borderRadius: '10px', border: '1px solid #bbf7d0' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
+                    <span style={{ fontSize: '13px', fontWeight: '700', color: '#15803d' }}>Участники обхода:</span>
+                    {partners.length > 0 && (
+                      <button type="button" onClick={handleClearPartners} style={{ display: 'flex', alignItems: 'center', gap: '4px', padding: '4px 8px', borderRadius: '6px', border: '1px solid #cbd5e1', background: '#fff', color: '#475569', cursor: 'pointer', fontSize: '12px' }}>
+                        <Trash2 size={12} /> Очистить
+                      </button>
+                    )}
+                  </div>
+                  {partners.length === 0 ? <p style={{ margin: '0 0 8px 0', fontSize: '13px', color: '#64748b' }}>Вы обходите участок в одиночку.</p> : (
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '8px' }}>
+                      {partners.map((p) => (
+                        <span key={p.id} style={{ padding: '4px 10px', background: '#dcfce7', color: '#166534', borderRadius: '999px', fontSize: '13px', fontWeight: '600' }}>{p.name}</span>
+                      ))}
+                    </div>
+                  )}
+                  <input type="text" placeholder="Поиск сотрудника по имени..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} onFocus={handleInputFocus} style={{ width: '100%', boxSizing: 'border-box', padding: '9px', borderRadius: '8px', border: '1px solid #86efac', fontSize: '14px', marginBottom: '6px' }} />
+                  <div style={{ maxHeight: '110px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '5px' }}>
+                    {availableEmployees.length === 0 ? <span style={{ fontSize: '12.5px', color: '#64748b' }}>Нет доступных сотрудников</span> : availableEmployees.map((name) => (
+                      <button key={name} type="button" onClick={() => handleSelectPartner(name)} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '7px 10px', background: '#fff', border: '1px solid #bbf7d0', borderRadius: '8px', fontSize: '13.5px', cursor: 'pointer', textAlign: 'left' }}>
+                        <span>{name}</span>
+                        <span style={{ display: 'flex', alignItems: 'center', gap: '3px', color: '#16a34a', fontWeight: '700' }}><Plus size={14} /> Добавить</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+            <div onClick={(e) => e.stopPropagation()} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', paddingTop: '10px', borderTop: '1px solid #f1f5f9', flexShrink: 0, backgroundColor: '#ffffff' }}>
+              <button type="button" onClick={() => setActiveTab(activeTab === 'refusal' ? null : 'refusal')} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', padding: '11px', borderRadius: '10px', border: activeTab === 'refusal' ? '2px solid #e11d48' : '1px solid #fecdd3', background: activeTab === 'refusal' ? '#ffe4e6' : '#fff1f2', color: '#be123c', fontWeight: '700', fontSize: '13.5px', cursor: 'pointer' }}>
+                <AlertTriangle size={16} /> Грубый отказ ({refusals.length})
+              </button>
+              <button type="button" onClick={() => setActiveTab(activeTab === 'group' ? null : 'group')} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', padding: '11px', borderRadius: '10px', border: activeTab === 'group' ? '2px solid #16a34a' : '1px solid #bbf7d0', background: activeTab === 'group' ? '#dcfce7' : '#f0fdf4', color: '#15803d', fontWeight: '700', fontSize: '13.5px', cursor: 'pointer' }}>
+                <Users size={16} /> Группа ({partners.length})
+              </button>
+            </div>
+          </>
+        )}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
