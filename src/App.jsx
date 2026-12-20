@@ -45,7 +45,7 @@ export default function App() {
   };
 
   if (!session || !session.token) {
-    return <AuthScreen onAuthenticated={(data) => setSession(data)} />;
+    return <AuthScreen onAuthenticated={(data) => { localStorage.removeItem('rules_seen'); setIsHelpOpen(true); setSession(data); }} />;
   }
 
   const myTerritories = territories.filter((t) => t.status === 'mine');
