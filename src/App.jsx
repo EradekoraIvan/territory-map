@@ -9,6 +9,7 @@ import { getStoredSession, clearSession } from './services/api';
 import { LogOut } from 'lucide-react';
 import './App.css';
 
+
 function AutoClosePopup() {
   const map = useMapEvents({
     dragstart: () => {
@@ -26,6 +27,7 @@ export default function App() {
   const [isHelpOpen, setIsHelpOpen] = useState(false);
   const [isCollapsed, setIsCollapsed] = useState(true);
   const [requestSent, setRequestSent] = useState({});
+  const [showTapHint, setShowTapHint] = useState(false);
 
   const closeMapPopup = () => {
     const closeBtn = document.querySelector('.leaflet-popup-close-button');
@@ -42,6 +44,7 @@ export default function App() {
   const handleCloseHelp = () => {
     localStorage.setItem('rules_seen', 'true');
     setIsHelpOpen(false);
+    setShowTapHint(true);
   };
 
   if (!session || !session.token) {
@@ -75,7 +78,48 @@ export default function App() {
   };
 
   return (
-    <div className="app-container">
+    <div className="app-container" onClick={() => setShowTapHint(false)}>
+      {showTapHint && (
+        <div
+          onClick={(e) => e.stopPropagation()}
+          className="glass-modal-box"
+          style={{
+            position: 'fixed',
+            top: '50%',
+            left: '50%',
+            transform: 'translate(-50%, -50%)',
+            width: '260px',
+            padding: '20px 18px 16px',
+            borderRadius: '18px',
+            zIndex: 1120,
+            textAlign: 'center',
+            boxShadow: '0 16px 36px rgba(46, 16, 101, 0.24)',
+          }}
+        >
+          <div className="water-ripple-box">
+            <div className="water-ripple-ring" />
+            <div className="water-ripple-ring delay" />
+            <div className="water-ripple-dot" />
+          </div>
+          <div style={{ fontSize: '15px', fontWeight: '800', color: '#1e1b4b', lineHeight: '1.35', marginBottom: '14px' }}>
+            Выберите и нажмите на участок
+          </div>
+          <button
+            type="button"
+            onClick={() => setShowTapHint(false)}
+            className="glass-btn-active"
+            style={{
+              width: '100%',
+              padding: '10px',
+              fontSize: '14px',
+              fontWeight: '700',
+              cursor: 'pointer',
+            }}
+          >
+            Понятно
+          </button>
+        </div>
+      )}
       <button
         onClick={() => {
           clearSession();
@@ -101,18 +145,34 @@ export default function App() {
           {territories.map((t) => {
             let fillColor = '#3b82f6';
             let color = '#2563eb';
-            if (t.status === 'stale') {
-              fillColor = '#f59e0b';
-              color = '#d97706';
-            } else if (t.status === 'occupied' || t.status === 'resting') {
-              fillColor = '#ef4444';
-              color = '#dc2626';
-            } else if (t.status === 'mine') {
-              fillColor = '#22c55e';
-              color = '#16a34a';
+            let className = '';
+            if (!isHelpOpen && !showTapHint) {
+              if (t.status === 'stale') {
+                fillColor = '#f59e0b';
+                color = '#d97706';
+                className = 'pulse-stale-init';
+              } else if (t.status === 'occupied' || t.status === 'resting') {
+                fillColor = '#ef4444';
+                color = '#dc2626';
+              } else if (t.status === 'mine') {
+                fillColor = '#22c55e';
+                color = '#16a34a';
+                className = 'pulse-mine-init';
+              }
+            } else {
+              if (t.status === 'stale') {
+                fillColor = '#f59e0b';
+                color = '#d97706';
+              } else if (t.status === 'occupied' || t.status === 'resting') {
+                fillColor = '#ef4444';
+                color = '#dc2626';
+              } else if (t.status === 'mine') {
+                fillColor = '#22c55e';
+                color = '#16a34a';
+              }
             }
             return (
-              <Polygon key={t.id} positions={t.polygon} pathOptions={{ color, fillColor, fillOpacity: 0.4, weight: 2 }}>
+              <Polygon key={`${t.id}-${!isHelpOpen && !showTapHint ? 'pulse' : 'idle'}`} positions={t.polygon} pathOptions={{ color, fillColor, fillOpacity: 0.4, weight: 2 }} className={className}>
                 <Popup>
                   <div style={{ fontWeight: 'bold', fontSize: '14px' }}>{t.title || t.name}</div>
                   <div style={{ fontSize: '12px', color: '#475569', marginTop: '2px' }}>{t.areaName || t.district}</div>
