@@ -113,6 +113,12 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
     }, 250);
   };
 
+  const autoResizeTextarea = (el) => {
+    if (!el) return;
+    el.style.height = 'auto';
+    el.style.height = `${el.scrollHeight}px`;
+  };
+
   return (
     <div 
       onClick={() => { if (!isMinimized) setIsMinimized(true); }} 
@@ -131,17 +137,17 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
     >
       <div 
         onClick={(e) => { 
+          if (isMinimized) {
+            setIsMinimized(false);
+            document.querySelector('.leaflet-popup-close-button')?.click();
+            return;
+          }
           e.stopPropagation(); 
           if (activeTab && !isMinimized) setActiveTab(null); 
           if (expandedNoteId && !isMinimized) setExpandedNoteId(null);
         }} 
         onTouchStart={handleTouchStart}
         onTouchEnd={isMinimized ? handleSwipeUp : handleSwipeDown}
-        onClickCapture={() => {
-          if (isMinimized) {
-            setIsMinimized(false);
-          }
-        }}
         style={{ 
           backgroundColor: '#ffffff', 
           color: '#0f172a', 
@@ -159,7 +165,8 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
           pointerEvents: 'auto',
           cursor: isMinimized ? 'pointer' : 'default',
           transform: isClosing ? 'translateY(100%)' : (isVisible ? 'translateY(0)' : 'translateY(100%)'),
-          transition: 'transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), height 0.5s cubic-bezier(0.22, 1, 0.36, 1)'
+          transition: isClosing ? 'transform 0.42s cubic-bezier(0.22, 1, 0.36, 1)' : 'transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), height 0.42s cubic-bezier(0.22, 1, 0.36, 1)',
+          animation: isClosing ? 'none' : undefined
         }}
       >
         <div onTouchStart={handleTouchStart} onTouchEnd={isMinimized ? handleSwipeUp : handleSwipeDown} style={{ display: 'flex', flexDirection: 'column', paddingBottom: '8px', borderBottom: '1px solid #f1f5f9', flexShrink: 0 }}>
@@ -214,7 +221,7 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
             <div 
               onTouchStart={(e) => e.stopPropagation()}
               onTouchEnd={(e) => e.stopPropagation()}
-              style={{ flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '10px', paddingTop: '10px', paddingBottom: '8px' }}
+              style={{ flex: 1, overflow: 'hidden', minHeight: 0, display: 'flex', flexDirection: 'column', gap: '10px', paddingTop: '10px', paddingBottom: '8px' }}
             >
               {activeTab !== null ? (
                 <div 
@@ -225,95 +232,120 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
                   <span style={{ fontSize: '12px', color: '#2563eb' }}>Развернуть</span>
                 </div>
               ) : (
-                <div style={{ padding: '10px', background: '#f8fafc', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
-                  <div style={{ fontSize: '13.5px', fontWeight: '700', color: '#1e293b', marginBottom: '8px' }}>Личные заметки</div>
+                <div style={{ padding: '10px', background: '#f8fafc', borderRadius: '10px', border: '1px solid #e2e8f0', display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0, overflow: 'hidden' }}>
+                  <div style={{ fontSize: '13.5px', fontWeight: '700', color: '#1e293b', marginBottom: '8px', flexShrink: 0 }}>Личные заметки</div>
                   {notes.length > 0 && (
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', marginBottom: '8px' }}>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', marginBottom: '8px', maxHeight: '100%', minHeight: 0, overflowY: 'auto' }}>
                       {notes.map((n) => {
-                        const isExpanded = expandedNoteId === n.id || n.text.trim() === '';
+                        const isExpanded = expandedNoteId === n.id;
                         return (
-                          <div key={n.id} onClick={(e) => e.stopPropagation()} style={{ display: 'flex', alignItems: isExpanded ? 'flex-start' : 'center', gap: '6px' }}>
+                          <div
+                            key={n.id}
+                            onClick={(e) => e.stopPropagation()}
+                            style={{
+                              padding: '8px 10px',
+                              background: '#fff',
+                              borderRadius: '8px',
+                              border: '1px solid #cbd5e1',
+                              display: 'flex',
+                              alignItems: 'flex-start',
+                              justifyContent: 'space-between',
+                              gap: '8px'
+                            }}
+                          >
                             {isExpanded ? (
-                              <>
-                                <textarea
-                                  autoFocus
-                                  onFocus={handleInputFocus}
-                                  placeholder="Введите заметку..."
-                                  value={n.text}
-                                  onChange={(e) => setNotes(notes.map((item) => (item.id === n.id ? { ...item, text: e.target.value } : item)))}
-                                  style={{ flex: 1, boxSizing: 'border-box', padding: '9px 10px', background: '#fff', borderRadius: '8px', fontSize: '13.5px', border: '1px solid #cbd5e1', resize: 'vertical', minHeight: '60px', fontFamily: 'inherit' }}
-                                />
-                                <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', flexShrink: 0 }}>
-                                  <button
-                                    type="button"
-                                    disabled={n.text.trim().length === 0}
-                                    onClick={() => setExpandedNoteId(null)}
-                                    title="Свернуть заметку"
-                                    style={{
-                                      width: '34px', height: '34px', borderRadius: '8px', border: '1px solid #cbd5e1',
-                                      background: n.text.trim().length > 0 ? '#f8fafc' : '#f1f5f9',
-                                      color: n.text.trim().length > 0 ? '#334155' : '#94a3b8',
-                                      display: 'flex', alignItems: 'center', justifyContent: 'center',
-                                      cursor: n.text.trim().length > 0 ? 'pointer' : 'not-allowed'
-                                    }}
-                                  >
-                                    <ChevronDown size={15} style={{ transform: 'rotate(180deg)' }} />
-                                  </button>
-                                  <button
-                                    type="button"
-                                    onClick={() => setNotes(notes.filter((item) => item.id !== n.id))}
-                                    title="Удалить заметку"
-                                    style={{
-                                      width: '34px', height: '34px', borderRadius: '8px', border: '1px solid #fecdd3',
-                                      background: '#fff1f2', color: '#e11d48',
-                                      display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer'
-                                    }}
-                                  >
-                                    <Trash2 size={15} />
-                                  </button>
-                                </div>
-                              </>
+                              <textarea
+                                autoFocus
+                                rows={1}
+                                ref={(el) => autoResizeTextarea(el)}
+                                onFocus={(e) => {
+                                  handleInputFocus(e);
+                                  autoResizeTextarea(e.target);
+                                }}
+                                placeholder="Введите заметку..."
+                                value={n.text}
+                                onChange={(e) => {
+                                  setNotes(notes.map((item) => (item.id === n.id ? { ...item, text: e.target.value } : item)));
+                                  autoResizeTextarea(e.target);
+                                }}
+                                style={{
+                                  border: 'none',
+                                  outline: 'none',
+                                  padding: '2px 0',
+                                  background: 'transparent',
+                                  flex: 1,
+                                  resize: 'none',
+                                  overflowY: 'hidden',
+                                  minHeight: '28px',
+                                  lineHeight: '1.4',
+                                  fontSize: '13.5px',
+                                  fontFamily: 'inherit'
+                                }}
+                              />
                             ) : (
-                              <div
+                              <span
                                 onClick={() => setExpandedNoteId(n.id)}
                                 style={{
-                                  flex: 1, boxSizing: 'border-box', padding: '9px 10px', background: '#fff',
-                                  borderRadius: '8px', fontSize: '13.5px', border: '1px solid #cbd5e1',
-                                  display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-                                  gap: '8px', cursor: 'pointer', overflow: 'hidden'
+                                  whiteSpace: 'nowrap',
+                                  overflow: 'hidden',
+                                  textOverflow: 'ellipsis',
+                                  flex: 1,
+                                  padding: '4px 0',
+                                  color: '#0f172a',
+                                  cursor: 'pointer',
+                                  fontSize: '13.5px'
                                 }}
                               >
-                                <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', flex: 1, color: '#0f172a' }}>
-                                  {n.text}
-                                </span>
-                                <div style={{ display: 'flex', alignItems: 'center', gap: '4px', flexShrink: 0 }} onClick={(e) => e.stopPropagation()}>
-                                  <button
-                                    type="button"
-                                    onClick={() => setExpandedNoteId(n.id)}
-                                    title="Развернуть заметку"
-                                    style={{
-                                      width: '30px', height: '30px', borderRadius: '6px', border: '1px solid #cbd5e1',
-                                      background: '#f8fafc', color: '#334155',
-                                      display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer'
-                                    }}
-                                  >
-                                    <ChevronDown size={15} />
-                                  </button>
-                                  <button
-                                    type="button"
-                                    onClick={() => setNotes(notes.filter((item) => item.id !== n.id))}
-                                    title="Удалить заметку"
-                                    style={{
-                                      width: '30px', height: '30px', borderRadius: '6px', border: '1px solid #fecdd3',
-                                      background: '#fff1f2', color: '#e11d48',
-                                      display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer'
-                                    }}
-                                  >
-                                    <Trash2 size={15} />
-                                  </button>
-                                </div>
-                              </div>
+                                {n.text}
+                              </span>
                             )}
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '4px', flexShrink: 0 }}>
+                              <button
+                                type="button"
+                                disabled={isExpanded && n.text.trim().length === 0}
+                                onClick={() => {
+                                  if (isExpanded) {
+                                    setExpandedNoteId(null);
+                                  } else {
+                                    setExpandedNoteId(n.id);
+                                  }
+                                }}
+                                title={isExpanded ? "Свернуть заметку" : "Развернуть заметку"}
+                                style={{
+                                  width: '30px',
+                                  height: '30px',
+                                  borderRadius: '6px',
+                                  border: '1px solid #cbd5e1',
+                                  background: '#f8fafc',
+                                  color: '#334155',
+                                  display: 'flex',
+                                  alignItems: 'center',
+                                  justifyContent: 'center',
+                                  cursor: isExpanded && n.text.trim().length === 0 ? 'not-allowed' : 'pointer'
+                                }}
+                              >
+                                <ChevronDown size={15} style={{ transform: isExpanded ? 'rotate(180deg)' : 'none' }} />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => setNotes(notes.filter((item) => item.id !== n.id))}
+                                title="Удалить заметку"
+                                style={{
+                                  width: '30px',
+                                  height: '30px',
+                                  borderRadius: '6px',
+                                  border: '1px solid #fecdd3',
+                                  background: '#fff1f2',
+                                  color: '#e11d48',
+                                  display: 'flex',
+                                  alignItems: 'center',
+                                  justifyContent: 'center',
+                                  cursor: 'pointer'
+                                }}
+                              >
+                                <Trash2 size={15} />
+                              </button>
+                            </div>
                           </div>
                         );
                       })}
@@ -325,12 +357,13 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
                       <button
                         type="button"
                         disabled={!canAddNote}
-                        onClick={() => {
+                        onClick={(e) => {
+                          e.stopPropagation();
                           const newId = Date.now();
                           setNotes([...notes, { id: newId, text: '' }]);
                           setExpandedNoteId(newId);
                         }}
-                        style={{ width: '100%', padding: '9px', borderRadius: '8px', border: 'none', background: canAddNote ? '#16a34a' : '#cbd5e1', color: '#fff', fontWeight: '600', fontSize: '13.5px', cursor: canAddNote ? 'pointer' : 'not-allowed' }}
+                        style={{ width: '100%', padding: '9px', borderRadius: '8px', border: 'none', background: canAddNote ? '#16a34a' : '#cbd5e1', color: '#fff', fontWeight: '600', fontSize: '13.5px', cursor: canAddNote ? 'pointer' : 'not-allowed', flexShrink: 0 }}
                       >
                         + Добавить заметку
                       </button>
@@ -343,12 +376,12 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
                   <button
                     type="button"
                     onClick={() => setConfirmReturn(true)}
-                    style={{ width: '100%', padding: '10px', borderRadius: '10px', border: '1px solid #cbd5e1', background: '#ffffff', color: '#334155', fontWeight: '700', fontSize: '13.5px', cursor: 'pointer' }}
+                    style={{ width: '100%', padding: '10px', borderRadius: '10px', border: '1px solid #cbd5e1', background: '#ffffff', color: '#334155', fontWeight: '700', fontSize: '13.5px', cursor: 'pointer', flexShrink: 0 }}
                   >
                     ✅ Сдать участок
                   </button>
                 ) : (
-                  <div style={{ padding: '12px', background: '#f8fafc', borderRadius: '10px', border: '1px solid #cbd5e1', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                  <div style={{ padding: '12px', background: '#f8fafc', borderRadius: '10px', border: '1px solid #cbd5e1', display: 'flex', flexDirection: 'column', gap: '8px', flexShrink: 0 }}>
                     <div style={{ fontSize: '13.5px', color: '#334155', fontWeight: '500', lineHeight: '1.4' }}>
                       Сдать участок? Личные заметки и группа будут очищены, а участок уйдёт на обязательный отдых на 6 мес. (грубые отказы сохранятся).
                     </div>
