@@ -60,8 +60,8 @@
 /* Liquid / Thick Glass UI Effects */
 .glass-sheet {
   background: linear-gradient(180deg, rgba(250, 248, 255, 0.30) 0%, rgba(237, 233, 254, 0.22) 100%) !important;
-  backdrop-filter: blur(10px) saturate(150%) !important;
-  -webkit-backdrop-filter: blur(10px) saturate(150%) !important;
+  backdrop-filter: blur(6px) saturate(145%) !important;
+  -webkit-backdrop-filter: blur(6px) saturate(145%) !important;
   border-top-left-radius: 20px !important;
   border-top-right-radius: 20px !important;
   border-top: 1px solid rgba(255, 255, 255, 0.75) !important;
@@ -88,13 +88,15 @@
   border-left: 1.5px solid rgba(255, 255, 255, 0.75) !important;
   border-right: 1px solid rgba(255, 255, 255, 0.35) !important;
   border-bottom: 1px solid rgba(88, 60, 135, 0.25) !important;
-  box-shadow: 0 4px 12px rgba(46, 16, 101, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+  box-shadow: 0 8px 20px rgba(46, 16, 101, 0.15), inset 0 1px 1px rgba(255, 255, 255, 0.85), inset 0 -2px 4px rgba(46, 16, 101, 0.12) !important;
+  border-radius: 14px !important;
   color: #2e1065 !important;
-  transition: transform 0.15s ease, background 0.15s ease !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease !important;
 }
 
 .glass-btn:active {
-  transform: scale(0.985) !important;
+  transform: scale(0.98) !important;
+  box-shadow: 0 2px 8px rgba(46, 16, 101, 0.12), inset 0 2px 4px rgba(46, 16, 101, 0.22) !important;
 }
 
 .glass-btn-active {
