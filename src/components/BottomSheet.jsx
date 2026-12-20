@@ -1,8 +1,9 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { ChevronUp, CheckCircle2 } from 'lucide-react';
 
 export default function BottomSheet({ myTerritories = [], isCollapsed, onToggle, onSelectTerritory }) {
   const touchStartY = useRef(0);
+  const [cardTouchY, setCardTouchY] = useState(null);
 
   const handleTouchStart = (e) => {
     touchStartY.current = e.touches[0].clientY;
@@ -98,6 +99,16 @@ export default function BottomSheet({ myTerritories = [], isCollapsed, onToggle,
                 onToggle();
                 onSelectTerritory(t);
               }}
+              onTouchStart={(e) => setCardTouchY(e.touches[0].clientY)}
+              onTouchEnd={(e) => {
+                if (cardTouchY !== null && Math.abs(e.changedTouches[0].clientY - cardTouchY) < 8) {
+                  e.preventDefault();
+                  setCardTouchY(null);
+                  onToggle();
+                  onSelectTerritory(t);
+                }
+                setCardTouchY(null);
+              }}
               style={{
                 width: '100%',
                 textAlign: 'left',
@@ -110,6 +121,7 @@ export default function BottomSheet({ myTerritories = [], isCollapsed, onToggle,
                 borderRadius: '12px',
                 cursor: 'pointer',
                 transition: 'background-color 0.2s, border-color 0.2s',
+                touchAction: 'manipulation',
               }}
             >
               <div>
