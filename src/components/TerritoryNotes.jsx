@@ -11,7 +11,7 @@ export default function TerritoryNotes({ notes, setNotes, expandedNoteId, setExp
   const canAddNote = notes.length === 0 || notes[notes.length - 1].text.trim().length > 0;
 
   return (
-    <div style={{ padding: '10px', background: '#f8fafc', borderRadius: '10px', border: '1px solid #e2e8f0', display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0, overflow: 'hidden' }}>
+    <div style={{ width: '100%', display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0, overflow: 'hidden' }}>
       <div style={{ fontSize: '13.5px', fontWeight: '700', color: '#1e293b', marginBottom: '8px', flexShrink: 0 }}>
         Личные заметки
       </div>
@@ -24,11 +24,13 @@ export default function TerritoryNotes({ notes, setNotes, expandedNoteId, setExp
               <div
                 key={n.id}
                 onClick={(e) => e.stopPropagation()}
+                className="glass-card"
                 style={{
                   padding: '8px 10px',
-                  background: '#fff',
+                  background: 'linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(245, 243, 255, 0.88) 100%)',
                   borderRadius: '8px',
-                  border: '1px solid #cbd5e1',
+                  border: '1px solid rgba(139, 92, 246, 0.25)',
+                  boxShadow: '0 3px 8px rgba(88, 60, 135, 0.1), inset 0 1px 0 #ffffff',
                   display: 'flex',
                   alignItems: 'flex-start',
                   justifyContent: 'space-between',
@@ -113,9 +115,9 @@ export default function TerritoryNotes({ notes, setNotes, expandedNoteId, setExp
                       width: '30px',
                       height: '30px',
                       borderRadius: '6px',
-                      border: '1px solid #fecdd3',
-                      background: '#fff1f2',
-                      color: '#e11d48',
+                      border: '1px solid #cbd5e1',
+                      background: 'rgba(248, 250, 252, 0.9)',
+                      color: '#64748b',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -134,6 +136,7 @@ export default function TerritoryNotes({ notes, setNotes, expandedNoteId, setExp
       <button
         type="button"
         disabled={!canAddNote}
+        className={canAddNote ? 'glass-btn-active' : 'glass-btn'}
         onClick={(e) => {
           e.stopPropagation();
           const newId = Date.now();
@@ -144,8 +147,9 @@ export default function TerritoryNotes({ notes, setNotes, expandedNoteId, setExp
           width: '100%',
           padding: '9px',
           borderRadius: '8px',
-          border: 'none',
-          background: canAddNote ? '#16a34a' : '#cbd5e1',
+          background: canAddNote ? 'linear-gradient(135deg, #6d4ca6 0%, #583c87 100%)' : 'rgba(167, 139, 250, 0.45)',
+          boxShadow: canAddNote ? '0 4px 12px rgba(88, 60, 135, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.3)' : 'none',
+          border: canAddNote ? '1px solid rgba(255, 255, 255, 0.22)' : '1px solid rgba(139, 92, 246, 0.2)',
           color: '#fff',
           fontWeight: '600',
           fontSize: '13.5px',

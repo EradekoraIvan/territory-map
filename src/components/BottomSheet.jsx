@@ -20,6 +20,7 @@ export default function BottomSheet({ myTerritories = [], isCollapsed, onToggle,
 
   return (
     <div
+      className="glass-sheet"
       style={{
         position: 'fixed',
         bottom: 0,
@@ -28,11 +29,12 @@ export default function BottomSheet({ myTerritories = [], isCollapsed, onToggle,
         zIndex: 1080,
         maxWidth: '600px',
         margin: '0 auto',
-        backgroundColor: '#ffffff',
+        backgroundColor: 'rgba(237, 233, 254, 0.82)',
+        backdropFilter: 'blur(22px)',
+        WebkitBackdropFilter: 'blur(22px)',
         borderTopLeftRadius: '18px',
         borderTopRightRadius: '18px',
-        boxShadow: '0 -6px 24px rgba(15, 23, 42, 0.16)',
-        borderTop: '1px solid #e2e8f0',
+        boxShadow: '0 -8px 24px rgba(46, 16, 101, 0.2)',
         transform: isCollapsed ? 'translateY(calc(100% - 54px))' : 'translateY(0)',
         transition: 'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)',
         willChange: 'transform',
@@ -46,7 +48,7 @@ export default function BottomSheet({ myTerritories = [], isCollapsed, onToggle,
           padding: '12px 16px',
           cursor: 'pointer',
           userSelect: 'none',
-          backgroundColor: '#ffffff',
+          backgroundColor: 'transparent',
           borderTopLeftRadius: '18px',
           borderTopRightRadius: '18px',
           touchAction: 'none',
@@ -65,7 +67,7 @@ export default function BottomSheet({ myTerritories = [], isCollapsed, onToggle,
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#16a34a', display: 'inline-block' }} />
             <span style={{ fontWeight: 700, fontSize: '15px', color: '#0f172a' }}>Мои участки</span>
-            <span style={{ backgroundColor: '#dcfce7', color: '#15803d', fontSize: '12px', fontWeight: 600, padding: '2px 8px', borderRadius: '999px' }}>
+            <span style={{ backgroundColor: 'rgba(88, 60, 135, 0.14)', color: '#583c87', fontSize: '12px', fontWeight: 600, padding: '2px 8px', borderRadius: '999px' }}>
               {myTerritories.length}
             </span>
           </div>

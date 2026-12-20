@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Plus, Trash2, AlertTriangle, Users, ArrowLeftRight, ChevronDown, X } from 'lucide-react';
+import { Plus, Trash2, AlertTriangle, Users, ArrowLeftRight, ChevronDown, X, CheckCircle2 } from 'lucide-react';
 import TerritoryNotes from './TerritoryNotes';
 import TerritoryRefusals from './TerritoryRefusals';
 import TerritoryGroup from './TerritoryGroup';
@@ -15,6 +15,7 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
   const [isClosing, setIsClosing] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
   const [confirmReturn, setConfirmReturn] = useState(false);
+  const [isDistrictOpen, setIsDistrictOpen] = useState(false);
   
   const [notesByTerritory, setNotesByTerritory] = useState({});
   const [partnersByTerritory, setPartnersByTerritory] = useState({});
@@ -42,6 +43,7 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
     setIsMinimized(initialMinimized);
     setIsClosing(false);
     setConfirmReturn(false);
+    setIsDistrictOpen(false);
     setActiveTab(null);
     setExpandedNoteId(null);
     const frame = requestAnimationFrame(() => setIsVisible(true));
@@ -119,7 +121,7 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
         transition: 'opacity 0.5s ease, background-color 0.5s ease'
       }}
     >
-      <div className="modal-card tm-modal-card" 
+      <div className="tm-modal-card glass-sheet" 
         onClick={(e) => { 
           if (isMinimized) {
             setIsMinimized(false);
@@ -133,7 +135,9 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
         onTouchStart={handleTouchStart}
         onTouchEnd={isMinimized ? handleSwipeUp : handleSwipeDown}
         style={{ 
-          backgroundColor: '#f8fafc', 
+          backgroundColor: 'rgba(237, 233, 254, 0.78)', 
+          backdropFilter: 'blur(22px)', 
+          WebkitBackdropFilter: 'blur(22px)', 
           color: '#0f172a', 
           width: '100%', 
           maxWidth: '600px', 
@@ -141,8 +145,11 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
           maxHeight: '92dvh', 
           borderTopLeftRadius: '18px', 
           borderTopRightRadius: '18px', 
-          padding: '12px 16px 14px 16px', 
-          boxShadow: '0 -10px 30px -5px rgba(15, 23, 42, 0.15)', 
+          borderBottomLeftRadius: 0,
+          borderBottomRightRadius: 0,
+          padding: '0 0 8px 0', 
+          boxSizing: 'border-box',
+          boxShadow: '0 -12px 32px rgba(46, 26, 71, 0.25)', 
           display: 'flex', 
           flexDirection: 'column', 
           overflow: 'hidden',
@@ -153,50 +160,60 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
           animation: isClosing ? 'none' : undefined
         }}
       >
-        <div className="modal-header" 
+        <div className="tm-modal-header glass-header-plum" 
           onTouchStart={handleTouchStart} 
           onTouchEnd={isMinimized ? handleSwipeUp : handleSwipeDown} 
           style={{ 
             display: 'flex', 
             flexDirection: 'column', 
-            paddingBottom: '8px', 
-            borderBottom: '1px solid rgba(226, 232, 240, 0.8)', 
+            background: 'linear-gradient(135deg, rgba(88, 60, 135, 0.84) 0%, rgba(67, 43, 108, 0.88) 100%)',
+            borderBottom: '1px solid rgba(255, 255, 255, 0.18)',
+            color: '#ffffff',
+            padding: '8px 10px 8px 10px',
             flexShrink: 0,
-            backgroundColor: 'rgba(248, 250, 252, 0.85)',
             backdropFilter: 'blur(12px)',
-            WebkitBackdropFilter: 'blur(12px)'
+            WebkitBackdropFilter: 'blur(12px)',
+            width: '100%',
+            boxSizing: 'border-box',
+            alignItems: 'stretch',
+            position: 'relative',
+            zIndex: 2,
+            boxShadow: '0 4px 14px rgba(46, 16, 101, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28)'
           }}
         >
-          <div style={{ width: '36px', height: '4px', borderRadius: '999px', backgroundColor: '#cbd5e1', margin: '0 auto 6px auto' }} />
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-            <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                <h3 style={{ margin: 0, fontSize: '17px', fontWeight: '800' }}>{territory.name || `Участок №${territory.id}`}</h3>
-                <span className={`status-pill status-${territory.status}`} style={{ fontSize: '11px', padding: '2px 8px' }}>
-                  {isMine && 'Мой'}
-                  {territory.status === 'free' && 'Свободен'}
-                  {territory.status === 'stale' && 'Залежался'}
-                  {territory.status === 'occupied' && 'Занят'}
-                  {territory.status === 'resting' && 'Отдых'}
-                </span>
-                {isMinimized && <span style={{ fontSize: '13px', color: '#64748b' }}>• Развернуть</span>}
-              </div>
-              {districtOnly && !isMinimized && <div style={{ fontSize: '13px', color: '#475569', marginTop: '2px' }}>Район: {districtOnly}</div>}
+          <div style={{ width: '36px', height: '4px', borderRadius: '999px', backgroundColor: 'rgba(255, 255, 255, 0.4)', margin: '0 auto 2px auto' }} />
+          <div style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+              <h3 style={{ margin: 0, fontSize: '17px', fontWeight: '800', color: '#ffffff' }}>{territory.name || `Участок №${territory.id}`}</h3>
+              {districtOnly && !isMinimized && (
+                <button type="button" title="Показать/скрыть улицы" onClick={(e) => { e.stopPropagation(); setIsDistrictOpen(!isDistrictOpen); }} style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '22px', height: '22px', color: '#ffffff', background: 'rgba(255, 255, 255, 0.16)', border: '1px solid rgba(255, 255, 255, 0.28)', borderRadius: '999px', padding: 0, cursor: 'pointer' }}>
+                  <ChevronDown size={14} style={{ transform: isDistrictOpen ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 0.2s' }} />
+                </button>
+              )}
+              <span className={isMine ? undefined : `status-pill status-${territory.status}`} style={isMine ? { backgroundColor: '#dcfce7', color: '#15803d', borderRadius: '999px', padding: '2px 9px', fontSize: '11px', fontWeight: 700 } : { fontSize: '11px', padding: '2px 8px' }}>
+                {isMine && 'Мой'}
+                {territory.status === 'free' && 'Свободен'}
+                {territory.status === 'stale' && 'Залежался'}
+                {territory.status === 'occupied' && 'Занят'}
+                {territory.status === 'resting' && 'Отдых'}
+              </span>
+              {isMinimized && <span style={{ fontSize: '13px', color: '#64748b' }}>• Развернуть</span>}
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginLeft: 'auto', marginTop: '-4px', marginRight: '-2px' }}>
               {isMine && myCount > 1 && (
-                <button type="button" onClick={onSwitchTerritory} title="Следующий мой участок" style={{ background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: '50%', width: '34px', height: '34px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: '#2563eb', flexShrink: 0 }}>
+                <button type="button" onClick={onSwitchTerritory} title="Следующий мой участок" style={{ background: 'rgba(255, 255, 255, 0.16)', border: '1px solid rgba(255, 255, 255, 0.28)', borderRadius: '50%', width: '30px', height: '30px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: '#ffffff', flexShrink: 0 }}>
                   <ArrowLeftRight size={17} />
                 </button>
               )}
-              <button type="button" onClick={(e) => { e.stopPropagation(); handleSmoothClose(); }} title="Закрыть и вернуться к списку" style={{ background: '#f1f5f9', border: '1px solid #cbd5e1', borderRadius: '50%', width: '34px', height: '34px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: '#475569', flexShrink: 0 }}>
+              <button type="button" onClick={(e) => { e.stopPropagation(); handleSmoothClose(); }} title="Закрыть и вернуться к списку" style={{ background: 'rgba(255, 255, 255, 0.16)', border: '1px solid rgba(255, 255, 255, 0.28)', borderRadius: '50%', width: '30px', height: '30px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: '#ffffff', flexShrink: 0 }}>
                 <X size={17} />
               </button>
             </div>
           </div>
+          {districtOnly && !isMinimized && isDistrictOpen && <div style={{ fontSize: '12.5px', color: '#ede9fe', marginTop: '4px' }}>Район: {districtOnly}</div>}
         </div>
         {!isMinimized && (
-          <div className="modal-body" style={{ display: 'flex', flexDirection: 'column', flex: 1, overflow: 'hidden' }}>
+          <div className="tm-modal-body" style={{ display: 'flex', flexDirection: 'column', flex: 1, overflow: 'hidden', width: '100%', padding: '8px 10px 0 10px', boxSizing: 'border-box' }}>
         {isClosed && (
           <div style={{ marginTop: '12px', padding: '12px', background: '#fef2f2', borderRadius: '10px', color: '#991b1b', fontSize: '14px' }}>
             {territory.status === 'occupied' ? `🔒 Участок занят до ${territory.until || '15.03.2027'}.` : `⏳ Участок на обязательном отдыхе (6 мес.) до ${territory.until || '10.05.2027'}.`}
@@ -264,10 +281,27 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
                 !confirmReturn ? (
                   <button
                     type="button"
+                    className="glass-btn"
                     onClick={() => setConfirmReturn(true)}
-                    style={{ width: '100%', padding: '10px', borderRadius: '10px', border: '1px solid #cbd5e1', background: '#ffffff', color: '#334155', fontWeight: '700', fontSize: '13.5px', cursor: 'pointer', flexShrink: 0 }}
+                    style={{ 
+                      width: '100%', 
+                      padding: '10px', 
+                      borderRadius: '10px', 
+                      border: '1px solid rgba(139, 92, 246, 0.25)', 
+                      background: 'linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(243, 238, 255, 0.88) 100%)', 
+                      boxShadow: '0 3px 8px rgba(88, 60, 135, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95)',
+                      color: '#2e1065', 
+                      fontWeight: '700', 
+                      fontSize: '13.5px', 
+                      cursor: 'pointer', 
+                      flexShrink: 0, 
+                      display: 'flex', 
+                      alignItems: 'center', 
+                      justifyContent: 'center', 
+                      gap: '6px' 
+                    }}
                   >
-                    ✅ Сдать участок
+                    <CheckCircle2 size={16} color="#059669" /> Сдать участок
                   </button>
                 ) : (
                   <div style={{ padding: '12px', background: '#f8fafc', borderRadius: '10px', border: '1px solid #cbd5e1', display: 'flex', flexDirection: 'column', gap: '8px', flexShrink: 0 }}>
@@ -293,12 +327,50 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
                   </div>
                 )
               )}
-              <div onClick={(e) => e.stopPropagation()} className="tm-tabs-row" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', paddingTop: '10px', borderTop: '1px solid #f1f5f9', flexShrink: 0, backgroundColor: '#ffffff' }}>
-                <button type="button" onClick={() => setActiveTab(activeTab === 'refusal' ? null : 'refusal')} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', padding: '11px', borderRadius: '10px', border: activeTab === 'refusal' ? '2px solid #e11d48' : '1px solid #fecdd3', background: activeTab === 'refusal' ? '#ffe4e6' : '#fff1f2', color: '#be123c', fontWeight: '700', fontSize: '13.5px', cursor: 'pointer' }}>
-                  <AlertTriangle size={16} /> Грубый отказ ({refusals.length})
+              <div onClick={(e) => e.stopPropagation()} className="tm-tabs-row" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', paddingTop: '10px', borderTop: '1px solid rgba(148, 163, 184, 0.25)', flexShrink: 0, backgroundColor: 'transparent' }}>
+                <button
+                  type="button"
+                  className={activeTab === 'refusal' ? 'glass-btn-active' : 'glass-btn'}
+                  onClick={() => setActiveTab(activeTab === 'refusal' ? null : 'refusal')}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '6px',
+                    padding: '11px',
+                    borderRadius: '10px',
+                    border: activeTab === 'refusal' ? '1px solid rgba(255, 255, 255, 0.25)' : '1px solid rgba(139, 92, 246, 0.25)',
+                    background: activeTab === 'refusal' ? 'linear-gradient(135deg, #6d4ca6 0%, #583c87 100%)' : 'linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(243, 238, 255, 0.88) 100%)',
+                    color: activeTab === 'refusal' ? '#ffffff' : '#2e1065',
+                    boxShadow: activeTab === 'refusal' ? '0 4px 12px rgba(88, 60, 135, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.3)' : '0 3px 8px rgba(88, 60, 135, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95)',
+                    fontWeight: '700',
+                    fontSize: '13.5px',
+                    cursor: 'pointer'
+                  }}
+                >
+                  <AlertTriangle size={15} color="#dc2626" /> Грубый отказ ({refusals.length})
                 </button>
-                <button type="button" onClick={() => setActiveTab(activeTab === 'group' ? null : 'group')} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', padding: '11px', borderRadius: '10px', border: activeTab === 'group' ? '2px solid #16a34a' : '1px solid #bbf7d0', background: activeTab === 'group' ? '#dcfce7' : '#f0fdf4', color: '#15803d', fontWeight: '700', fontSize: '13.5px', cursor: 'pointer' }}>
-                  <Users size={16} /> Группа ({partners.length})
+                <button
+                  type="button"
+                  className={activeTab === 'group' ? 'glass-btn-active' : 'glass-btn'}
+                  onClick={() => setActiveTab(activeTab === 'group' ? null : 'group')}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '6px',
+                    padding: '11px',
+                    borderRadius: '10px',
+                    border: activeTab === 'group' ? '1px solid rgba(255, 255, 255, 0.25)' : '1px solid rgba(139, 92, 246, 0.25)',
+                    background: activeTab === 'group' ? 'linear-gradient(135deg, #6d4ca6 0%, #583c87 100%)' : 'linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(243, 238, 255, 0.88) 100%)',
+                    color: activeTab === 'group' ? '#ffffff' : '#2e1065',
+                    boxShadow: activeTab === 'group' ? '0 4px 12px rgba(88, 60, 135, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.3)' : '0 3px 8px rgba(88, 60, 135, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95)',
+                    fontWeight: '700',
+                    fontSize: '13.5px',
+                    cursor: 'pointer'
+                  }}
+                >
+                  <Users size={15} color="#059669" /> Группа ({partners.length})
                 </button>
               </div>
             </div>
