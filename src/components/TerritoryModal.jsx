@@ -50,6 +50,25 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
     return () => cancelAnimationFrame(frame);
   }, [territoryId, initialMinimized]);
 
+  useEffect(() => {
+    if (!isMinimized && !isClosing) {
+      document.body.classList.add('tm-sheet-expanded');
+      const leafletContainer = document.querySelector('.leaflet-container');
+      const handlePointerDown = (e) => {
+        setExpandedNoteId(null);
+      };
+      if (leafletContainer) {
+        leafletContainer.addEventListener('pointerdown', handlePointerDown);
+      }
+      return () => {
+        document.body.classList.remove('tm-sheet-expanded');
+        if (leafletContainer) {
+          leafletContainer.removeEventListener('pointerdown', handlePointerDown);
+        }
+      };
+    }
+  }, [isMinimized, isClosing]);
+
   const handleSmoothClose = () => {
     if (isClosing) return;
     setIsClosing(true);
@@ -111,7 +130,7 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
       style={{ 
         position: 'fixed', 
         inset: 0, 
-        pointerEvents: isMinimized || isClosing ? 'none' : 'auto',
+        pointerEvents: 'none',
         backgroundColor: isMinimized || !isVisible ? 'rgba(15, 23, 42, 0)' : 'rgba(15, 23, 42, 0.45)', 
         opacity: isClosing ? 0 : 1,
         display: 'flex', 
@@ -153,7 +172,7 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
           display: 'flex', 
           flexDirection: 'column', 
           overflow: 'hidden',
-          pointerEvents: 'auto',
+          pointerEvents: isMinimized ? 'auto' : 'none',
           cursor: isMinimized ? 'pointer' : 'default',
           transform: isClosing ? 'translateY(100%)' : (isVisible ? 'translateY(0)' : 'translateY(100%)'),
           transition: isClosing ? 'transform 0.42s cubic-bezier(0.22, 1, 0.36, 1)' : 'transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), height 0.42s cubic-bezier(0.22, 1, 0.36, 1)',
@@ -178,6 +197,7 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
             alignItems: 'stretch',
             position: 'relative',
             zIndex: 2,
+            pointerEvents: 'auto',
             boxShadow: '0 4px 14px rgba(46, 16, 101, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28)'
           }}
         >
@@ -213,14 +233,14 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
           {districtOnly && !isMinimized && isDistrictOpen && <div style={{ fontSize: '12.5px', color: '#ede9fe', marginTop: '4px' }}>Район: {districtOnly}</div>}
         </div>
         {!isMinimized && (
-          <div className="tm-modal-body" style={{ display: 'flex', flexDirection: 'column', flex: 1, overflow: 'hidden', width: '100%', padding: '8px 10px 0 10px', boxSizing: 'border-box' }}>
+          <div className="tm-modal-body" style={{ display: 'flex', flexDirection: 'column', flex: 1, overflow: 'hidden', width: '100%', padding: '8px 10px 0 10px', boxSizing: 'border-box', pointerEvents: 'none' }}>
         {isClosed && (
-          <div style={{ marginTop: '12px', padding: '12px', background: '#fef2f2', borderRadius: '10px', color: '#991b1b', fontSize: '14px' }}>
+          <div style={{ marginTop: '12px', padding: '12px', background: '#fef2f2', borderRadius: '10px', color: '#991b1b', fontSize: '14px', pointerEvents: 'auto' }}>
             {territory.status === 'occupied' ? `🔒 Участок занят до ${territory.until || '15.03.2027'}.` : `⏳ Участок на обязательном отдыхе (6 мес.) до ${territory.until || '10.05.2027'}.`}
           </div>
         )}
         {isFreeOrStale && (
-          <div style={{ marginTop: '12px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+          <div style={{ marginTop: '12px', display: 'flex', flexDirection: 'column', gap: '10px', pointerEvents: 'auto' }}>
             <div style={{ padding: '10px', background: '#f8fafc', borderRadius: '10px', fontSize: '13.5px', color: '#475569', border: '1px solid #e2e8f0' }}>
               Участок свободен. После подтверждения руководителя вам откроются заметки и история «грубых отказов».
             </div>
@@ -231,17 +251,17 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
         )}
 
         {isMine && (
-          <div className="tm-landscape-grid">
+          <div className="tm-landscape-grid" style={{ pointerEvents: 'none', display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0, overflow: 'hidden' }}>
             <div 
               className="tm-landscape-main"
               onTouchStart={(e) => e.stopPropagation()}
               onTouchEnd={(e) => e.stopPropagation()}
-              style={{ flex: 1, overflow: 'hidden', minHeight: 0, display: 'flex', flexDirection: 'column', gap: '10px', paddingTop: '10px', paddingBottom: '8px' }}
+              style={{ flex: 1, overflow: 'hidden', minHeight: 0, display: 'flex', flexDirection: 'column', gap: '10px', paddingTop: '10px', paddingBottom: '8px', pointerEvents: 'none' }}
             >
               {activeTab !== null ? (
                 <div 
                   onClick={() => setActiveTab(null)} 
-                  style={{ padding: '9px 12px', background: '#f8fafc', borderRadius: '10px', border: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', cursor: 'pointer', fontSize: '13.5px', fontWeight: '700', color: '#475569' }}
+                  style={{ padding: '9px 12px', background: '#f8fafc', borderRadius: '10px', border: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', cursor: 'pointer', fontSize: '13.5px', fontWeight: '700', color: '#475569', pointerEvents: 'auto' }}
                 >
                   <span>📝 Личные заметки ({notes.length})</span>
                   <span style={{ fontSize: '12px', color: '#2563eb' }}>Развернуть</span>
@@ -256,27 +276,31 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
                 />
               )}
               {activeTab === 'refusal' && (
-                <TerritoryRefusals
-                  refusals={refusals}
-                  onAddRefusal={(newRefusal) => {
-                    setRefusalsByTerritory((prev) => ({ ...prev, [territory.id]: [...refusals, newRefusal] }));
-                    setActiveTab(null);
-                  }}
-                  onDeleteRefusal={handleDeleteRefusal}
-                  onInputFocus={handleInputFocus}
-                />
+                <div style={{ pointerEvents: 'auto' }}>
+                  <TerritoryRefusals
+                    refusals={refusals}
+                    onAddRefusal={(newRefusal) => {
+                      setRefusalsByTerritory((prev) => ({ ...prev, [territory.id]: [...refusals, newRefusal] }));
+                      setActiveTab(null);
+                    }}
+                    onDeleteRefusal={handleDeleteRefusal}
+                    onInputFocus={handleInputFocus}
+                  />
+                </div>
               )}
               {activeTab === 'group' && (
-                <TerritoryGroup
-                  partners={partners}
-                  onSelectPartner={handleSelectPartner}
-                  onRemovePartner={handleRemovePartner}
-                  onClearPartners={handleClearPartners}
-                  onInputFocus={handleInputFocus}
-                />
+                <div style={{ pointerEvents: 'auto' }}>
+                  <TerritoryGroup
+                    partners={partners}
+                    onSelectPartner={handleSelectPartner}
+                    onRemovePartner={handleRemovePartner}
+                    onClearPartners={handleClearPartners}
+                    onInputFocus={handleInputFocus}
+                  />
+                </div>
               )}
             </div>
-            <div className="tm-landscape-actions">
+            <div className="tm-landscape-actions" style={{ pointerEvents: 'auto' }}>
               {activeTab === null && (
                 !confirmReturn ? (
                   <button

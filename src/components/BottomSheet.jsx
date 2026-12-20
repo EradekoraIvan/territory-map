@@ -35,17 +35,24 @@ export default function BottomSheet({ myTerritories = [], isCollapsed, onToggle,
         borderTopLeftRadius: '18px',
         borderTopRightRadius: '18px',
         boxShadow: '0 -8px 24px rgba(46, 16, 101, 0.2)',
-        transform: isCollapsed ? 'translateY(calc(100% - 54px))' : 'translateY(0)',
+        transform: isCollapsed ? 'translateY(calc(100% - 48px))' : 'translateY(0)',
         transition: 'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)',
         willChange: 'transform',
+        overflow: 'hidden',
       }}
     >
       <div
+        className="bottom-sheet-handle glass-header-plum"
         onClick={onToggle}
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
         style={{
-          padding: '12px 16px',
+          height: '48px',
+          boxSizing: 'border-box',
+          padding: '6px 12px',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
           cursor: 'pointer',
           userSelect: 'none',
           backgroundColor: 'transparent',
@@ -55,23 +62,24 @@ export default function BottomSheet({ myTerritories = [], isCollapsed, onToggle,
         }}
       >
         <div
+          className="drag-indicator"
           style={{
             width: '36px',
             height: '4px',
             borderRadius: '999px',
-            backgroundColor: '#cbd5e1',
-            margin: '0 auto 8px auto',
+            backgroundColor: 'rgba(255, 255, 255, 0.4)',
+            margin: '0 auto 4px auto',
           }}
         />
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        <div className="sheet-title-row" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', boxSizing: 'border-box' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#16a34a', display: 'inline-block' }} />
-            <span style={{ fontWeight: 700, fontSize: '15px', color: '#0f172a' }}>Мои участки</span>
-            <span style={{ backgroundColor: 'rgba(88, 60, 135, 0.14)', color: '#583c87', fontSize: '12px', fontWeight: 600, padding: '2px 8px', borderRadius: '999px' }}>
+            <span style={{ width: '9px', height: '9px', borderRadius: '50%', backgroundColor: '#4ade80', boxShadow: '0 0 6px rgba(74, 222, 128, 0.8)', display: 'inline-block' }} />
+            <span style={{ fontWeight: 700, fontSize: '15px', color: '#ffffff' }}>Мои участки</span>
+            <span style={{ backgroundColor: 'rgba(255, 255, 255, 0.18)', color: '#ffffff', border: '1px solid rgba(255, 255, 255, 0.25)', fontSize: '12px', fontWeight: 600, padding: '2px 8px', borderRadius: '999px' }}>
               {myTerritories.length}
             </span>
           </div>
-          <div style={{ transform: isCollapsed ? 'rotate(0deg)' : 'rotate(180deg)', transition: 'transform 0.5s cubic-bezier(0.22, 1, 0.36, 1)', display: 'flex', alignItems: 'center', color: '#64748b' }}>
+          <div style={{ transform: isCollapsed ? 'rotate(0deg)' : 'rotate(180deg)', transition: 'transform 0.5s cubic-bezier(0.22, 1, 0.36, 1)', display: 'flex', alignItems: 'center', color: '#ffffff' }}>
             <ChevronUp size={20} />
           </div>
         </div>

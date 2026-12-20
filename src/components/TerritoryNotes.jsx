@@ -11,13 +11,13 @@ export default function TerritoryNotes({ notes, setNotes, expandedNoteId, setExp
   const canAddNote = notes.length === 0 || notes[notes.length - 1].text.trim().length > 0;
 
   return (
-    <div style={{ width: '100%', display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0, overflow: 'hidden' }}>
-      <div style={{ fontSize: '13.5px', fontWeight: '700', color: '#1e293b', marginBottom: '8px', flexShrink: 0 }}>
+    <div style={{ width: '100%', display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0, overflow: 'hidden', pointerEvents: 'none' }}>
+      <div style={{ fontSize: '13.5px', fontWeight: '700', color: '#1e293b', marginBottom: '8px', flexShrink: 0, pointerEvents: 'auto' }}>
         Личные заметки
       </div>
 
       {notes.length > 0 && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', marginBottom: '8px', maxHeight: '100%', overflowY: 'auto' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', marginBottom: '8px', maxHeight: '100%', overflowY: 'auto', pointerEvents: 'auto' }}>
           {notes.map((n) => {
             const isExpanded = expandedNoteId === n.id;
             return (
@@ -155,6 +155,7 @@ export default function TerritoryNotes({ notes, setNotes, expandedNoteId, setExp
           fontSize: '13.5px',
           cursor: canAddNote ? 'pointer' : 'not-allowed',
           flexShrink: 0,
+          pointerEvents: 'auto',
         }}
       >
         + Добавить заметку
