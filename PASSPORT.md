@@ -9,6 +9,8 @@ UI-прототип карты обхода участков успешно ре
 - **Установленные библиотеки**: `react`, `react-dom`, `leaflet`, `react-leaflet`, `lucide-react`
 
 ## Выполнено
+- Исправлена структура JSX в TerritoryModal.jsx (удалены дублирующиеся закрывающие теги)
+
 - Подключены стили Leaflet (`import 'leaflet/dist/leaflet.css';`) в `src/main.jsx`.
 - Созданы компоненты `HelpModal`, `BottomSheet`, `TerritoryModal`, `AuthScreen`, `api.js` и файл `territoriesData.js`.
 - Интегрирован `AuthScreen` и проверка сессии (`getStoredSession`, `clearSession`) в `src/App.jsx`.
