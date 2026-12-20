@@ -1,16 +1,19 @@
 import React from 'react';
-import { X } from 'lucide-react';
+import { X, Map } from 'lucide-react';
 export default function HelpModal({ isOpen, onClose }) {
   if (isOpen === false) return null;
   return (
     <div onClick={onClose} style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(15, 23, 42, 0.6)', backdropFilter: 'blur(3px)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px', zIndex: 1200 }}>
-      <div onClick={(e) => e.stopPropagation()} style={{ backgroundColor: '#ffffff', color: '#0f172a', width: '100%', maxWidth: '460px', maxHeight: '88vh', overflowY: 'auto', borderRadius: '18px', padding: '20px', boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.25)', fontSize: '14.5px', lineHeight: '1.5' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-          <h3 style={{ margin: 0, fontSize: '17px', fontWeight: '800' }}>🗺️ КАК ПОЛЬЗОВАТЬСЯ КАРТОЙ?</h3>
-          <button onClick={onClose} aria-label="Закрыть" style={{ background: '#f1f5f9', border: 'none', borderRadius: '50%', width: '34px', height: '34px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: '#475569', flexShrink: 0 }}>
+      <div onClick={(e) => e.stopPropagation()} className="modal-card glass-sheet" style={{ overflow: 'hidden', borderRadius: '18px', color: '#0f172a', width: '100%', maxWidth: '460px', maxHeight: '88vh', overflowY: 'auto', padding: '20px', boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.25)', fontSize: '14.5px', lineHeight: '1.5' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px', borderBottom: '1.5px solid #ffffff', paddingBottom: '10px' }}>
+          <h3 style={{ margin: 0, fontSize: '17px', fontWeight: '800', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <Map size={18} color="#583c87" style={{ flexShrink: 0 }} /> <span>Как пользоваться картой?</span>
+          </h3>
+          <button onClick={onClose} aria-label="Закрыть" style={{ background: '#f1f5f9', border: 'none', borderRadius: '50%', width: '34px', height: '34px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: '#475569', flexShrink: 0, marginRight: '-6px', marginTop: '-4px' }}>
             <X size={18} />
           </button>
         </div>
+
         <div style={{ marginBottom: '14px' }}>
           <p style={{ fontWeight: '700', margin: '0 0 8px 0', color: '#1e293b' }}>Что значат цвета:</p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
@@ -39,7 +42,7 @@ export default function HelpModal({ isOpen, onClose }) {
             </div>
           </div>
         </div>
-        <button onClick={onClose} style={{ width: '100%', padding: '13px', borderRadius: '12px', border: 'none', background: '#2563eb', color: '#fff', fontWeight: '700', fontSize: '15px', cursor: 'pointer' }}>
+        <button onClick={onClose} className="glass-btn-active" style={{ width: '100%', padding: '13px', borderRadius: '12px', border: 'none', background: '#2563eb', color: '#fff', fontWeight: '700', fontSize: '15px', cursor: 'pointer' }}>
           Понятно, к карте!
         </button>
       </div>

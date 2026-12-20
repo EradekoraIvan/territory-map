@@ -90,7 +90,7 @@ export default function App() {
       <button
         onClick={() => setIsHelpOpen(true)}
         title="Справка и правила"
-        style={{ position: 'fixed', top: '16px', right: '16px', zIndex: 1050, width: '44px', height: '44px', borderRadius: '50%', backgroundColor: '#ffffff', color: '#1e293b', border: '1px solid #cbd5e1', boxShadow: '0 4px 12px rgba(0,0,0,0.15)', fontSize: '20px', fontWeight: '800', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+        style={{ position: 'fixed', top: '16px', right: '16px', zIndex: 1050, width: '44px', height: '44px', borderRadius: '50%', background: 'linear-gradient(180deg, rgba(102, 71, 154, 0.90) 0%, rgba(84, 57, 128, 0.94) 100%)', color: '#ffffff', border: '1px solid rgba(255, 255, 255, 0.45)', boxShadow: '0 4px 12px rgba(46, 26, 71, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.5)', fontSize: '20px', fontWeight: '800', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
       >
         ?
       </button>
