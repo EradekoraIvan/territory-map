@@ -164,3 +164,23 @@ body.tm-sheet-expanded .leaflet-interactive {
 }
 
 
+@keyframes tapRipple {
+  0% { transform: scale(0.85); opacity: 0.9; }
+  50% { transform: scale(1.25); opacity: 0.35; }
+  100% { transform: scale(0.85); opacity: 0.9; }
+}
+@keyframes tapFingerPress {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(2px) scale(0.9); }
+}
+@keyframes polyPulseOnce {
+  0%, 100% { fill-opacity: 0.38; stroke-width: 2; }
+  50% { fill-opacity: 0.72; stroke-width: 3.5; }
+}
+.pulse-mine-init {
+  animation: polyPulseOnce 1.25s ease-in-out 2;
+}
+.pulse-stale-init {
+  animation: polyPulseOnce 1.3s ease-in-out 3;
+}
+

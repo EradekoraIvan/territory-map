@@ -158,6 +158,10 @@ export default function AuthScreen({ onAuthenticated }) {
                   placeholder="+380..."
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
+                  onFocus={(e) => {
+                    const el = e.target;
+                    setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'center' }), 280);
+                  }}
                   style={{ width: '100%', boxSizing: 'border-box', padding: '12px 14px 12px 42px', borderRadius: '12px', border: '1px solid #cbd5e1', fontSize: '16px', outline: 'none', backgroundColor: '#fff', color: '#0f172a' }}
                 />
               </div>
