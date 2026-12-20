@@ -281,7 +281,7 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
                 !confirmReturn ? (
                   <button
                     type="button"
-                    className="glass-btn"
+                    className="glass-btn glass-tint-emerald"
                     onClick={() => setConfirmReturn(true)}
                     style={{ 
                       width: '100%', 
@@ -330,7 +330,7 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
               <div onClick={(e) => e.stopPropagation()} className="tm-tabs-row" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', paddingTop: '10px', borderTop: '1px solid rgba(148, 163, 184, 0.25)', flexShrink: 0, backgroundColor: 'transparent' }}>
                 <button
                   type="button"
-                  className={activeTab === 'refusal' ? 'glass-btn-active' : 'glass-btn'}
+                  className={activeTab === 'refusal' ? 'glass-btn-active' : 'glass-btn glass-tint-rose'}
                   onClick={() => setActiveTab(activeTab === 'refusal' ? null : 'refusal')}
                   style={{
                     display: 'flex',
@@ -352,7 +352,7 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
                 </button>
                 <button
                   type="button"
-                  className={activeTab === 'group' ? 'glass-btn-active' : 'glass-btn'}
+                  className={activeTab === 'group' ? 'glass-btn-active' : 'glass-btn glass-tint-indigo'}
                   onClick={() => setActiveTab(activeTab === 'group' ? null : 'group')}
                   style={{
                     display: 'flex',
