@@ -63,13 +63,6 @@
   .tm-landscape-actions .tm-tabs-row button { width: 100% !important; box-sizing: border-box !important; min-height: 40px !important; }
 }
 
-@media (max-width: 559px) {
-  .tm-modal-card:focus-within .tm-landscape-actions {
-    display: none !important;
-  }
-}
-
-
 /* Liquid / Thick Glass UI Effects */
 /* Liquid / Thick Glass UI Effects */
 .glass-sheet {

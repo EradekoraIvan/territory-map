@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { MapContainer, TileLayer, Polygon, Popup, useMapEvents, Marker, useMap } from 'react-leaflet';
 import L from 'leaflet';
-import { INITIAL_ZOOM, INITIAL_TERRITORIES, INITIAL_CENTER } from './territoriesData';
+import { INITIAL_TERRITORIES } from './territoriesData';
 import HelpModal from './components/HelpModal';
 import BottomSheet from './components/BottomSheet';
 import TerritoryModal from './components/TerritoryModal';
@@ -64,21 +64,47 @@ function AutoClosePopup() {
   return null;
 }
 export default function App() {
+  const [session, setSession] = useState(getStoredSession);
+  if (!session?.token) {
+    return (
+      <AuthScreen
+        pendingPhone={session?.status === 'pending' ? session.phone : undefined}
+        onAuthenticated={(data) => {
+          localStorage.removeItem('rules_seen');
+          setSession(data);
+        }}
+      />
+    );
+  }
+  return <SessionMap onLogout={() => {
+    clearSession();
+    setSession(null);
+  }} />;
+}
+
+function SessionMap({ onLogout }) {
+  const [workById, setWorkById] = useState({});
+  const geoTimer = useRef(null);
+  const showGeoError = (msg) => {
+    clearTimeout(geoTimer.current);
+    setGeoToast(msg);
+    geoTimer.current = setTimeout(() => setGeoToast(''), 4000);
+  };
   const [userPos, setUserPos] = useState(null);
   const [geoToast, setGeoToast] = useState('');
   const [mapStyle, setMapStyle] = useState('scheme');
   const [flyToTarget, setFlyToTarget] = useState(null);
   const [isMapReady, setIsMapReady] = useState(false);
   const [isCameraArrived, setIsCameraArrived] = useState(false);
-  const [session, setSession] = useState(() => getStoredSession());
   const [territories, setTerritories] = useState(INITIAL_TERRITORIES);
   const [selectedTerritory, setSelectedTerritory] = useState(null);
-  const [isHelpOpen, setIsHelpOpen] = useState(false);
+  const [isHelpOpen, setIsHelpOpen] = useState(() => !localStorage.getItem('rules_seen'));
   const [isCollapsed, setIsCollapsed] = useState(true);
   const [requestSent, setRequestSent] = useState({});
   const [showTapHint, setShowTapHint] = useState(false);
 
   useEffect(() => {
+    if (!navigator.geolocation) return;
     const watchId = navigator.geolocation.watchPosition(
       (pos) => setUserPos([pos.coords.latitude, pos.coords.longitude]),
       (err) => console.error(err),
@@ -92,22 +118,13 @@ export default function App() {
     if (closeBtn) closeBtn.click();
   };
 
-  useEffect(() => {
-    if (session && session.token) {
-      const seen = localStorage.getItem('rules_seen');
-      if (!seen) setIsHelpOpen(true);
-    }
-  }, [session]);
+  useEffect(() => () => clearTimeout(geoTimer.current), []);
 
   const handleCloseHelp = () => {
     localStorage.setItem('rules_seen', 'true');
     setIsHelpOpen(false);
     setShowTapHint(true);
   };
-
-  if (!session || !session.token) {
-    return <AuthScreen onAuthenticated={(data) => { localStorage.removeItem('rules_seen'); setIsHelpOpen(true); setSession(data); }} />;
-  }
 
   const myTerritories = territories.filter((t) => t.status === 'mine');
 
@@ -125,10 +142,11 @@ export default function App() {
   };
 
   const handleReturnTerritory = (id) => {
+    setWorkById((prev) => ({ ...prev, [id]: { refusals: prev[id]?.refusals || [] } }));
     setTerritories((prev) =>
       prev.map((t) =>
         t.id === id
-          ? { ...t, status: 'resting', until: '6 мес. отдыха', notes: [], partners: [] }
+          ? { ...t, status: 'resting', until: null }
           : t
       )
     );
@@ -185,9 +203,13 @@ export default function App() {
         onClick={(e) => {
           e.stopPropagation();
           if (userPos) setFlyToTarget({ coords: userPos, ts: Date.now() });
-          if (navigator.geolocation) {
+          if (!navigator.geolocation) {
+            showGeoError("Браузер не поддерживает геолокацию");
+          } else {
             navigator.geolocation.getCurrentPosition(
               (pos) => {
+                clearTimeout(geoTimer.current);
+                setGeoToast('');
                 const c = [pos.coords.latitude, pos.coords.longitude];
                 setUserPos(c);
                 setFlyToTarget({ coords: c, ts: Date.now() });
@@ -197,8 +219,7 @@ export default function App() {
                   const msg = err.code === 1
                     ? 'Доступ к геопозиции закрыт. Разрешите его в настройках браузера или телефона'
                     : 'Не удалось определить локацию. Попробуйте ещё раз';
-                  setGeoToast(msg);
-                  setTimeout(() => setGeoToast(''), 4000);
+                  showGeoError(msg);
                 }
               },
               { enableHighAccuracy: false, timeout: 10000, maximumAge: 15000 }
@@ -213,8 +234,7 @@ export default function App() {
         type="button"
         onClick={(e) => {
           e.stopPropagation();
-          clearSession();
-          setSession(null);
+          onLogout();
         }}
         title="Выйти"
         style={{ position: 'fixed', top: '16px', left: '16px', zIndex: 1100, pointerEvents: 'auto', width: '44px', height: '44px', borderRadius: '50%', background: 'rgba(248, 247, 252, 0.82)', backdropFilter: 'blur(12px) saturate(140%)', WebkitBackdropFilter: 'blur(12px) saturate(140%)', border: '1px solid rgba(255, 255, 255, 0.85)', boxShadow: '0 4px 14px rgba(88, 60, 135, 0.22)', color: '#583c87', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', padding: 0 }}
@@ -300,30 +320,17 @@ export default function App() {
             let fillColor = '#3b82f6';
             let color = '#2563eb';
             let className = '';
-            if (isCameraArrived) {
-              if (t.status === 'stale') {
-                fillColor = '#f59e0b';
-                color = '#d97706';
-                className = 'pulse-stale-init';
-              } else if (t.status === 'occupied' || t.status === 'resting') {
-                fillColor = '#ef4444';
-                color = '#dc2626';
-              } else if (t.status === 'mine') {
-                fillColor = '#22c55e';
-                color = '#16a34a';
-                className = 'pulse-mine-init';
-              }
-            } else {
-              if (t.status === 'stale') {
-                fillColor = '#f59e0b';
-                color = '#d97706';
-              } else if (t.status === 'occupied' || t.status === 'resting') {
-                fillColor = '#ef4444';
-                color = '#dc2626';
-              } else if (t.status === 'mine') {
-                fillColor = '#22c55e';
-                color = '#16a34a';
-              }
+            if (t.status === 'stale') {
+              fillColor = '#f59e0b';
+              color = '#d97706';
+              if (isCameraArrived) className = 'pulse-stale-init';
+            } else if (t.status === 'occupied' || t.status === 'resting') {
+              fillColor = '#ef4444';
+              color = '#dc2626';
+            } else if (t.status === 'mine') {
+              fillColor = '#22c55e';
+              color = '#16a34a';
+              if (isCameraArrived) className = 'pulse-mine-init';
             }
             return (
               <Polygon key={`${t.id}-${isCameraArrived ? 'pulse' : 'idle'}`} positions={t.polygon} pathOptions={{ color, fillColor, fillOpacity: 0.38, weight: 1.5 }} className={className}>
@@ -347,7 +354,10 @@ export default function App() {
       </div>
       {selectedTerritory && (
         <TerritoryModal
+          key={selectedTerritory.id}
           territory={selectedTerritory}
+          work={workById[selectedTerritory.id]}
+          setWorkById={setWorkById}
           onClose={() => setSelectedTerritory(null)}
           onRequest={handleRequest}
           onReturnTerritory={handleReturnTerritory}

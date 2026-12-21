@@ -5,7 +5,7 @@ export function isSoundEnabled() {
   try {
     const val = localStorage.getItem(SOUND_KEY);
     return val === null ? true : val === 'true';
-  } catch (e) {
+  } catch {
     return true;
   }
 }
@@ -13,7 +13,7 @@ export function isSoundEnabled() {
 export function setSoundEnabled(enabled) {
   try {
     localStorage.setItem(SOUND_KEY, enabled ? 'true' : 'false');
-  } catch (e) {}
+  } catch {}
 }
 
 export function playGlassTap() {
@@ -44,5 +44,5 @@ export function playGlassTap() {
 
     createTone(2650, 0.045, 0.024);
     createTone(4180, 0.022, 0.016);
-  } catch (e) {}
+  } catch {}
 }

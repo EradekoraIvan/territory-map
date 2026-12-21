@@ -1,17 +1,19 @@
 export const API_BASE_URL = import.meta.env.VITE_API_URL || '';
 
+const DEMO_CODE = '1234';
 const SESSION_KEY = 'territory_session';
 
-export async function sendOtpCode({ firstName, lastName, phone }) {
+export async function sendOtpCode() {
   // Имитация отправки 4-значного кода в WhatsApp (задержка 400 мс)
   await new Promise((resolve) => setTimeout(resolve, 400));
-  return { ok: true, devCode: '1234' };
+  return { ok: true, devCode: DEMO_CODE };
 }
 
 export async function verifyOtpCode({ firstName, lastName, phone, code }) {
   // Имитация проверки кода
   await new Promise((resolve) => setTimeout(resolve, 500));
   
+  if (code !== DEMO_CODE) return { ok: false };
   const cleanPhone = (phone || '').replace(/\D/g, '');
   const isPending = cleanPhone.endsWith('00');
 

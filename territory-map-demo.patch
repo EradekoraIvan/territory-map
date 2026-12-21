@@ -1,0 +1,685 @@
+diff --git a/src/App.css b/src/App.css
+index 8ff368b..5100e8f 100644
+--- a/src/App.css
++++ b/src/App.css
+@@ -63,13 +63,6 @@
+   .tm-landscape-actions .tm-tabs-row button { width: 100% !important; box-sizing: border-box !important; min-height: 40px !important; }
+ }
+ 
+-@media (max-width: 559px) {
+-  .tm-modal-card:focus-within .tm-landscape-actions {
+-    display: none !important;
+-  }
+-}
+-
+-
+ /* Liquid / Thick Glass UI Effects */
+ /* Liquid / Thick Glass UI Effects */
+ .glass-sheet {
+diff --git a/src/App.jsx b/src/App.jsx
+index 47b0ea9..85b0209 100644
+--- a/src/App.jsx
++++ b/src/App.jsx
+@@ -1,7 +1,7 @@
+ import React, { useState, useEffect, useRef } from 'react';
+ import { MapContainer, TileLayer, Polygon, Popup, useMapEvents, Marker, useMap } from 'react-leaflet';
+ import L from 'leaflet';
+-import { INITIAL_ZOOM, INITIAL_TERRITORIES, INITIAL_CENTER } from './territoriesData';
++import { INITIAL_TERRITORIES } from './territoriesData';
+ import HelpModal from './components/HelpModal';
+ import BottomSheet from './components/BottomSheet';
+ import TerritoryModal from './components/TerritoryModal';
+@@ -64,21 +64,47 @@ function AutoClosePopup() {
+   return null;
+ }
+ export default function App() {
++  const [session, setSession] = useState(getStoredSession);
++  if (!session?.token) {
++    return (
++      <AuthScreen
++        pendingPhone={session?.status === 'pending' ? session.phone : undefined}
++        onAuthenticated={(data) => {
++          localStorage.removeItem('rules_seen');
++          setSession(data);
++        }}
++      />
++    );
++  }
++  return <SessionMap onLogout={() => {
++    clearSession();
++    setSession(null);
++  }} />;
++}
++
++function SessionMap({ onLogout }) {
++  const [workById, setWorkById] = useState({});
++  const geoTimer = useRef(null);
++  const showGeoError = (msg) => {
++    clearTimeout(geoTimer.current);
++    setGeoToast(msg);
++    geoTimer.current = setTimeout(() => setGeoToast(''), 4000);
++  };
+   const [userPos, setUserPos] = useState(null);
+   const [geoToast, setGeoToast] = useState('');
+   const [mapStyle, setMapStyle] = useState('scheme');
+   const [flyToTarget, setFlyToTarget] = useState(null);
+   const [isMapReady, setIsMapReady] = useState(false);
+   const [isCameraArrived, setIsCameraArrived] = useState(false);
+-  const [session, setSession] = useState(() => getStoredSession());
+   const [territories, setTerritories] = useState(INITIAL_TERRITORIES);
+   const [selectedTerritory, setSelectedTerritory] = useState(null);
+-  const [isHelpOpen, setIsHelpOpen] = useState(false);
++  const [isHelpOpen, setIsHelpOpen] = useState(() => !localStorage.getItem('rules_seen'));
+   const [isCollapsed, setIsCollapsed] = useState(true);
+   const [requestSent, setRequestSent] = useState({});
+   const [showTapHint, setShowTapHint] = useState(false);
+ 
+   useEffect(() => {
++    if (!navigator.geolocation) return;
+     const watchId = navigator.geolocation.watchPosition(
+       (pos) => setUserPos([pos.coords.latitude, pos.coords.longitude]),
+       (err) => console.error(err),
+@@ -92,12 +118,7 @@ export default function App() {
+     if (closeBtn) closeBtn.click();
+   };
+ 
+-  useEffect(() => {
+-    if (session && session.token) {
+-      const seen = localStorage.getItem('rules_seen');
+-      if (!seen) setIsHelpOpen(true);
+-    }
+-  }, [session]);
++  useEffect(() => () => clearTimeout(geoTimer.current), []);
+ 
+   const handleCloseHelp = () => {
+     localStorage.setItem('rules_seen', 'true');
+@@ -105,10 +126,6 @@ export default function App() {
+     setShowTapHint(true);
+   };
+ 
+-  if (!session || !session.token) {
+-    return <AuthScreen onAuthenticated={(data) => { localStorage.removeItem('rules_seen'); setIsHelpOpen(true); setSession(data); }} />;
+-  }
+-
+   const myTerritories = territories.filter((t) => t.status === 'mine');
+ 
+   const handleNextTerritory = () => {
+@@ -125,10 +142,11 @@ export default function App() {
+   };
+ 
+   const handleReturnTerritory = (id) => {
++    setWorkById((prev) => ({ ...prev, [id]: { refusals: prev[id]?.refusals || [] } }));
+     setTerritories((prev) =>
+       prev.map((t) =>
+         t.id === id
+-          ? { ...t, status: 'resting', until: '6 мес. отдыха', notes: [], partners: [] }
++          ? { ...t, status: 'resting', until: null }
+           : t
+       )
+     );
+@@ -185,9 +203,13 @@ export default function App() {
+         onClick={(e) => {
+           e.stopPropagation();
+           if (userPos) setFlyToTarget({ coords: userPos, ts: Date.now() });
+-          if (navigator.geolocation) {
++          if (!navigator.geolocation) {
++            showGeoError("Браузер не поддерживает геолокацию");
++          } else {
+             navigator.geolocation.getCurrentPosition(
+               (pos) => {
++                clearTimeout(geoTimer.current);
++                setGeoToast('');
+                 const c = [pos.coords.latitude, pos.coords.longitude];
+                 setUserPos(c);
+                 setFlyToTarget({ coords: c, ts: Date.now() });
+@@ -197,8 +219,7 @@ export default function App() {
+                   const msg = err.code === 1
+                     ? 'Доступ к геопозиции закрыт. Разрешите его в настройках браузера или телефона'
+                     : 'Не удалось определить локацию. Попробуйте ещё раз';
+-                  setGeoToast(msg);
+-                  setTimeout(() => setGeoToast(''), 4000);
++                  showGeoError(msg);
+                 }
+               },
+               { enableHighAccuracy: false, timeout: 10000, maximumAge: 15000 }
+@@ -213,8 +234,7 @@ export default function App() {
+         type="button"
+         onClick={(e) => {
+           e.stopPropagation();
+-          clearSession();
+-          setSession(null);
++          onLogout();
+         }}
+         title="Выйти"
+         style={{ position: 'fixed', top: '16px', left: '16px', zIndex: 1100, pointerEvents: 'auto', width: '44px', height: '44px', borderRadius: '50%', background: 'rgba(248, 247, 252, 0.82)', backdropFilter: 'blur(12px) saturate(140%)', WebkitBackdropFilter: 'blur(12px) saturate(140%)', border: '1px solid rgba(255, 255, 255, 0.85)', boxShadow: '0 4px 14px rgba(88, 60, 135, 0.22)', color: '#583c87', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', padding: 0 }}
+@@ -300,30 +320,17 @@ export default function App() {
+             let fillColor = '#3b82f6';
+             let color = '#2563eb';
+             let className = '';
+-            if (isCameraArrived) {
+-              if (t.status === 'stale') {
+-                fillColor = '#f59e0b';
+-                color = '#d97706';
+-                className = 'pulse-stale-init';
+-              } else if (t.status === 'occupied' || t.status === 'resting') {
+-                fillColor = '#ef4444';
+-                color = '#dc2626';
+-              } else if (t.status === 'mine') {
+-                fillColor = '#22c55e';
+-                color = '#16a34a';
+-                className = 'pulse-mine-init';
+-              }
+-            } else {
+-              if (t.status === 'stale') {
+-                fillColor = '#f59e0b';
+-                color = '#d97706';
+-              } else if (t.status === 'occupied' || t.status === 'resting') {
+-                fillColor = '#ef4444';
+-                color = '#dc2626';
+-              } else if (t.status === 'mine') {
+-                fillColor = '#22c55e';
+-                color = '#16a34a';
+-              }
++            if (t.status === 'stale') {
++              fillColor = '#f59e0b';
++              color = '#d97706';
++              if (isCameraArrived) className = 'pulse-stale-init';
++            } else if (t.status === 'occupied' || t.status === 'resting') {
++              fillColor = '#ef4444';
++              color = '#dc2626';
++            } else if (t.status === 'mine') {
++              fillColor = '#22c55e';
++              color = '#16a34a';
++              if (isCameraArrived) className = 'pulse-mine-init';
+             }
+             return (
+               <Polygon key={`${t.id}-${isCameraArrived ? 'pulse' : 'idle'}`} positions={t.polygon} pathOptions={{ color, fillColor, fillOpacity: 0.38, weight: 1.5 }} className={className}>
+@@ -347,7 +354,10 @@ export default function App() {
+       </div>
+       {selectedTerritory && (
+         <TerritoryModal
++          key={selectedTerritory.id}
+           territory={selectedTerritory}
++          work={workById[selectedTerritory.id]}
++          setWorkById={setWorkById}
+           onClose={() => setSelectedTerritory(null)}
+           onRequest={handleRequest}
+           onReturnTerritory={handleReturnTerritory}
+diff --git a/src/components/AuthScreen.jsx b/src/components/AuthScreen.jsx
+index 7a63ad3..027ea65 100644
+--- a/src/components/AuthScreen.jsx
++++ b/src/components/AuthScreen.jsx
+@@ -1,6 +1,6 @@
+ import React, { useState } from 'react';
+-import { MapPin, Phone, ShieldCheck, Clock, ArrowLeft } from 'lucide-react';
+-import { sendOtpCode, verifyOtpCode, checkAuthStatus, saveSession } from '../services/api';
++import { MapPin, Phone, Clock, ArrowLeft } from 'lucide-react';
++import { sendOtpCode, verifyOtpCode, checkAuthStatus, saveSession, clearSession } from '../services/api';
+ 
+ 
+ const VALID_UA_CODES = new Set(['039','050','063','066','067','068','073','075','077','089','091','092','093','094','095','096','097','098','099']);
+@@ -8,15 +8,13 @@ const VALID_UA_CODES = new Set(['039','050','063','066','067','068','073','075',
+ function formatUaPhone(raw, prevRaw = '', cursorAtEnd = true) {
+   raw = (raw || '').replace(/[^0-9+() -]/g, '');
+   const rawDigits = (raw || '').replace(/\D/g, '');
+-  if (!rawDigits) return '';
++  if (!rawDigits) return raw === '+' ? '+' : '';
+ 
+-  // ???? ???????????? ??????? ????? (?????? ????? ??????) ? ???????? ?????? 38 ??? 380 ? ??????? ???? ?????????
+   if (prevRaw && raw.length < prevRaw.length && (rawDigits === '38' || rawDigits === '380' || rawDigits === '3')) {
+     return '';
+   }
+ 
+-  // ???? ?????? ????? ? ???????? ?????? (?????? ??? ?????????) ? ?? ???????????????, ????? ?????? ?? ??????
+-  if (!cursorAtEnd) {
++  if (!cursorAtEnd || rawDigits === '3' || rawDigits === '38') {
+     return raw;
+   }
+ 
+@@ -25,7 +23,7 @@ function formatUaPhone(raw, prevRaw = '', cursorAtEnd = true) {
+   else if (digits.startsWith('38')) digits = digits.slice(2);
+   else if (digits.startsWith('80')) digits = digits.slice(2);
+   else if (digits.startsWith('0')) digits = digits.slice(1);
+-  digits = digits.slice(0, 9);
++  if (digits.length > 9) return raw;
+ 
+   if (!digits.length) return '+38 (0';
+   let res = '+38 (0' + digits.slice(0, 2);
+@@ -36,7 +34,7 @@ function formatUaPhone(raw, prevRaw = '', cursorAtEnd = true) {
+ }
+ 
+ function validateAuthFields(firstName, lastName, phone) {
+-  const nameRegex = /^[A-Za-zЀ-ӿІіЇїЄєҐґ'-]{2,30}$/;
++  const nameRegex = /^(?=.{2,30}$)\p{L}+(?:['-]\p{L}+)*$/u;
+   const f = (firstName || '').trim();
+   const l = (lastName || '').trim();
+   if (!nameRegex.test(f)) return 'Введите корректное имя (только буквы, минимум 2)';
+@@ -49,11 +47,11 @@ function validateAuthFields(firstName, lastName, phone) {
+   return '';
+ }
+ 
+-export default function AuthScreen({ onAuthenticated }) {
+-  const [step, setStep] = useState('form'); // 'form' | 'otp' | 'pending'
++export default function AuthScreen({ onAuthenticated, pendingPhone }) {
++  const [step, setStep] = useState(pendingPhone ? 'pending' : 'form');
+   const [firstName, setFirstName] = useState('');
+   const [lastName, setLastName] = useState('');
+-  const [phone, setPhone] = useState('');
++  const [phone, setPhone] = useState(pendingPhone || '');
+   const [otpCode, setOtpCode] = useState('');
+   const [devCode, setDevCode] = useState('');
+   const [loading, setLoading] = useState(false);
+@@ -80,7 +78,7 @@ export default function AuthScreen({ onAuthenticated }) {
+       } else {
+         setError('Не удалось отправить код. Попробуйте еще раз.');
+       }
+-    } catch (err) {
++    } catch {
+       setError('Ошибка соединения с сервером');
+     } finally {
+       setLoading(false);
+@@ -115,7 +113,7 @@ export default function AuthScreen({ onAuthenticated }) {
+       } else {
+         setError('Неверный код подтверждения');
+       }
+-    } catch (err) {
++    } catch {
+       setError('Ошибка проверки кода');
+     } finally {
+       setLoading(false);
+@@ -135,7 +133,7 @@ export default function AuthScreen({ onAuthenticated }) {
+       } else {
+         setError('Ответственный за участки еще не подтвердил заявку. Ожидайте.');
+       }
+-    } catch (err) {
++    } catch {
+       setError('Ошибка проверки статуса');
+     } finally {
+       setLoading(false);
+@@ -143,6 +141,7 @@ export default function AuthScreen({ onAuthenticated }) {
+   };
+ 
+   const handleBackToForm = () => {
++    if (step === 'pending') clearSession();
+     setError('');
+     setOtpCode('');
+     setDevCode('');
+@@ -159,7 +158,7 @@ export default function AuthScreen({ onAuthenticated }) {
+           </div>
+           <h1 style={{ margin: 0, fontSize: '22px', fontWeight: '800', color: '#0f172a' }}>Карта участков</h1>
+           <p style={{ margin: 0, fontSize: '14px', color: '#64748b' }}>
+-            {step === 'form' && 'Вход только для возвещателей'}
++            {step === 'form' && 'Демо-режим. Используйте вымышленные данные.'}
+             {step === 'otp' && 'Подтверждение номера'}
+             {step === 'pending' && 'Ожидание подтверждения'}
+           </p>
+@@ -206,11 +205,10 @@ export default function AuthScreen({ onAuthenticated }) {
+                   placeholder="+380..."
+                   value={phone}
+                   onChange={(e) => {
+-              const el = e.target;
+-              const atEnd = el.selectionStart === el.value.length;
+-              setPhone(formatUaPhone(el.value, phone, atEnd));
+-            }}
+-            onBlur={() => setPhone((p) => formatUaPhone(p, '', true))}
++                    const el = e.target;
++                    setPhone(formatUaPhone(el.value, phone, el.selectionStart === el.value.length));
++                  }}
++                  onBlur={() => setPhone((p) => formatUaPhone(p))}
+                   onFocus={(e) => {
+                     const el = e.target;
+                     setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'center' }), 280);
+@@ -234,7 +232,7 @@ export default function AuthScreen({ onAuthenticated }) {
+         {step === 'otp' && (
+           <form onSubmit={handleVerifyOtp} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+             <div style={{ textAlign: 'center', fontSize: '14px', color: '#475569', lineHeight: '1.5' }}>
+-              Мы отправили 4-значный код в WhatsApp на номер <strong style={{ color: '#0f172a' }}>{phone}</strong>.
++              Отправка в WhatsApp имитируется. Номер <strong style={{ color: '#0f172a' }}>{phone}</strong>.
+               {devCode && (
+                 <div style={{ marginTop: '8px', fontSize: '12.5px', color: '#64748b', background: '#f1f5f9', padding: '6px 10px', borderRadius: '8px', display: 'inline-block' }}>
+                   Демо-режим: код <strong>{devCode}</strong>
+@@ -249,7 +247,7 @@ export default function AuthScreen({ onAuthenticated }) {
+                 maxLength={4}
+                 placeholder="1234"
+                 value={otpCode}
+-                onChange={(e) => setOtpCode(e.target.value)}
++                onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, ''))}
+                 style={{ width: '100%', boxSizing: 'border-box', padding: '14px', borderRadius: '12px', border: '1px solid #cbd5e1', fontSize: '24px', textAlign: 'center', letterSpacing: '8px', fontWeight: '700', outline: 'none', backgroundColor: '#fff', color: '#0f172a' }}
+               />
+             </div>
+@@ -264,6 +262,7 @@ export default function AuthScreen({ onAuthenticated }) {
+ 
+             <button
+               type="button"
++              disabled={loading}
+               onClick={handleBackToForm}
+               style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', background: 'transparent', border: 'none', color: '#2563eb', fontWeight: '600', fontSize: '14px', cursor: 'pointer', padding: '6px' }}
+             >
+@@ -282,7 +281,7 @@ export default function AuthScreen({ onAuthenticated }) {
+             <h2 style={{ margin: 0, fontSize: '18px', fontWeight: '700', color: '#0f172a' }}>Заявка отправлена</h2>
+ 
+             <p style={{ margin: 0, fontSize: '14px', color: '#475569', lineHeight: '1.5' }}>
+-              Ожидайте подтверждения ответственного за участки в WhatsApp. После одобрения вы сразу получите доступ к карте.
++              В демо нажмите «Проверить статус», чтобы имитировать одобрение заявки.
+             </p>
+ 
+             <button
+@@ -296,6 +295,7 @@ export default function AuthScreen({ onAuthenticated }) {
+ 
+             <button
+               type="button"
++              disabled={loading}
+               onClick={handleBackToForm}
+               style={{ background: 'transparent', border: 'none', color: '#64748b', fontSize: '13.5px', cursor: 'pointer', padding: '4px' }}
+             >
+diff --git a/src/components/HelpModal.jsx b/src/components/HelpModal.jsx
+index d406c61..7c38401 100644
+--- a/src/components/HelpModal.jsx
++++ b/src/components/HelpModal.jsx
+@@ -1,5 +1,5 @@
+ import React, { useState } from 'react';
+-import { X, Map, ChevronDown, Layers, LocateFixed, LogOut, HelpCircle, Volume2, VolumeX } from 'lucide-react';
++import { Map, ChevronDown, Layers, LocateFixed, LogOut, HelpCircle, Volume2, VolumeX } from 'lucide-react';
+ import { isSoundEnabled, setSoundEnabled, playGlassTap } from '../services/sound';
+ 
+ export default function HelpModal({ isOpen, onClose }) {
+@@ -15,7 +15,6 @@ export default function HelpModal({ isOpen, onClose }) {
+             <Map size={19} color="#583c87" style={{ flexShrink: 0 }} />
+             <span>Как пользоваться картой</span>
+           </h3>
+-          
+         </div>
+ 
+         <div style={{ marginBottom: '14px' }}>
+@@ -24,7 +23,7 @@ export default function HelpModal({ isOpen, onClose }) {
+           </div>
+           <div style={{ display: 'flex', flexDirection: 'column', gap: '7px' }}>
+             <div style={{ padding: '8px 11px', borderRadius: '10px', background: '#f0fdf4', border: '1px solid #bbf7d0', borderLeft: '4px solid #22c55e' }}>
+-              <strong style={{ color: '#15803d' }}>Зелёный — твой участок</strong> (или где ты в группе). Виден только вашей группе.
++              <strong style={{ color: '#15803d' }}>Зелёный — твой участок</strong> (или где ты в группе). В демо у всех одинаковый набор участков.
+             </div>
+             <div style={{ padding: '8px 11px', borderRadius: '10px', background: '#eff6ff', border: '1px solid #bfdbfe', borderLeft: '4px solid #3b82f6' }}>
+               <strong style={{ color: '#1d4ed8' }}>Голубой — свободен</strong>. Можно нажать и запросить для обхода.
+@@ -40,11 +39,11 @@ export default function HelpModal({ isOpen, onClose }) {
+ 
+         <div style={{ marginBottom: '12px', padding: '12px', background: '#f8fafc', borderRadius: '12px', border: '1px solid #e2e8f0' }}>
+           <div style={{ fontSize: '12px', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.04em', color: '#334155', marginBottom: '8px' }}>
+-            Порядок работы
++            Демо-режим. Не вводите реальные данные. При выходе или обновлении страницы изменения исчезнут.
+           </div>
+           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '13.5px', color: '#1e293b' }}>
+-            <div><strong>1. Запрос:</strong> нажми на голубой или жёлтый участок → <strong>«Запросить участок»</strong>. После одобрения ответственным за участки он станет зелёным.</div>
+-            <div><strong>2. На участке:</strong> веди <strong>Заметки</strong> (для своей группы), отмечай <strong>Грубые отказы</strong> (сохраняются навсегда) и добавляй напарников в <strong>Группу</strong>.</div>
++            <div><strong>1. Запрос:</strong> нажми на голубой или жёлтый участок → <strong>«Запросить участок»</strong>. В демо запрос остаётся на этом экране и никому не отправляется.</div>
++            <div><strong>2. На участке:</strong> веди <strong>Заметки</strong>, отмечай <strong>Грубые отказы</strong> и добавляй напарников в <strong>Группу</strong>.</div>
+             <div><strong>3. Сдача:</strong> когда закончил обход — нажми <strong>«Сдать участок»</strong>.</div>
+           </div>
+         </div>
+diff --git a/src/components/TerritoryModal.jsx b/src/components/TerritoryModal.jsx
+index cb3bb45..532aadc 100644
+--- a/src/components/TerritoryModal.jsx
++++ b/src/components/TerritoryModal.jsx
+@@ -1,12 +1,11 @@
+-import React, { useState, useEffect } from 'react';
+-import { Plus, Trash2, AlertTriangle, Users, ArrowLeftRight, ChevronDown, X, CheckCircle2, Crosshair } from 'lucide-react';
++import React, { useState, useEffect, useCallback } from 'react';
++import { AlertTriangle, Users, ArrowLeftRight, ChevronDown, X, CheckCircle2, Crosshair } from 'lucide-react';
+ import TerritoryNotes from './TerritoryNotes';
+ import TerritoryRefusals from './TerritoryRefusals';
+ import TerritoryGroup from './TerritoryGroup';
+ 
+ 
+-export default function TerritoryModal({ territory, onClose, onRequest, requestSent, initialMinimized = false, onReturnTerritory, myCount = 0, onSwitchTerritory, onFocusTerritory }) {
+-  if (!territory) return null;
++export default function TerritoryModal({ territory, work, setWorkById, onClose, onRequest, requestSent, initialMinimized = false, onReturnTerritory, myCount = 0, onSwitchTerritory, onFocusTerritory }) {
+   const isMine = territory.status === 'mine';
+   const isFreeOrStale = territory.status === 'free' || territory.status === 'stale';
+   const isClosed = territory.status === 'occupied' || territory.status === 'resting';
+@@ -17,8 +16,21 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
+   const [confirmReturn, setConfirmReturn] = useState(false);
+   const [isDistrictOpen, setIsDistrictOpen] = useState(false);
+   
+-  const [notesByTerritory, setNotesByTerritory] = useState({});
+-  const [partnersByTerritory, setPartnersByTerritory] = useState({});
++  const territoryId = territory.id;
++  const notes = work?.notes ?? [];
++  const partners = work?.partners ?? [];
++  const refusals = work?.refusals ?? territory.refusals ?? [];
++
++  const update = useCallback((field, value) => {
++    setWorkById((prev) => {
++      const current = prev[territoryId] ?? {};
++      const next = typeof value === 'function' ? value(current[field] ?? []) : value;
++      return { ...prev, [territoryId]: { ...current, [field]: next } };
++    });
++  }, [setWorkById, territoryId]);
++  const setNotes = useCallback((value) => update('notes', value), [update]);
++  const setPartners = (value) => update('partners', value);
++
+   const [expandedNoteId, setExpandedNoteId] = useState(null);
+   useEffect(() => {
+     const vv = window.visualViewport;
+@@ -33,42 +45,18 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
+     };
+     vv.addEventListener('resize', onResize);
+     return () => vv.removeEventListener('resize', onResize);
+-  }, []);
+-
+-  const territoryId = territory.id;
+-  const notes = notesByTerritory[territoryId] || [];
+-  const setNotes = (newNotes) => {
+-    setNotesByTerritory(prev => ({
+-      ...prev,
+-      [territoryId]: typeof newNotes === 'function' ? newNotes(prev[territoryId] || []) : newNotes
+-    }));
+-  };
+-
+-  const partners = partnersByTerritory[territoryId] || [];
+-  const setPartners = (newPartners) => {
+-    setPartnersByTerritory(prev => ({
+-      ...prev,
+-      [territoryId]: typeof newPartners === 'function' ? newPartners(prev[territoryId] || []) : newPartners
+-    }));
+-  };
++  }, [setNotes]);
+ 
+   useEffect(() => {
+-    setIsVisible(false);
+-    setIsMinimized(initialMinimized);
+-    setIsClosing(false);
+-    setConfirmReturn(false);
+-    setIsDistrictOpen(false);
+-    setActiveTab(null);
+-    setExpandedNoteId(null);
+     const frame = requestAnimationFrame(() => setIsVisible(true));
+     return () => cancelAnimationFrame(frame);
+-  }, [territoryId, initialMinimized]);
++  }, []);
+ 
+   useEffect(() => {
+     if (!isMinimized && !isClosing) {
+       document.body.classList.add('tm-sheet-expanded');
+       const leafletContainer = document.querySelector('.leaflet-container');
+-      const handlePointerDown = (e) => {
++      const handlePointerDown = () => {
+         setExpandedNoteId(null);
+               setNotes(prev => prev.filter(n => n.text.trim().length > 0));
+             };
+@@ -82,18 +70,17 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
+         }
+       };
+     }
+-  }, [isMinimized, isClosing]);
++  }, [isMinimized, isClosing, setNotes]);
+ 
+   const handleSmoothClose = () => {
+     if (isClosing) return;
++    setNotes(prev => prev.filter(n => n.text.trim()));
+     setIsClosing(true);
+     setTimeout(() => {
+       onClose();
+     }, 480);
+   };
+   const [activeTab, setActiveTab] = useState(null);
+-  const [refusalsByTerritory, setRefusalsByTerritory] = useState({});
+-  const refusals = refusalsByTerritory[territory.id] ?? (territory.refusals || []);
+   const [touchStartY, setTouchStartY] = useState(null);
+   const handleTouchStart = (e) => setTouchStartY(e.touches[0].clientY);
+   const handleSwipeDown = (e) => {
+@@ -111,10 +98,7 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
+     setTouchStartY(null);
+   };
+   const handleDeleteRefusal = (refusalId) => {
+-    setRefusalsByTerritory((prev) => ({
+-      ...prev,
+-      [territory.id]: refusals.filter((r) => r.id !== refusalId),
+-    }));
++    update('refusals', refusals.filter((r) => r.id !== refusalId));
+   };
+ 
+   const handleRemovePartner = (partnerId) => {
+@@ -133,11 +117,6 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
+     }, 250);
+   };
+ 
+-  const autoResizeTextarea = (el) => {
+-    if (!el) return;
+-    el.style.height = 'auto';
+-    el.style.height = `${el.scrollHeight}px`;
+-  };
+ 
+   return (
+     <div 
+@@ -280,7 +259,7 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
+           <div className="tm-modal-body" onClick={(e) => { if (e.target !== e.currentTarget) return; setActiveTab(null); setConfirmReturn(false); setExpandedNoteId(null); setNotes(prev => prev.filter(n => n.text.trim().length > 0)); }} style={{ display: 'flex', flexDirection: 'column', flex: 1, overflow: 'hidden', width: '100%', padding: '8px 10px 0 10px', boxSizing: 'border-box', pointerEvents: (activeTab !== null || confirmReturn) ? 'auto' : 'none' }}>
+         {isClosed && (
+           <div style={{ marginTop: '12px', padding: '12px', background: '#fef2f2', borderRadius: '10px', color: '#991b1b', fontSize: '14px', pointerEvents: 'auto' }}>
+-            {territory.status === 'occupied' ? `🔒 Участок занят до ${territory.until || '15.03.2027'}.` : `⏳ Участок на обязательном отдыхе (6 мес.) до ${territory.until || '10.05.2027'}.`}
++            {territory.status === 'occupied' ? '🔒 Участок занят' : '⏳ Участок на обязательном отдыхе (6 мес.)'}{territory.until ? ' до ' + territory.until : ''}.
+           </div>
+         )}
+         {isFreeOrStale && (
+@@ -289,7 +268,7 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
+               Участок свободен. После подтверждения ответственного за участки вам откроются заметки и история «грубых отказов».
+             </div>
+             <button onClick={() => onRequest && onRequest(territory.id)} disabled={requestSent} style={{ width: '100%', padding: '13px', borderRadius: '10px', border: 'none', background: requestSent ? '#94a3b8' : '#2563eb', color: '#fff', fontWeight: '700', fontSize: '14.5px', cursor: requestSent ? 'default' : 'pointer' }}>
+-              {requestSent ? '⏳ Запрос отправлен' : 'Запросить участок'}
++              {requestSent ? 'Запрос отмечен (демо)' : 'Запросить участок'}
+             </button>
+           </div>
+         )}
+@@ -328,11 +307,11 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
+                 />
+               )}
+               {activeTab === 'refusal' && (
+-                <div style={{ pointerEvents: 'auto' }}>
++                <div style={{ pointerEvents: 'auto', overflowY: 'auto', minHeight: 0 }}>
+                   <TerritoryRefusals
+                     refusals={refusals}
+                     onAddRefusal={(newRefusal) => {
+-                      setRefusalsByTerritory((prev) => ({ ...prev, [territory.id]: [...refusals, newRefusal] }));
++                      update('refusals', [...refusals, newRefusal]);
+                       setActiveTab(null);
+                     }}
+                     onDeleteRefusal={handleDeleteRefusal}
+@@ -382,7 +361,7 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
+                 ) : (
+                   <div onClick={(e) => e.stopPropagation()} style={{ padding: '12px', background: '#f8fafc', borderRadius: '10px', border: '1px solid #cbd5e1', display: 'flex', flexDirection: 'column', gap: '8px', flexShrink: 0 }}>
+                     <div style={{ fontSize: '13.5px', color: '#334155', fontWeight: '500', lineHeight: '1.4' }}>
+-                      Сдать участок? Заметки и группа будут очищены, а участок уйдёт на обязательный отдых на 6 мес. (грубые отказы сохранятся).
++                      Сдать участок? Заметки и группа будут очищены, а участок уйдёт на обязательный отдых на 6 мес. (отказы остаются до обновления страницы или выхода).
+                     </div>
+                     <div style={{ display: 'flex', gap: '8px' }}>
+                       <button
+@@ -394,7 +373,7 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
+                       </button>
+                       <button
+                         type="button"
+-                        onClick={() => { setNotes([]); setPartners([]); setConfirmReturn(false); onReturnTerritory && onReturnTerritory(territory.id); }}
++                        onClick={() => onReturnTerritory(territory.id)}
+                         style={{ flex: 1, padding: '9px', borderRadius: '8px', border: 'none', background: '#16a34a', color: '#ffffff', fontWeight: '600', fontSize: '13.5px', cursor: 'pointer' }}
+                       >
+                         Да, сдать
+diff --git a/src/components/TerritoryRefusals.jsx b/src/components/TerritoryRefusals.jsx
+index 1943838..93f3f15 100644
+--- a/src/components/TerritoryRefusals.jsx
++++ b/src/components/TerritoryRefusals.jsx
+@@ -4,7 +4,6 @@ import { Trash2 } from 'lucide-react';
+ export default function TerritoryRefusals({ refusals = [], onAddRefusal, onDeleteRefusal, onInputFocus }) {
+   const [refAddress, setRefAddress] = useState('');
+   const [refNote, setRefNote] = useState('');
+-  const [refDate] = useState(new Date().toISOString().slice(0, 10));
+ 
+   const isRefusalValid = refAddress.trim() !== '' && refNote.trim() !== '';
+ 
+@@ -12,11 +11,13 @@ export default function TerritoryRefusals({ refusals = [], onAddRefusal, onDelet
+     e.preventDefault();
+     if (!isRefusalValid) return;
+     
+-    onAddRefusal({ 
++    const now = new Date();
++    const localDay = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
++    onAddRefusal({
+       id: Date.now(), 
+       address: refAddress.trim(), 
+       note: refNote.trim(), 
+-      date: refDate 
++      date: localDay.toISOString().slice(0, 10)
+     });
+     setRefAddress('');
+     setRefNote('');
+diff --git a/src/services/api.js b/src/services/api.js
+index a14caba..6809537 100644
+--- a/src/services/api.js
++++ b/src/services/api.js
+@@ -1,17 +1,19 @@
+ export const API_BASE_URL = import.meta.env.VITE_API_URL || '';
+ 
++const DEMO_CODE = '1234';
+ const SESSION_KEY = 'territory_session';
+ 
+-export async function sendOtpCode({ firstName, lastName, phone }) {
++export async function sendOtpCode() {
+   // Имитация отправки 4-значного кода в WhatsApp (задержка 400 мс)
+   await new Promise((resolve) => setTimeout(resolve, 400));
+-  return { ok: true, devCode: '1234' };
++  return { ok: true, devCode: DEMO_CODE };
+ }
+ 
+ export async function verifyOtpCode({ firstName, lastName, phone, code }) {
+   // Имитация проверки кода
+   await new Promise((resolve) => setTimeout(resolve, 500));
+   
++  if (code !== DEMO_CODE) return { ok: false };
+   const cleanPhone = (phone || '').replace(/\D/g, '');
+   const isPending = cleanPhone.endsWith('00');
+ 
+diff --git a/src/services/sound.js b/src/services/sound.js
+index 80b02c2..48aec9d 100644
+--- a/src/services/sound.js
++++ b/src/services/sound.js
+@@ -5,7 +5,7 @@ export function isSoundEnabled() {
+   try {
+     const val = localStorage.getItem(SOUND_KEY);
+     return val === null ? true : val === 'true';
+-  } catch (e) {
++  } catch {
+     return true;
+   }
+ }
+@@ -13,7 +13,7 @@ export function isSoundEnabled() {
+ export function setSoundEnabled(enabled) {
+   try {
+     localStorage.setItem(SOUND_KEY, enabled ? 'true' : 'false');
+-  } catch (e) {}
++  } catch {}
+ }
+ 
+ export function playGlassTap() {
+@@ -44,5 +44,5 @@ export function playGlassTap() {
+ 
+     createTone(2650, 0.045, 0.024);
+     createTone(4180, 0.022, 0.016);
+-  } catch (e) {}
++  } catch {}
+ }

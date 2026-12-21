@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Map, ChevronDown, Layers, LocateFixed, LogOut, HelpCircle, Volume2, VolumeX } from 'lucide-react';
+import { Map, ChevronDown, Layers, LocateFixed, LogOut, HelpCircle, Volume2, VolumeX } from 'lucide-react';
 import { isSoundEnabled, setSoundEnabled, playGlassTap } from '../services/sound';
 
 export default function HelpModal({ isOpen, onClose }) {
@@ -15,7 +15,6 @@ export default function HelpModal({ isOpen, onClose }) {
             <Map size={19} color="#583c87" style={{ flexShrink: 0 }} />
             <span>Как пользоваться картой</span>
           </h3>
-          
         </div>
 
         <div style={{ marginBottom: '14px' }}>
@@ -24,7 +23,7 @@ export default function HelpModal({ isOpen, onClose }) {
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '7px' }}>
             <div style={{ padding: '8px 11px', borderRadius: '10px', background: '#f0fdf4', border: '1px solid #bbf7d0', borderLeft: '4px solid #22c55e' }}>
-              <strong style={{ color: '#15803d' }}>Зелёный — твой участок</strong> (или где ты в группе). Виден только вашей группе.
+              <strong style={{ color: '#15803d' }}>Зелёный — твой участок</strong> (или где ты в группе). В демо у всех одинаковый набор участков.
             </div>
             <div style={{ padding: '8px 11px', borderRadius: '10px', background: '#eff6ff', border: '1px solid #bfdbfe', borderLeft: '4px solid #3b82f6' }}>
               <strong style={{ color: '#1d4ed8' }}>Голубой — свободен</strong>. Можно нажать и запросить для обхода.
@@ -40,11 +39,11 @@ export default function HelpModal({ isOpen, onClose }) {
 
         <div style={{ marginBottom: '12px', padding: '12px', background: '#f8fafc', borderRadius: '12px', border: '1px solid #e2e8f0' }}>
           <div style={{ fontSize: '12px', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.04em', color: '#334155', marginBottom: '8px' }}>
-            Порядок работы
+            Демо-режим. Не вводите реальные данные. При выходе или обновлении страницы изменения исчезнут.
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '13.5px', color: '#1e293b' }}>
-            <div><strong>1. Запрос:</strong> нажми на голубой или жёлтый участок → <strong>«Запросить участок»</strong>. После одобрения ответственным за участки он станет зелёным.</div>
-            <div><strong>2. На участке:</strong> веди <strong>Заметки</strong> (для своей группы), отмечай <strong>Грубые отказы</strong> (сохраняются навсегда) и добавляй напарников в <strong>Группу</strong>.</div>
+            <div><strong>1. Запрос:</strong> нажми на голубой или жёлтый участок → <strong>«Запросить участок»</strong>. В демо запрос остаётся на этом экране и никому не отправляется.</div>
+            <div><strong>2. На участке:</strong> веди <strong>Заметки</strong>, отмечай <strong>Грубые отказы</strong> и добавляй напарников в <strong>Группу</strong>.</div>
             <div><strong>3. Сдача:</strong> когда закончил обход — нажми <strong>«Сдать участок»</strong>.</div>
           </div>
         </div>

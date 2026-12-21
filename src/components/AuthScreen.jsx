@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { MapPin, Phone, ShieldCheck, Clock, ArrowLeft } from 'lucide-react';
-import { sendOtpCode, verifyOtpCode, checkAuthStatus, saveSession } from '../services/api';
+import { MapPin, Phone, Clock, ArrowLeft } from 'lucide-react';
+import { sendOtpCode, verifyOtpCode, checkAuthStatus, saveSession, clearSession } from '../services/api';
 
 
 const VALID_UA_CODES = new Set(['039','050','063','066','067','068','073','075','077','089','091','092','093','094','095','096','097','098','099']);
@@ -8,15 +8,13 @@ const VALID_UA_CODES = new Set(['039','050','063','066','067','068','073','075',
 function formatUaPhone(raw, prevRaw = '', cursorAtEnd = true) {
   raw = (raw || '').replace(/[^0-9+() -]/g, '');
   const rawDigits = (raw || '').replace(/\D/g, '');
-  if (!rawDigits) return '';
+  if (!rawDigits) return raw === '+' ? '+' : '';
 
-  // ???? ???????????? ??????? ????? (?????? ????? ??????) ? ???????? ?????? 38 ??? 380 ? ??????? ???? ?????????
   if (prevRaw && raw.length < prevRaw.length && (rawDigits === '38' || rawDigits === '380' || rawDigits === '3')) {
     return '';
   }
 
-  // ???? ?????? ????? ? ???????? ?????? (?????? ??? ?????????) ? ?? ???????????????, ????? ?????? ?? ??????
-  if (!cursorAtEnd) {
+  if (!cursorAtEnd || rawDigits === '3' || rawDigits === '38') {
     return raw;
   }
 
@@ -25,7 +23,7 @@ function formatUaPhone(raw, prevRaw = '', cursorAtEnd = true) {
   else if (digits.startsWith('38')) digits = digits.slice(2);
   else if (digits.startsWith('80')) digits = digits.slice(2);
   else if (digits.startsWith('0')) digits = digits.slice(1);
-  digits = digits.slice(0, 9);
+  if (digits.length > 9) return raw;
 
   if (!digits.length) return '+38 (0';
   let res = '+38 (0' + digits.slice(0, 2);
@@ -36,7 +34,7 @@ function formatUaPhone(raw, prevRaw = '', cursorAtEnd = true) {
 }
 
 function validateAuthFields(firstName, lastName, phone) {
-  const nameRegex = /^[A-Za-zЀ-ӿІіЇїЄєҐґ'-]{2,30}$/;
+  const nameRegex = /^(?=.{2,30}$)\p{L}+(?:['-]\p{L}+)*$/u;
   const f = (firstName || '').trim();
   const l = (lastName || '').trim();
   if (!nameRegex.test(f)) return 'Введите корректное имя (только буквы, минимум 2)';
@@ -49,11 +47,11 @@ function validateAuthFields(firstName, lastName, phone) {
   return '';
 }
 
-export default function AuthScreen({ onAuthenticated }) {
-  const [step, setStep] = useState('form'); // 'form' | 'otp' | 'pending'
+export default function AuthScreen({ onAuthenticated, pendingPhone }) {
+  const [step, setStep] = useState(pendingPhone ? 'pending' : 'form');
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
-  const [phone, setPhone] = useState('');
+  const [phone, setPhone] = useState(pendingPhone || '');
   const [otpCode, setOtpCode] = useState('');
   const [devCode, setDevCode] = useState('');
   const [loading, setLoading] = useState(false);
@@ -80,7 +78,7 @@ export default function AuthScreen({ onAuthenticated }) {
       } else {
         setError('Не удалось отправить код. Попробуйте еще раз.');
       }
-    } catch (err) {
+    } catch {
       setError('Ошибка соединения с сервером');
     } finally {
       setLoading(false);
@@ -115,7 +113,7 @@ export default function AuthScreen({ onAuthenticated }) {
       } else {
         setError('Неверный код подтверждения');
       }
-    } catch (err) {
+    } catch {
       setError('Ошибка проверки кода');
     } finally {
       setLoading(false);
@@ -135,7 +133,7 @@ export default function AuthScreen({ onAuthenticated }) {
       } else {
         setError('Ответственный за участки еще не подтвердил заявку. Ожидайте.');
       }
-    } catch (err) {
+    } catch {
       setError('Ошибка проверки статуса');
     } finally {
       setLoading(false);
@@ -143,6 +141,7 @@ export default function AuthScreen({ onAuthenticated }) {
   };
 
   const handleBackToForm = () => {
+    if (step === 'pending') clearSession();
     setError('');
     setOtpCode('');
     setDevCode('');
@@ -159,7 +158,7 @@ export default function AuthScreen({ onAuthenticated }) {
           </div>
           <h1 style={{ margin: 0, fontSize: '22px', fontWeight: '800', color: '#0f172a' }}>Карта участков</h1>
           <p style={{ margin: 0, fontSize: '14px', color: '#64748b' }}>
-            {step === 'form' && 'Вход только для возвещателей'}
+            {step === 'form' && 'Демо-режим. Используйте вымышленные данные.'}
             {step === 'otp' && 'Подтверждение номера'}
             {step === 'pending' && 'Ожидание подтверждения'}
           </p>
@@ -206,11 +205,10 @@ export default function AuthScreen({ onAuthenticated }) {
                   placeholder="+380..."
                   value={phone}
                   onChange={(e) => {
-              const el = e.target;
-              const atEnd = el.selectionStart === el.value.length;
-              setPhone(formatUaPhone(el.value, phone, atEnd));
-            }}
-            onBlur={() => setPhone((p) => formatUaPhone(p, '', true))}
+                    const el = e.target;
+                    setPhone(formatUaPhone(el.value, phone, el.selectionStart === el.value.length));
+                  }}
+                  onBlur={() => setPhone((p) => formatUaPhone(p))}
                   onFocus={(e) => {
                     const el = e.target;
                     setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'center' }), 280);
@@ -234,7 +232,7 @@ export default function AuthScreen({ onAuthenticated }) {
         {step === 'otp' && (
           <form onSubmit={handleVerifyOtp} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
             <div style={{ textAlign: 'center', fontSize: '14px', color: '#475569', lineHeight: '1.5' }}>
-              Мы отправили 4-значный код в WhatsApp на номер <strong style={{ color: '#0f172a' }}>{phone}</strong>.
+              Отправка в WhatsApp имитируется. Номер <strong style={{ color: '#0f172a' }}>{phone}</strong>.
               {devCode && (
                 <div style={{ marginTop: '8px', fontSize: '12.5px', color: '#64748b', background: '#f1f5f9', padding: '6px 10px', borderRadius: '8px', display: 'inline-block' }}>
                   Демо-режим: код <strong>{devCode}</strong>
@@ -249,7 +247,7 @@ export default function AuthScreen({ onAuthenticated }) {
                 maxLength={4}
                 placeholder="1234"
                 value={otpCode}
-                onChange={(e) => setOtpCode(e.target.value)}
+                onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, ''))}
                 style={{ width: '100%', boxSizing: 'border-box', padding: '14px', borderRadius: '12px', border: '1px solid #cbd5e1', fontSize: '24px', textAlign: 'center', letterSpacing: '8px', fontWeight: '700', outline: 'none', backgroundColor: '#fff', color: '#0f172a' }}
               />
             </div>
@@ -264,6 +262,7 @@ export default function AuthScreen({ onAuthenticated }) {
 
             <button
               type="button"
+              disabled={loading}
               onClick={handleBackToForm}
               style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', background: 'transparent', border: 'none', color: '#2563eb', fontWeight: '600', fontSize: '14px', cursor: 'pointer', padding: '6px' }}
             >
@@ -282,7 +281,7 @@ export default function AuthScreen({ onAuthenticated }) {
             <h2 style={{ margin: 0, fontSize: '18px', fontWeight: '700', color: '#0f172a' }}>Заявка отправлена</h2>
 
             <p style={{ margin: 0, fontSize: '14px', color: '#475569', lineHeight: '1.5' }}>
-              Ожидайте подтверждения ответственного за участки в WhatsApp. После одобрения вы сразу получите доступ к карте.
+              В демо нажмите «Проверить статус», чтобы имитировать одобрение заявки.
             </p>
 
             <button
@@ -296,6 +295,7 @@ export default function AuthScreen({ onAuthenticated }) {
 
             <button
               type="button"
+              disabled={loading}
               onClick={handleBackToForm}
               style={{ background: 'transparent', border: 'none', color: '#64748b', fontSize: '13.5px', cursor: 'pointer', padding: '4px' }}
             >

@@ -4,7 +4,6 @@ import { Trash2 } from 'lucide-react';
 export default function TerritoryRefusals({ refusals = [], onAddRefusal, onDeleteRefusal, onInputFocus }) {
   const [refAddress, setRefAddress] = useState('');
   const [refNote, setRefNote] = useState('');
-  const [refDate] = useState(new Date().toISOString().slice(0, 10));
 
   const isRefusalValid = refAddress.trim() !== '' && refNote.trim() !== '';
 
@@ -12,11 +11,13 @@ export default function TerritoryRefusals({ refusals = [], onAddRefusal, onDelet
     e.preventDefault();
     if (!isRefusalValid) return;
     
-    onAddRefusal({ 
+    const now = new Date();
+    const localDay = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
+    onAddRefusal({
       id: Date.now(), 
       address: refAddress.trim(), 
       note: refNote.trim(), 
-      date: refDate 
+      date: localDay.toISOString().slice(0, 10)
     });
     setRefAddress('');
     setRefNote('');

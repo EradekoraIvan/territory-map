@@ -1,12 +1,11 @@
-import React, { useState, useEffect } from 'react';
-import { Plus, Trash2, AlertTriangle, Users, ArrowLeftRight, ChevronDown, X, CheckCircle2, Crosshair } from 'lucide-react';
+import React, { useState, useEffect, useCallback } from 'react';
+import { AlertTriangle, Users, ArrowLeftRight, ChevronDown, X, CheckCircle2, Crosshair } from 'lucide-react';
 import TerritoryNotes from './TerritoryNotes';
 import TerritoryRefusals from './TerritoryRefusals';
 import TerritoryGroup from './TerritoryGroup';
 
 
-export default function TerritoryModal({ territory, onClose, onRequest, requestSent, initialMinimized = false, onReturnTerritory, myCount = 0, onSwitchTerritory, onFocusTerritory }) {
-  if (!territory) return null;
+export default function TerritoryModal({ territory, work, setWorkById, onClose, onRequest, requestSent, initialMinimized = false, onReturnTerritory, myCount = 0, onSwitchTerritory, onFocusTerritory }) {
   const isMine = territory.status === 'mine';
   const isFreeOrStale = territory.status === 'free' || territory.status === 'stale';
   const isClosed = territory.status === 'occupied' || territory.status === 'resting';
@@ -17,8 +16,21 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
   const [confirmReturn, setConfirmReturn] = useState(false);
   const [isDistrictOpen, setIsDistrictOpen] = useState(false);
   
-  const [notesByTerritory, setNotesByTerritory] = useState({});
-  const [partnersByTerritory, setPartnersByTerritory] = useState({});
+  const territoryId = territory.id;
+  const notes = work?.notes ?? [];
+  const partners = work?.partners ?? [];
+  const refusals = work?.refusals ?? territory.refusals ?? [];
+
+  const update = useCallback((field, value) => {
+    setWorkById((prev) => {
+      const current = prev[territoryId] ?? {};
+      const next = typeof value === 'function' ? value(current[field] ?? []) : value;
+      return { ...prev, [territoryId]: { ...current, [field]: next } };
+    });
+  }, [setWorkById, territoryId]);
+  const setNotes = useCallback((value) => update('notes', value), [update]);
+  const setPartners = (value) => update('partners', value);
+
   const [expandedNoteId, setExpandedNoteId] = useState(null);
   useEffect(() => {
     const vv = window.visualViewport;
@@ -33,42 +45,18 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
     };
     vv.addEventListener('resize', onResize);
     return () => vv.removeEventListener('resize', onResize);
-  }, []);
-
-  const territoryId = territory.id;
-  const notes = notesByTerritory[territoryId] || [];
-  const setNotes = (newNotes) => {
-    setNotesByTerritory(prev => ({
-      ...prev,
-      [territoryId]: typeof newNotes === 'function' ? newNotes(prev[territoryId] || []) : newNotes
-    }));
-  };
-
-  const partners = partnersByTerritory[territoryId] || [];
-  const setPartners = (newPartners) => {
-    setPartnersByTerritory(prev => ({
-      ...prev,
-      [territoryId]: typeof newPartners === 'function' ? newPartners(prev[territoryId] || []) : newPartners
-    }));
-  };
+  }, [setNotes]);
 
   useEffect(() => {
-    setIsVisible(false);
-    setIsMinimized(initialMinimized);
-    setIsClosing(false);
-    setConfirmReturn(false);
-    setIsDistrictOpen(false);
-    setActiveTab(null);
-    setExpandedNoteId(null);
     const frame = requestAnimationFrame(() => setIsVisible(true));
     return () => cancelAnimationFrame(frame);
-  }, [territoryId, initialMinimized]);
+  }, []);
 
   useEffect(() => {
     if (!isMinimized && !isClosing) {
       document.body.classList.add('tm-sheet-expanded');
       const leafletContainer = document.querySelector('.leaflet-container');
-      const handlePointerDown = (e) => {
+      const handlePointerDown = () => {
         setExpandedNoteId(null);
               setNotes(prev => prev.filter(n => n.text.trim().length > 0));
             };
@@ -82,18 +70,17 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
         }
       };
     }
-  }, [isMinimized, isClosing]);
+  }, [isMinimized, isClosing, setNotes]);
 
   const handleSmoothClose = () => {
     if (isClosing) return;
+    setNotes(prev => prev.filter(n => n.text.trim()));
     setIsClosing(true);
     setTimeout(() => {
       onClose();
     }, 480);
   };
   const [activeTab, setActiveTab] = useState(null);
-  const [refusalsByTerritory, setRefusalsByTerritory] = useState({});
-  const refusals = refusalsByTerritory[territory.id] ?? (territory.refusals || []);
   const [touchStartY, setTouchStartY] = useState(null);
   const handleTouchStart = (e) => setTouchStartY(e.touches[0].clientY);
   const handleSwipeDown = (e) => {
@@ -111,10 +98,7 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
     setTouchStartY(null);
   };
   const handleDeleteRefusal = (refusalId) => {
-    setRefusalsByTerritory((prev) => ({
-      ...prev,
-      [territory.id]: refusals.filter((r) => r.id !== refusalId),
-    }));
+    update('refusals', refusals.filter((r) => r.id !== refusalId));
   };
 
   const handleRemovePartner = (partnerId) => {
@@ -133,11 +117,6 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
     }, 250);
   };
 
-  const autoResizeTextarea = (el) => {
-    if (!el) return;
-    el.style.height = 'auto';
-    el.style.height = `${el.scrollHeight}px`;
-  };
 
   return (
     <div 
@@ -280,7 +259,7 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
           <div className="tm-modal-body" onClick={(e) => { if (e.target !== e.currentTarget) return; setActiveTab(null); setConfirmReturn(false); setExpandedNoteId(null); setNotes(prev => prev.filter(n => n.text.trim().length > 0)); }} style={{ display: 'flex', flexDirection: 'column', flex: 1, overflow: 'hidden', width: '100%', padding: '8px 10px 0 10px', boxSizing: 'border-box', pointerEvents: (activeTab !== null || confirmReturn) ? 'auto' : 'none' }}>
         {isClosed && (
           <div style={{ marginTop: '12px', padding: '12px', background: '#fef2f2', borderRadius: '10px', color: '#991b1b', fontSize: '14px', pointerEvents: 'auto' }}>
-            {territory.status === 'occupied' ? `🔒 Участок занят до ${territory.until || '15.03.2027'}.` : `⏳ Участок на обязательном отдыхе (6 мес.) до ${territory.until || '10.05.2027'}.`}
+            {territory.status === 'occupied' ? '🔒 Участок занят' : '⏳ Участок на обязательном отдыхе (6 мес.)'}{territory.until ? ' до ' + territory.until : ''}.
           </div>
         )}
         {isFreeOrStale && (
@@ -289,7 +268,7 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
               Участок свободен. После подтверждения ответственного за участки вам откроются заметки и история «грубых отказов».
             </div>
             <button onClick={() => onRequest && onRequest(territory.id)} disabled={requestSent} style={{ width: '100%', padding: '13px', borderRadius: '10px', border: 'none', background: requestSent ? '#94a3b8' : '#2563eb', color: '#fff', fontWeight: '700', fontSize: '14.5px', cursor: requestSent ? 'default' : 'pointer' }}>
-              {requestSent ? '⏳ Запрос отправлен' : 'Запросить участок'}
+              {requestSent ? 'Запрос отмечен (демо)' : 'Запросить участок'}
             </button>
           </div>
         )}
@@ -328,11 +307,11 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
                 />
               )}
               {activeTab === 'refusal' && (
-                <div style={{ pointerEvents: 'auto' }}>
+                <div style={{ pointerEvents: 'auto', overflowY: 'auto', minHeight: 0 }}>
                   <TerritoryRefusals
                     refusals={refusals}
                     onAddRefusal={(newRefusal) => {
-                      setRefusalsByTerritory((prev) => ({ ...prev, [territory.id]: [...refusals, newRefusal] }));
+                      update('refusals', [...refusals, newRefusal]);
                       setActiveTab(null);
                     }}
                     onDeleteRefusal={handleDeleteRefusal}
@@ -382,7 +361,7 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
                 ) : (
                   <div onClick={(e) => e.stopPropagation()} style={{ padding: '12px', background: '#f8fafc', borderRadius: '10px', border: '1px solid #cbd5e1', display: 'flex', flexDirection: 'column', gap: '8px', flexShrink: 0 }}>
                     <div style={{ fontSize: '13.5px', color: '#334155', fontWeight: '500', lineHeight: '1.4' }}>
-                      Сдать участок? Заметки и группа будут очищены, а участок уйдёт на обязательный отдых на 6 мес. (грубые отказы сохранятся).
+                      Сдать участок? Заметки и группа будут очищены, а участок уйдёт на обязательный отдых на 6 мес. (отказы остаются до обновления страницы или выхода).
                     </div>
                     <div style={{ display: 'flex', gap: '8px' }}>
                       <button
@@ -394,7 +373,7 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
                       </button>
                       <button
                         type="button"
-                        onClick={() => { setNotes([]); setPartners([]); setConfirmReturn(false); onReturnTerritory && onReturnTerritory(territory.id); }}
+                        onClick={() => onReturnTerritory(territory.id)}
                         style={{ flex: 1, padding: '9px', borderRadius: '8px', border: 'none', background: '#16a34a', color: '#ffffff', fontWeight: '600', fontSize: '13.5px', cursor: 'pointer' }}
                       >
                         Да, сдать
