@@ -278,7 +278,7 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
           {districtOnly && !isMinimized && isDistrictOpen && <div style={{ fontSize: '12.5px', color: '#ede9fe', marginTop: '4px' }}>Район: {districtOnly}</div>}
         </div>
         {!isMinimized && (
-          <div className="tm-modal-body" onClick={() => { setActiveTab(null); setConfirmReturn(false); setExpandedNoteId(null); setNotes(prev => prev.filter(n => n.text.trim().length > 0)); }} style={{ display: 'flex', flexDirection: 'column', flex: 1, overflow: 'hidden', width: '100%', padding: '8px 10px 0 10px', boxSizing: 'border-box', pointerEvents: (activeTab !== null || confirmReturn) ? 'auto' : 'none' }}>
+          <div className="tm-modal-body" onClick={(e) => { if (e.target !== e.currentTarget) return; setActiveTab(null); setConfirmReturn(false); setExpandedNoteId(null); setNotes(prev => prev.filter(n => n.text.trim().length > 0)); }} style={{ display: 'flex', flexDirection: 'column', flex: 1, overflow: 'hidden', width: '100%', padding: '8px 10px 0 10px', boxSizing: 'border-box', pointerEvents: (activeTab !== null || confirmReturn) ? 'auto' : 'none' }}>
         {isClosed && (
           <div style={{ marginTop: '12px', padding: '12px', background: '#fef2f2', borderRadius: '10px', color: '#991b1b', fontSize: '14px', pointerEvents: 'auto' }}>
             {territory.status === 'occupied' ? `🔒 Участок занят до ${territory.until || '15.03.2027'}.` : `⏳ Участок на обязательном отдыхе (6 мес.) до ${territory.until || '10.05.2027'}.`}
