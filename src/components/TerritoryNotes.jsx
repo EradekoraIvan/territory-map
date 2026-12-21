@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { Trash2, ChevronDown } from 'lucide-react';
 
 export default function TerritoryNotes({ notes, setNotes, expandedNoteId, setExpandedNoteId, onInputFocus }) {
@@ -12,7 +12,7 @@ export default function TerritoryNotes({ notes, setNotes, expandedNoteId, setExp
 
   return (
     <div 
-      style={{ width: '100%', display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0, overflow: 'hidden', pointerEvents: 'auto' }}
+      style={{ width: '100%', display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0, overflow: 'hidden', pointerEvents: 'none' }}
       onClick={(e) => {
         if (e.target === e.currentTarget) {
           setNotes(notes.filter(item => item.text.trim().length > 0));
@@ -21,7 +21,7 @@ export default function TerritoryNotes({ notes, setNotes, expandedNoteId, setExp
       }}
     >
       <div style={{ fontSize: '13.5px', fontWeight: '700', color: '#1e293b', marginBottom: '8px', flexShrink: 0, pointerEvents: 'auto' }}>
-        Личные заметки
+        Заметки
       </div>
 
       {notes.length > 0 && (
@@ -178,3 +178,4 @@ export default function TerritoryNotes({ notes, setNotes, expandedNoteId, setExp
     </div>
   );
 }
+

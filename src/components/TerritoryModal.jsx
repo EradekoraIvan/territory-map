@@ -56,7 +56,8 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
       const leafletContainer = document.querySelector('.leaflet-container');
       const handlePointerDown = (e) => {
         setExpandedNoteId(null);
-      };
+              setNotes(prev => prev.filter(n => n.text.trim().length > 0));
+            };
       if (leafletContainer) {
         leafletContainer.addEventListener('pointerdown', handlePointerDown);
       }
@@ -150,7 +151,8 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
           e.stopPropagation(); 
           if (activeTab && !isMinimized) setActiveTab(null); 
           if (expandedNoteId && !isMinimized) setExpandedNoteId(null);
-        }} 
+              setNotes(prev => prev.filter(n => n.text.trim().length > 0));
+            }} 
         onTouchStart={handleTouchStart}
         onTouchEnd={isMinimized ? handleSwipeUp : handleSwipeDown}
         style={{ 
@@ -172,7 +174,7 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
           display: 'flex', 
           flexDirection: 'column', 
           overflow: 'hidden',
-          pointerEvents: isMinimized ? 'auto' : 'none',
+          pointerEvents: (isMinimized || activeTab !== null || confirmReturn || expandedNoteId !== null) ? 'auto' : 'none',
           cursor: isMinimized ? 'pointer' : 'default',
           transform: isClosing ? 'translateY(100%)' : (isVisible ? 'translateY(0)' : 'translateY(100%)'),
           transition: isClosing ? 'transform 0.42s cubic-bezier(0.22, 1, 0.36, 1)' : 'transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), height 0.42s cubic-bezier(0.22, 1, 0.36, 1)',
@@ -217,6 +219,9 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
                 {territory.status === 'occupied' && 'Занят'}
                 {territory.status === 'resting' && 'Отдых'}
               </span>
+              
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginLeft: 'auto', marginTop: '-4px', marginRight: '-2px' }}>
               {isMine && (
                 <button
                   type="button"
@@ -240,15 +245,12 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
                     justifyContent: 'center',
                     cursor: 'pointer',
                     padding: 0,
-                    marginLeft: '4px',
                     flexShrink: 0,
                   }}
                 >
                   <Crosshair size={14} />
                 </button>
               )}
-            </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginLeft: 'auto', marginTop: '-4px', marginRight: '-2px' }}>
               {isMine && myCount > 1 && (
                 <button type="button" onClick={onSwitchTerritory} title="Следующий мой участок" style={{ background: 'rgba(255, 255, 255, 0.16)', border: '1px solid rgba(255, 255, 255, 0.28)', borderRadius: '50%', width: '30px', height: '30px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: '#ffffff', flexShrink: 0 }}>
                   <ArrowLeftRight size={17} />
@@ -262,7 +264,7 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
           {districtOnly && !isMinimized && isDistrictOpen && <div style={{ fontSize: '12.5px', color: '#ede9fe', marginTop: '4px' }}>Район: {districtOnly}</div>}
         </div>
         {!isMinimized && (
-          <div className="tm-modal-body" onClick={() => { setActiveTab(null); setConfirmReturn(false); setExpandedNoteId(null); setNotes(prev => prev.filter(n => n.text.trim().length > 0)); }} style={{ display: 'flex', flexDirection: 'column', flex: 1, overflow: 'hidden', width: '100%', padding: '8px 10px 0 10px', boxSizing: 'border-box', pointerEvents: 'auto' }}>
+          <div className="tm-modal-body" onClick={() => { setActiveTab(null); setConfirmReturn(false); setExpandedNoteId(null); setNotes(prev => prev.filter(n => n.text.trim().length > 0)); }} style={{ display: 'flex', flexDirection: 'column', flex: 1, overflow: 'hidden', width: '100%', padding: '8px 10px 0 10px', boxSizing: 'border-box', pointerEvents: (activeTab !== null || confirmReturn || expandedNoteId !== null) ? 'auto' : 'none' }}>
         {isClosed && (
           <div style={{ marginTop: '12px', padding: '12px', background: '#fef2f2', borderRadius: '10px', color: '#991b1b', fontSize: '14px', pointerEvents: 'auto' }}>
             {territory.status === 'occupied' ? `🔒 Участок занят до ${territory.until || '15.03.2027'}.` : `⏳ Участок на обязательном отдыхе (6 мес.) до ${territory.until || '10.05.2027'}.`}
@@ -280,7 +282,7 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
         )}
 
         {isMine && (
-          <div className="tm-landscape-grid" style={{ pointerEvents: 'none', display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0, overflow: 'hidden' }}>
+          <div className="tm-landscape-grid" style={{ pointerEvents: (activeTab !== null || confirmReturn || expandedNoteId !== null) ? 'auto' : 'none', display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0, overflow: 'hidden' }}>
             <div 
               className="tm-landscape-main"
               onClick={(e) => {
@@ -288,18 +290,19 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
                   setActiveTab(null);
                   setConfirmReturn(false);
                   setExpandedNoteId(null);
-                }
+              setNotes(prev => prev.filter(n => n.text.trim().length > 0));
+            }
               }}
               onTouchStart={(e) => e.stopPropagation()}
               onTouchEnd={(e) => e.stopPropagation()}
-              style={{ flex: 1, overflow: 'hidden', minHeight: 0, display: 'flex', flexDirection: 'column', gap: '10px', paddingTop: '10px', paddingBottom: '8px', pointerEvents: 'none' }}
+              style={{ flex: 1, overflow: 'hidden', minHeight: 0, display: 'flex', flexDirection: 'column', gap: '10px', paddingTop: '10px', paddingBottom: '8px', pointerEvents: (activeTab !== null || confirmReturn || expandedNoteId !== null) ? 'auto' : 'none' }}
             >
               {activeTab !== null ? (
                 <div 
-                  onClick={() => setActiveTab(null)} 
-                  style={{ padding: '9px 12px', background: '#f8fafc', borderRadius: '10px', border: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', cursor: 'pointer', fontSize: '13.5px', fontWeight: '700', color: '#475569', pointerEvents: 'auto' }}
+                  onClick={(e) => { e.stopPropagation(); setActiveTab(null); setConfirmReturn(false); }} 
+                  style={{ padding: '9px 12px', background: '#f8fafc', borderRadius: '10px', border: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', cursor: 'pointer', fontSize: '13.5px', fontWeight: '700', color: '#475569', pointerEvents: 'none' }}
                 >
-                  <span>📝 Личные заметки ({notes.length})</span>
+                  <span>📝 Заметки ({notes.length})</span>
                   <span style={{ fontSize: '12px', color: '#2563eb' }}>Развернуть</span>
                 </div>
               ) : (
@@ -312,7 +315,7 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
                 />
               )}
               {activeTab === 'refusal' && (
-                <div style={{ pointerEvents: 'auto' }}>
+                <div style={{ pointerEvents: 'none' }}>
                   <TerritoryRefusals
                     refusals={refusals}
                     onAddRefusal={(newRefusal) => {
@@ -366,7 +369,7 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
                 ) : (
                   <div onClick={(e) => e.stopPropagation()} style={{ padding: '12px', background: '#f8fafc', borderRadius: '10px', border: '1px solid #cbd5e1', display: 'flex', flexDirection: 'column', gap: '8px', flexShrink: 0 }}>
                     <div style={{ fontSize: '13.5px', color: '#334155', fontWeight: '500', lineHeight: '1.4' }}>
-                      Сдать участок? Личные заметки и группа будут очищены, а участок уйдёт на обязательный отдых на 6 мес. (грубые отказы сохранятся).
+                      Сдать участок? Заметки и группа будут очищены, а участок уйдёт на обязательный отдых на 6 мес. (грубые отказы сохранятся).
                     </div>
                     <div style={{ display: 'flex', gap: '8px' }}>
                       <button

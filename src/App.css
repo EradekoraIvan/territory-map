@@ -320,3 +320,23 @@ body.tm-sheet-expanded .leaflet-interactive {
   vector-effect: non-scaling-stroke;
   shape-rendering: geometricPrecision;
 }
+
+.top-glass-circle-btn {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  border-radius: 50% !important;
+  background: rgba(248, 247, 252, 0.85) !important;
+  backdrop-filter: blur(12px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(140%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.9) !important;
+  box-shadow: 0 4px 14px rgba(88, 60, 135, 0.22) !important;
+  color: #583c87 !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}

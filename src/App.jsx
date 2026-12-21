@@ -177,6 +177,7 @@ export default function App() {
         </div>
       )}
         <button
+        className="top-glass-circle-btn"
         onClick={() => {
           clearSession();
           setSession(null);
@@ -188,6 +189,7 @@ export default function App() {
       </button>
 
       <button
+        className="top-glass-circle-btn"
         onClick={() => { if (userPos) setFlyToTarget({ coords: userPos, ts: Date.now() }); }}
         style={{ position: 'fixed', top: '16px', right: '68px', zIndex: 1050, width: '44px', height: '44px', borderRadius: '50%', background: 'rgba(248, 247, 252, 0.82)', backdropFilter: 'blur(12px) saturate(140%)', WebkitBackdropFilter: 'blur(12px) saturate(140%)', border: '1px solid rgba(255, 255, 255, 0.85)', boxShadow: '0 4px 14px rgba(88, 60, 135, 0.22)', color: '#583c87', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', padding: 0 }}
       >
@@ -206,6 +208,7 @@ export default function App() {
         <LogOut size={18} strokeWidth={2.2} />
       </button>
       <button
+        className="top-glass-circle-btn"
         onClick={() => setIsHelpOpen(true)}
         title="Инструкция"
         style={{ position: 'fixed', top: '16px', right: '16px', zIndex: 1050, width: '44px', height: '44px', borderRadius: '50%', background: 'rgba(248, 247, 252, 0.82)', backdropFilter: 'blur(12px) saturate(140%)', WebkitBackdropFilter: 'blur(12px) saturate(140%)', border: '1px solid rgba(255, 255, 255, 0.85)', boxShadow: '0 4px 14px rgba(88, 60, 135, 0.22)', color: '#583c87', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', padding: 0 }}
