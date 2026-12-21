@@ -2,6 +2,39 @@ import React, { useState } from 'react';
 import { MapPin, Phone, ShieldCheck, Clock, ArrowLeft } from 'lucide-react';
 import { sendOtpCode, verifyOtpCode, checkAuthStatus, saveSession } from '../services/api';
 
+
+const VALID_UA_CODES = new Set(['039','050','063','066','067','068','073','075','077','089','091','092','093','094','095','096','097','098','099']);
+
+function formatUaPhone(raw) {
+  let digits = (raw || '').replace(/\D/g, '');
+  if (!digits) return '';
+  if (digits.startsWith('380')) digits = digits.slice(3);
+  else if (digits.startsWith('80')) digits = digits.slice(2);
+  else if (digits.startsWith('0')) digits = digits.slice(1);
+  digits = digits.slice(0, 9);
+  let res = '+38 (0';
+  if (digits.length > 0) res += digits.slice(0, 2);
+  if (digits.length >= 2) res += ') ';
+  if (digits.length > 2) res += digits.slice(2, 5);
+  if (digits.length > 5) res += '-' + digits.slice(5, 7);
+  if (digits.length > 7) res += '-' + digits.slice(7, 9);
+  return res;
+}
+
+function validateAuthFields(firstName, lastName, phone) {
+  const nameRegex = /^[A-Za-zЀ-ӿІіЇїЄєҐґ'-]{2,30}$/;
+  const f = (firstName || '').trim();
+  const l = (lastName || '').trim();
+  if (!nameRegex.test(f)) return 'Введите корректное имя (только буквы, минимум 2)';
+  if (!nameRegex.test(l)) return 'Введите корректную фамилию (только буквы, минимум 2)';
+  const digits = (phone || '').replace(/\D/g, '');
+  if (digits.length !== 12 || !digits.startsWith('380')) return 'Введите полный номер телефона +38 (0XX) XXX-XX-XX';
+  const opCode = digits.slice(2, 5);
+  const subscriber = digits.slice(5);
+  if (!VALID_UA_CODES.has(opCode) || /^(\d)\1{6}$/.test(subscriber)) return 'Проверьте правильность номера телефона';
+  return '';
+}
+
 export default function AuthScreen({ onAuthenticated }) {
   const [step, setStep] = useState('form'); // 'form' | 'otp' | 'pending'
   const [firstName, setFirstName] = useState('');
@@ -16,8 +49,9 @@ export default function AuthScreen({ onAuthenticated }) {
     e.preventDefault();
     setError('');
 
-    if (!firstName.trim() || !lastName.trim() || !phone.trim()) {
-      setError('Пожалуйста, заполните все поля');
+    const validationError = validateAuthFields(firstName, lastName, phone);
+    if (validationError) {
+      setError(validationError);
       return;
     }
 
@@ -133,7 +167,7 @@ export default function AuthScreen({ onAuthenticated }) {
                 type="text"
                 placeholder="Введите имя"
                 value={firstName}
-                onChange={(e) => setFirstName(e.target.value)}
+                onChange={(e) => { const v = e.target.value.replace(/[^A-Za-zЀ-ӿІіЇїЄєҐґ'-]/g, ''); setFirstName(v ? v[0].toUpperCase() + v.slice(1) : ''); }}
                 style={{ width: '100%', boxSizing: 'border-box', padding: '12px 14px', borderRadius: '12px', border: '1px solid #cbd5e1', fontSize: '16px', outline: 'none', backgroundColor: '#fff', color: '#0f172a' }}
               />
             </div>
@@ -144,7 +178,7 @@ export default function AuthScreen({ onAuthenticated }) {
                 type="text"
                 placeholder="Введите фамилию"
                 value={lastName}
-                onChange={(e) => setLastName(e.target.value)}
+                onChange={(e) => { const v = e.target.value.replace(/[^A-Za-zЀ-ӿІіЇїЄєҐґ'-]/g, ''); setLastName(v ? v[0].toUpperCase() + v.slice(1) : ''); }}
                 style={{ width: '100%', boxSizing: 'border-box', padding: '12px 14px', borderRadius: '12px', border: '1px solid #cbd5e1', fontSize: '16px', outline: 'none', backgroundColor: '#fff', color: '#0f172a' }}
               />
             </div>
@@ -157,7 +191,7 @@ export default function AuthScreen({ onAuthenticated }) {
                   type="tel"
                   placeholder="+380..."
                   value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
+                  onChange={(e) => setPhone(formatUaPhone(e.target.value))}
                   onFocus={(e) => {
                     const el = e.target;
                     setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'center' }), 280);

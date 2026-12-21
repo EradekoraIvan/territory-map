@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
-import { X, Map, ChevronDown, Layers, LocateFixed, LogOut, HelpCircle } from 'lucide-react';
+import { X, Map, ChevronDown, Layers, LocateFixed, LogOut, HelpCircle, Volume2, VolumeX } from 'lucide-react';
+import { isSoundEnabled, setSoundEnabled, playGlassTap } from '../services/sound';
 
 export default function HelpModal({ isOpen, onClose }) {
   const [showButtonsInfo, setShowButtonsInfo] = useState(false);
+  const [soundOn, setSoundOn] = useState(() => isSoundEnabled());
   if (isOpen === false) return null;
 
   return (
@@ -62,6 +64,34 @@ export default function HelpModal({ isOpen, onClose }) {
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><LogOut size={15} color="#583c87" /> <span><strong>Выход</strong> — выйти из аккаунта (слева сверху).</span></div>
             </div>
           )}
+        </div>
+
+        <div style={{ marginBottom: '12px', padding: '9px 12px', borderRadius: '12px', border: '1px solid #e2e8f0', background: '#f8fafc', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13.5px', fontWeight: '700', color: '#334155' }}>
+            {soundOn ? <Volume2 size={17} color="#583c87" /> : <VolumeX size={17} color="#94a3b8" />}
+            <span>Звук нажатий</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              const next = !soundOn;
+              setSoundOn(next);
+              setSoundEnabled(next);
+              if (next) playGlassTap();
+            }}
+            style={{
+              padding: '5px 12px',
+              borderRadius: '999px',
+              border: 'none',
+              background: soundOn ? '#583c87' : '#cbd5e1',
+              color: '#ffffff',
+              fontSize: '12.5px',
+              fontWeight: '700',
+              cursor: 'pointer'
+            }}
+          >
+            {soundOn ? 'Вкл' : 'Выкл'}
+          </button>
         </div>
 
         <button type="button" onClick={onClose} className="glass-btn-active" style={{ width: '100%', padding: '12px', borderRadius: '12px', border: 'none', color: '#fff', fontWeight: '700', fontSize: '15px', cursor: 'pointer' }}>

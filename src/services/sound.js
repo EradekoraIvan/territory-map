@@ -1,6 +1,23 @@
 let audioCtx = null;
+const SOUND_KEY = 'territory_sound_enabled';
+
+export function isSoundEnabled() {
+  try {
+    const val = localStorage.getItem(SOUND_KEY);
+    return val === null ? true : val === 'true';
+  } catch (e) {
+    return true;
+  }
+}
+
+export function setSoundEnabled(enabled) {
+  try {
+    localStorage.setItem(SOUND_KEY, enabled ? 'true' : 'false');
+  } catch (e) {}
+}
 
 export function playGlassTap() {
+  if (!isSoundEnabled()) return;
   try {
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
     if (!AudioContextClass) return;
