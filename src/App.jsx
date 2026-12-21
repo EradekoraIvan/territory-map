@@ -198,7 +198,7 @@ export default function App() {
             );
           }
         }}
-        style={{ position: 'fixed', top: '16px', right: '68px', zIndex: 1050, width: '44px', height: '44px', borderRadius: '50%', background: 'rgba(248, 247, 252, 0.82)', backdropFilter: 'blur(12px) saturate(140%)', WebkitBackdropFilter: 'blur(12px) saturate(140%)', border: '1px solid rgba(255, 255, 255, 0.85)', boxShadow: '0 4px 14px rgba(88, 60, 135, 0.22)', color: '#583c87', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', padding: 0 }}
+        style={{ position: 'fixed', top: '124px', right: '16px', zIndex: 1050, width: '44px', height: '44px', borderRadius: '50%', background: 'rgba(248, 247, 252, 0.82)', backdropFilter: 'blur(12px) saturate(140%)', WebkitBackdropFilter: 'blur(12px) saturate(140%)', border: '1px solid rgba(255, 255, 255, 0.85)', boxShadow: '0 4px 14px rgba(88, 60, 135, 0.22)', color: '#583c87', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', padding: 0 }}
       >
         <LocateFixed size={20} strokeWidth={2.2} />
       </button>
@@ -228,7 +228,7 @@ export default function App() {
         className="top-glass-circle-btn"
         onClick={() => setMapStyle((prev) => (prev === 'scheme' ? 'satellite' : 'scheme'))}
         title="???? ?????: ????? / ???????"
-        style={{ position: 'fixed', top: '16px', left: '68px', zIndex: 1050, cursor: 'pointer' }}
+        style={{ position: 'fixed', top: '70px', right: '16px', zIndex: 1050, cursor: 'pointer' }}
       >
         <Layers size={19} strokeWidth={2.2} />
       </button>
