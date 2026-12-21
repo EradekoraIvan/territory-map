@@ -8,16 +8,14 @@ export default function HelpModal({ isOpen, onClose }) {
   if (isOpen === false) return null;
 
   return (
-    <div onClick={onClose} style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(15, 23, 42, 0.62)', backdropFilter: 'blur(4px)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '14px', zIndex: 1200 }}>
+    <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(15, 23, 42, 0.62)', backdropFilter: 'blur(4px)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '14px', zIndex: 1200 }}>
       <div onClick={(e) => e.stopPropagation()} style={{ background: 'rgba(255, 255, 255, 0.97)', borderRadius: '20px', border: '1px solid #e2e8f0', color: '#0f172a', width: '100%', maxWidth: '460px', maxHeight: '88dvh', overflowY: 'auto', padding: '18px', boxShadow: '0 22px 40px -8px rgba(15, 23, 42, 0.32)', fontSize: '14px', lineHeight: '1.45' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px', borderBottom: '1px solid #e2e8f0', paddingBottom: '10px' }}>
           <h3 style={{ margin: 0, fontSize: '17px', fontWeight: '800', display: 'flex', alignItems: 'center', gap: '8px', color: '#1e1b4b' }}>
             <Map size={19} color="#583c87" style={{ flexShrink: 0 }} />
             <span>Как пользоваться картой</span>
           </h3>
-          <button type="button" onClick={onClose} style={{ background: '#f1f5f9', border: '1px solid #e2e8f0', borderRadius: '50%', width: '32px', height: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: '#475569' }}>
-            <X size={17} />
-          </button>
+          
         </div>
 
         <div style={{ marginBottom: '14px' }}>
