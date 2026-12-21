@@ -20,6 +20,20 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
   const [notesByTerritory, setNotesByTerritory] = useState({});
   const [partnersByTerritory, setPartnersByTerritory] = useState({});
   const [expandedNoteId, setExpandedNoteId] = useState(null);
+  useEffect(() => {
+    const vv = window.visualViewport;
+    if (!vv) return;
+    let prevH = vv.height;
+    const onResize = () => {
+      if (vv.height > prevH + 80) {
+        setExpandedNoteId(null);
+        setNotes((prev) => prev.filter((n) => n.text.trim().length > 0));
+      }
+      prevH = vv.height;
+    };
+    vv.addEventListener('resize', onResize);
+    return () => vv.removeEventListener('resize', onResize);
+  }, []);
 
   const territoryId = territory.id;
   const notes = notesByTerritory[territoryId] || [];
