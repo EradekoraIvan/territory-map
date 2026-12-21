@@ -341,7 +341,7 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
                 </div>
               )}
               {activeTab === 'group' && (
-                <div style={{ pointerEvents: 'auto' }}>
+                <div style={{ pointerEvents: 'auto', display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0, overflow: 'hidden' }}>
                   <TerritoryGroup
                     partners={partners}
                     onSelectPartner={handleSelectPartner}

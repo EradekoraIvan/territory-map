@@ -227,7 +227,7 @@ export default function App() {
         type="button"
         className="top-glass-circle-btn"
         onClick={() => setMapStyle((prev) => (prev === 'scheme' ? 'satellite' : 'scheme'))}
-        title="???? ?????: ????? / ???????"
+        title="Слой карты: схема / спутник"
         style={{ position: 'fixed', top: '70px', right: '16px', zIndex: 1050, cursor: 'pointer' }}
       >
         <Layers size={19} strokeWidth={2.2} />
