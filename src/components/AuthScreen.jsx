@@ -5,17 +5,31 @@ import { sendOtpCode, verifyOtpCode, checkAuthStatus, saveSession } from '../ser
 
 const VALID_UA_CODES = new Set(['039','050','063','066','067','068','073','075','077','089','091','092','093','094','095','096','097','098','099']);
 
-function formatUaPhone(raw) {
-  let digits = (raw || '').replace(/\D/g, '');
-  if (!digits) return '';
+function formatUaPhone(raw, prevRaw = '', cursorAtEnd = true) {
+  raw = (raw || '').replace(/[^0-9+() -]/g, '');
+  const rawDigits = (raw || '').replace(/\D/g, '');
+  if (!rawDigits) return '';
+
+  // ???? ???????????? ??????? ????? (?????? ????? ??????) ? ???????? ?????? 38 ??? 380 ? ??????? ???? ?????????
+  if (prevRaw && raw.length < prevRaw.length && (rawDigits === '38' || rawDigits === '380' || rawDigits === '3')) {
+    return '';
+  }
+
+  // ???? ?????? ????? ? ???????? ?????? (?????? ??? ?????????) ? ?? ???????????????, ????? ?????? ?? ??????
+  if (!cursorAtEnd) {
+    return raw;
+  }
+
+  let digits = rawDigits;
   if (digits.startsWith('380')) digits = digits.slice(3);
+  else if (digits.startsWith('38')) digits = digits.slice(2);
   else if (digits.startsWith('80')) digits = digits.slice(2);
   else if (digits.startsWith('0')) digits = digits.slice(1);
   digits = digits.slice(0, 9);
-  let res = '+38 (0';
-  if (digits.length > 0) res += digits.slice(0, 2);
-  if (digits.length >= 2) res += ') ';
-  if (digits.length > 2) res += digits.slice(2, 5);
+
+  if (!digits.length) return '+38 (0';
+  let res = '+38 (0' + digits.slice(0, 2);
+  if (digits.length > 2) res += ') ' + digits.slice(2, 5);
   if (digits.length > 5) res += '-' + digits.slice(5, 7);
   if (digits.length > 7) res += '-' + digits.slice(7, 9);
   return res;
@@ -119,7 +133,7 @@ export default function AuthScreen({ onAuthenticated }) {
           onAuthenticated(res);
         }
       } else {
-        setError('Руководитель еще не подтвердил заявку. Ожидайте.');
+        setError('Ответственный за участки еще не подтвердил заявку. Ожидайте.');
       }
     } catch (err) {
       setError('Ошибка проверки статуса');
@@ -145,7 +159,7 @@ export default function AuthScreen({ onAuthenticated }) {
           </div>
           <h1 style={{ margin: 0, fontSize: '22px', fontWeight: '800', color: '#0f172a' }}>Карта участков</h1>
           <p style={{ margin: 0, fontSize: '14px', color: '#64748b' }}>
-            {step === 'form' && 'Вход для сотрудников'}
+            {step === 'form' && 'Вход только для возвещателей'}
             {step === 'otp' && 'Подтверждение номера'}
             {step === 'pending' && 'Ожидание подтверждения'}
           </p>
@@ -188,10 +202,15 @@ export default function AuthScreen({ onAuthenticated }) {
               <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
                 <Phone size={18} color="#64748b" style={{ position: 'absolute', left: '14px' }} />
                 <input
-                  type="tel"
+                  type="tel" inputMode="tel"
                   placeholder="+380..."
                   value={phone}
-                  onChange={(e) => setPhone(formatUaPhone(e.target.value))}
+                  onChange={(e) => {
+              const el = e.target;
+              const atEnd = el.selectionStart === el.value.length;
+              setPhone(formatUaPhone(el.value, phone, atEnd));
+            }}
+            onBlur={() => setPhone((p) => formatUaPhone(p, '', true))}
                   onFocus={(e) => {
                     const el = e.target;
                     setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'center' }), 280);
@@ -263,7 +282,7 @@ export default function AuthScreen({ onAuthenticated }) {
             <h2 style={{ margin: 0, fontSize: '18px', fontWeight: '700', color: '#0f172a' }}>Заявка отправлена</h2>
 
             <p style={{ margin: 0, fontSize: '14px', color: '#475569', lineHeight: '1.5' }}>
-              Ожидайте подтверждения руководителя в WhatsApp. После одобрения вы сразу получите доступ к карте.
+              Ожидайте подтверждения ответственного за участки в WhatsApp. После одобрения вы сразу получите доступ к карте.
             </p>
 
             <button

@@ -21,7 +21,7 @@ export async function verifyOtpCode({ firstName, lastName, phone, code }) {
       status: 'pending',
       user: {
         id: 'u_new',
-        name: `${firstName || ''} ${lastName || ''}`.trim() || 'Сотрудник',
+        name: `${firstName || ''} ${lastName || ''}`.trim() || 'Возвещатель',
         phone,
       },
     };
@@ -33,7 +33,7 @@ export async function verifyOtpCode({ firstName, lastName, phone, code }) {
     token: 'demo-token-' + Date.now(),
     user: {
       id: 'u_1',
-      name: `${firstName || ''} ${lastName || ''}`.trim() || 'Сотрудник',
+      name: `${firstName || ''} ${lastName || ''}`.trim() || 'Возвещатель',
       role: 'member',
       phone,
     },
@@ -41,14 +41,14 @@ export async function verifyOtpCode({ firstName, lastName, phone, code }) {
 }
 
 export async function checkAuthStatus(phone) {
-  // Имитация проверки статуса заявки у руководителя
+  // Имитация проверки статуса заявки у ответственного за участки
   await new Promise((resolve) => setTimeout(resolve, 400));
   return {
     status: 'approved',
     token: 'demo-token-' + Date.now(),
     user: {
       id: 'u_new',
-      name: 'Сотрудник',
+      name: 'Возвещатель',
       role: 'member',
       phone,
     },

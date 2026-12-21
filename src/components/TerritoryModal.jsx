@@ -286,7 +286,7 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
         {isFreeOrStale && (
           <div style={{ marginTop: '12px', display: 'flex', flexDirection: 'column', gap: '10px', pointerEvents: 'auto' }}>
             <div style={{ padding: '10px', background: '#f8fafc', borderRadius: '10px', fontSize: '13.5px', color: '#475569', border: '1px solid #e2e8f0' }}>
-              Участок свободен. После подтверждения руководителя вам откроются заметки и история «грубых отказов».
+              Участок свободен. После подтверждения ответственного за участки вам откроются заметки и история «грубых отказов».
             </div>
             <button onClick={() => onRequest && onRequest(territory.id)} disabled={requestSent} style={{ width: '100%', padding: '13px', borderRadius: '10px', border: 'none', background: requestSent ? '#94a3b8' : '#2563eb', color: '#fff', fontWeight: '700', fontSize: '14.5px', cursor: requestSent ? 'default' : 'pointer' }}>
               {requestSent ? '⏳ Запрос отправлен' : 'Запросить участок'}

@@ -45,7 +45,7 @@ export default function HelpModal({ isOpen, onClose }) {
             Порядок работы
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '13.5px', color: '#1e293b' }}>
-            <div><strong>1. Запрос:</strong> нажми на голубой или жёлтый участок → <strong>«Запросить участок»</strong>. После одобрения он станет зелёным.</div>
+            <div><strong>1. Запрос:</strong> нажми на голубой или жёлтый участок → <strong>«Запросить участок»</strong>. После одобрения ответственным за участки он станет зелёным.</div>
             <div><strong>2. На участке:</strong> веди <strong>Заметки</strong> (для своей группы), отмечай <strong>Грубые отказы</strong> (сохраняются навсегда) и добавляй напарников в <strong>Группу</strong>.</div>
             <div><strong>3. Сдача:</strong> когда закончил обход — нажми <strong>«Сдать участок»</strong>.</div>
           </div>
