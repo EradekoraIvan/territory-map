@@ -190,7 +190,20 @@ export default function App() {
 
       <button
         className="top-glass-circle-btn"
-        onClick={() => { if (userPos) setFlyToTarget({ coords: userPos, ts: Date.now() }); }}
+        onClick={() => {
+          if (userPos) setFlyToTarget({ coords: userPos, ts: Date.now() });
+          if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+              (pos) => {
+                const c = [pos.coords.latitude, pos.coords.longitude];
+                setUserPos(c);
+                setFlyToTarget({ coords: c, ts: Date.now() });
+              },
+              () => {},
+              { enableHighAccuracy: true, timeout: 10000 }
+            );
+          }
+        }}
         style={{ position: 'fixed', top: '16px', right: '68px', zIndex: 1050, width: '44px', height: '44px', borderRadius: '50%', background: 'rgba(248, 247, 252, 0.82)', backdropFilter: 'blur(12px) saturate(140%)', WebkitBackdropFilter: 'blur(12px) saturate(140%)', border: '1px solid rgba(255, 255, 255, 0.85)', boxShadow: '0 4px 14px rgba(88, 60, 135, 0.22)', color: '#583c87', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', padding: 0 }}
       >
         <LocateFixed size={20} strokeWidth={2.2} />
