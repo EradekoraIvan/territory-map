@@ -188,7 +188,7 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
           display: 'flex', 
           flexDirection: 'column', 
           overflow: 'hidden',
-          pointerEvents: (isMinimized || activeTab !== null || confirmReturn || expandedNoteId !== null) ? 'auto' : 'none',
+          pointerEvents: (isMinimized || activeTab !== null || confirmReturn) ? 'auto' : 'none',
           cursor: isMinimized ? 'pointer' : 'default',
           transform: isClosing ? 'translateY(100%)' : (isVisible ? 'translateY(0)' : 'translateY(100%)'),
           transition: isClosing ? 'transform 0.42s cubic-bezier(0.22, 1, 0.36, 1)' : 'transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), height 0.42s cubic-bezier(0.22, 1, 0.36, 1)',
@@ -278,7 +278,7 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
           {districtOnly && !isMinimized && isDistrictOpen && <div style={{ fontSize: '12.5px', color: '#ede9fe', marginTop: '4px' }}>Район: {districtOnly}</div>}
         </div>
         {!isMinimized && (
-          <div className="tm-modal-body" onClick={() => { setActiveTab(null); setConfirmReturn(false); setExpandedNoteId(null); setNotes(prev => prev.filter(n => n.text.trim().length > 0)); }} style={{ display: 'flex', flexDirection: 'column', flex: 1, overflow: 'hidden', width: '100%', padding: '8px 10px 0 10px', boxSizing: 'border-box', pointerEvents: (activeTab !== null || confirmReturn || expandedNoteId !== null) ? 'auto' : 'none' }}>
+          <div className="tm-modal-body" onClick={() => { setActiveTab(null); setConfirmReturn(false); setExpandedNoteId(null); setNotes(prev => prev.filter(n => n.text.trim().length > 0)); }} style={{ display: 'flex', flexDirection: 'column', flex: 1, overflow: 'hidden', width: '100%', padding: '8px 10px 0 10px', boxSizing: 'border-box', pointerEvents: (activeTab !== null || confirmReturn) ? 'auto' : 'none' }}>
         {isClosed && (
           <div style={{ marginTop: '12px', padding: '12px', background: '#fef2f2', borderRadius: '10px', color: '#991b1b', fontSize: '14px', pointerEvents: 'auto' }}>
             {territory.status === 'occupied' ? `🔒 Участок занят до ${territory.until || '15.03.2027'}.` : `⏳ Участок на обязательном отдыхе (6 мес.) до ${territory.until || '10.05.2027'}.`}
@@ -296,7 +296,7 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
         )}
 
         {isMine && (
-          <div className="tm-landscape-grid" style={{ pointerEvents: (activeTab !== null || confirmReturn || expandedNoteId !== null) ? 'auto' : 'none', display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0, overflow: 'hidden' }}>
+          <div className="tm-landscape-grid" style={{ pointerEvents: (activeTab !== null || confirmReturn) ? 'auto' : 'none', display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0, overflow: 'hidden' }}>
             <div 
               className="tm-landscape-main"
               onClick={(e) => {
@@ -309,7 +309,7 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
               }}
               onTouchStart={(e) => e.stopPropagation()}
               onTouchEnd={(e) => e.stopPropagation()}
-              style={{ flex: 1, overflow: 'hidden', minHeight: 0, display: 'flex', flexDirection: 'column', gap: '10px', paddingTop: '10px', paddingBottom: '8px', pointerEvents: (activeTab !== null || confirmReturn || expandedNoteId !== null) ? 'auto' : 'none' }}
+              style={{ flex: 1, overflow: 'hidden', minHeight: 0, display: 'flex', flexDirection: 'column', gap: '10px', paddingTop: '10px', paddingBottom: '8px', pointerEvents: (activeTab !== null || confirmReturn) ? 'auto' : 'none' }}
             >
               {activeTab !== null ? (
                 <div 
@@ -329,7 +329,7 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
                 />
               )}
               {activeTab === 'refusal' && (
-                <div style={{ pointerEvents: 'none' }}>
+                <div style={{ pointerEvents: 'auto' }}>
                   <TerritoryRefusals
                     refusals={refusals}
                     onAddRefusal={(newRefusal) => {

@@ -47,7 +47,6 @@ export default function TerritoryNotes({ notes, setNotes, expandedNoteId, setExp
               >
                 {isExpanded ? (
                   <textarea
-                    autoFocus
                     onBlur={() => {
                       setTimeout(() => {
                         setExpandedNoteId(null);
@@ -163,6 +162,7 @@ export default function TerritoryNotes({ notes, setNotes, expandedNoteId, setExp
           const newId = Date.now();
           setNotes([...notes, { id: newId, text: '' }]);
           setExpandedNoteId(newId);
+          setTimeout(() => { const tas = document.querySelectorAll('textarea'); if (tas.length) tas[tas.length - 1].focus(); }, 50);
         }}
         style={{
           width: '100%',
