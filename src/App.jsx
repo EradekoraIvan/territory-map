@@ -7,7 +7,7 @@ import BottomSheet from './components/BottomSheet';
 import TerritoryModal from './components/TerritoryModal';
 import AuthScreen from './components/AuthScreen';
 import { getStoredSession, clearSession } from './services/api';
-import { LogOut, LocateFixed } from 'lucide-react';
+import { LogOut, LocateFixed, Layers } from 'lucide-react';
 import './App.css';
 
 function MapAutoFocus({ territories, isReady, flyToTarget, onArrived }) {
@@ -65,6 +65,7 @@ function AutoClosePopup() {
 }
 export default function App() {
   const [userPos, setUserPos] = useState(null);
+  const [mapStyle, setMapStyle] = useState('scheme');
   const [flyToTarget, setFlyToTarget] = useState(null);
   const [isMapReady, setIsMapReady] = useState(false);
   const [isCameraArrived, setIsCameraArrived] = useState(false);
@@ -176,17 +177,7 @@ export default function App() {
           </button>
         </div>
       )}
-        <button
-        className="top-glass-circle-btn"
-        onClick={() => {
-          clearSession();
-          setSession(null);
-        }}
-        title="Выйти"
-        style={{ position: 'fixed', top: '16px', right: '68px', zIndex: 1050, width: '44px', height: '44px', borderRadius: '50%', backgroundColor: '#ffffff', color: '#1e293b', border: '1px solid #cbd5e1', boxShadow: '0 4px 12px rgba(0,0,0,0.15)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
-      >
-        <LogOut size={18} />
-      </button>
+        
 
       <button
         className="top-glass-circle-btn"
@@ -232,18 +223,42 @@ export default function App() {
         <span style={{ fontSize: '19px', fontWeight: '800', lineHeight: 1 }}>?</span>
       </button>
 
+      <button
+        type="button"
+        className="top-glass-circle-btn"
+        onClick={() => setMapStyle((prev) => (prev === 'scheme' ? 'satellite' : 'scheme'))}
+        title="???? ?????: ????? / ???????"
+        style={{ position: 'fixed', top: '16px', left: '68px', zIndex: 1050, cursor: 'pointer' }}
+      >
+        <Layers size={19} strokeWidth={2.2} />
+      </button>
       <div className="map-wrapper">
         <MapContainer center={[48.4945, 32.2625]} zoom={14} style={{ width: '100%', height: '100%' }} zoomControl={false} whenReady={() => setIsMapReady(true)}>
-          <TileLayer 
-            attribution='&copy; OpenStreetMap contributors' 
-            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" 
-            updateWhenZooming={true} 
-            keepBuffer={4} 
-          />
+          {mapStyle === 'scheme' ? (
+            <TileLayer
+              attribution='&copy; OpenStreetMap contributors'
+              url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+              updateWhenZooming={true}
+              keepBuffer={4}
+            />
+          ) : (
+            <>
+              <TileLayer
+                attribution='&copy; Esri World Imagery'
+                url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+                updateWhenZooming={true}
+                keepBuffer={4}
+              />
+              <TileLayer
+                url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}{r}.png"
+                opacity={0.95}
+              />
+            </>
+          )}
           <AutoClosePopup />
           <MapAutoFocus territories={territories} isReady={isMapReady && !isHelpOpen && !showTapHint} flyToTarget={flyToTarget} onArrived={() => setIsCameraArrived(true)} />
           {userPos && (
-            <Marker position={userPos} icon={L.divIcon({ className: 'gps-sonar-box', html: '<div class="gps-sonar-dot"></div><div class="gps-sonar-ring"></div>' })} />
+            <Marker position={userPos} zIndexOffset={1000} icon={L.divIcon({ className: 'gps-sonar-box', html: '<div class="gps-sonar-dot"></div><div class="gps-sonar-ring"></div>', iconSize: [34, 34], iconAnchor: [17, 17] })} />
           )}
           {territories.map((t) => {
             let fillColor = '#3b82f6';
