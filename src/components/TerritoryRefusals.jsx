@@ -23,7 +23,7 @@ export default function TerritoryRefusals({ refusals = [], onAddRefusal, onDelet
   };
 
   return (
-    <div onClick={(e) => e.stopPropagation()} style={{ padding: '10px', background: '#fff1f2', borderRadius: '10px', border: '1px solid #fecdd3' }}>
+    <div onClick={(e) => e.stopPropagation()} onClick={(e) => e.stopPropagation()} style={{ padding: '10px', background: '#fff1f2', borderRadius: '10px', border: '1px solid #fecdd3' }}>
       {refusals.length > 0 && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '5px', marginBottom: '8px' }}>
           {refusals.map((r) => (
@@ -51,7 +51,7 @@ export default function TerritoryRefusals({ refusals = [], onAddRefusal, onDelet
           onFocus={onInputFocus} 
           style={{ width: '100%', boxSizing: 'border-box', padding: '9px', borderRadius: '8px', border: '1px solid #fda4af', fontSize: '14px' }} 
         />
-        <input autoFocus onClick={(e) => e.stopPropagation()} 
+        <input 
           type="text" 
           placeholder="Короткая заметка" 
           value={refNote} 

@@ -192,6 +192,7 @@ export default function App() {
         className="top-glass-circle-btn"
         onClick={(e) => {
           e.stopPropagation();
+          if (userPos) setFlyToTarget({ coords: userPos, ts: Date.now() });
           if (navigator.geolocation) {
             navigator.geolocation.getCurrentPosition(
               (pos) => {
@@ -200,10 +201,9 @@ export default function App() {
                 setFlyToTarget({ coords: c, ts: Date.now() });
               },
               (err) => {
-                if (userPos) setFlyToTarget({ coords: userPos, ts: Date.now() });
-                else alert('Safari blocked GPS (' + err.code + '). Check iPhone Settings -> Privacy -> Location Services -> Safari Websites.');
+                if (!userPos) alert('Safari blocked GPS (' + err.code + '). Check iPhone Settings -> Privacy -> Location Services -> Safari Websites.');
               },
-              { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 }
+              { enableHighAccuracy: false, timeout: 10000, maximumAge: 15000 }
             );
           }
         }}

@@ -345,7 +345,7 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
                   <button
                     type="button"
                     className="glass-btn glass-tint-emerald"
-                    onClick={(e) => { e.stopPropagation(); setConfirmReturn(true); }}
+                    onClick={(e) => { e.stopPropagation(); setExpandedNoteId(null); setNotes(prev => prev.filter(n => n.text.trim().length > 0)); setConfirmReturn(true); }}
                     style={{ 
                       width: '100%', 
                       padding: '10px', 
