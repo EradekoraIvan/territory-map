@@ -128,7 +128,7 @@ export default function BottomSheet({ myTerritories = [], isCollapsed, onToggle,
                 <div style={{ fontWeight: 700, fontSize: '14px', color: '#0f172a' }}>{t.title || `Участок #${t.number}`}</div>
                 <div style={{ fontSize: '12px', color: '#64748b', marginTop: '2px' }}>{t.areaName || t.description || 'Район не указан'}</div>
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '4px', backgroundColor: '#dcfce7', color: '#15803d', fontSize: '11px', fontWeight: 600, padding: '4px 8px', borderRadius: '999px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '4px', backgroundColor: '#dcfce7', color: '#15803d', fontSize: '11px', fontWeight: 600, padding: '4px 8px', borderRadius: '999px', whiteSpace: 'nowrap', flexShrink: 0 }}>
                 <CheckCircle2 size={12} />
                 <span>В работе</span>
               </div>

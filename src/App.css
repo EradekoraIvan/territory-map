@@ -48,6 +48,38 @@
 .tm-landscape-actions .tm-tabs-row { margin-top: 8px; }
 @media (orientation: landscape) and (max-height: 550px) and (min-width: 560px) {
   .tm-modal-card { max-width: 92vw !important; max-height: 92dvh !important; }
+
+.gps-sonar-box {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.gps-sonar-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #3b82f6;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 8px rgba(59, 130, 246, 0.7);
+  z-index: 2;
+}
+.gps-sonar-ring {
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(59, 130, 246, 0.7);
+  transform: scale(0.32);
+  opacity: 0;
+  animation: waterWave 2.4s ease-out infinite both;
+}
+@keyframes waterWave {
+  0% { transform: scale(0.32); opacity: 1; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
   .tm-landscape-grid { display: grid !important; grid-template-columns: 1fr 195px; gap: 12px; align-items: stretch; overflow: hidden; flex: 1; min-height: 0; }
   .tm-landscape-main { overflow-y: auto; min-height: 0; padding-right: 4px; display: flex; flex-direction: column; width: 100%; }
   .tm-landscape-actions { display: flex !important; flex-direction: column; justify-content: flex-start; gap: 8px; flex: 1; min-height: 0; width: 100%; margin-top: 0 !important; }
@@ -217,18 +249,74 @@ body.tm-sheet-expanded .leaflet-interactive {
   animation-delay: 1.3s;
 }
 
-@keyframes polyPulseMine {
-  0%, 100% { fill-opacity: 0.38; stroke-width: 2; filter: none; }
-  50% { fill-opacity: 0.16; stroke-width: 1.5; filter: none; }
-}
-@keyframes polyPulseStale {
+@keyframes polyPulseSoft {
   0%, 100% { fill-opacity: 0.38; stroke-width: 2; filter: none; }
   50% { fill-opacity: 0.16; stroke-width: 1.5; filter: none; }
 }
 .pulse-mine-init {
-  animation: polyPulseMine 1.1s ease-in-out 2;
+  animation: polyPulseSoft 1.1s ease-in-out 2;
 }
 .pulse-stale-init {
-  animation: polyPulseStale 1.1s ease-in-out 2;
+  animation: polyPulseSoft 1.1s ease-in-out 2;
 }
 
+.gps-sonar-box {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.gps-sonar-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #3b82f6;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 8px rgba(59, 130, 246, 0.7);
+  z-index: 2;
+}
+.gps-sonar-ring {
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(59, 130, 246, 0.7);
+  transform: scale(0.32);
+  opacity: 0;
+  animation: waterWave 2.4s ease-out infinite both;
+}
+
+
+
+.gps-sonar-box {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.gps-sonar-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #3b82f6;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 8px rgba(59, 130, 246, 0.7);
+  z-index: 2;
+}
+.gps-sonar-ring {
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(59, 130, 246, 0.7);
+  transform: scale(0.32);
+  opacity: 0;
+  animation: waterWave 2.4s ease-out infinite both;
+}
+
+.leaflet-overlay-pane svg path {
+  vector-effect: non-scaling-stroke;
+  shape-rendering: geometricPrecision;
+}

@@ -11,7 +11,15 @@ export default function TerritoryNotes({ notes, setNotes, expandedNoteId, setExp
   const canAddNote = notes.length === 0 || notes[notes.length - 1].text.trim().length > 0;
 
   return (
-    <div style={{ width: '100%', display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0, overflow: 'hidden', pointerEvents: 'none' }}>
+    <div 
+      style={{ width: '100%', display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0, overflow: 'hidden', pointerEvents: 'auto' }}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) {
+          setNotes(notes.filter(item => item.text.trim().length > 0));
+          if (setExpandedNoteId) setExpandedNoteId(null);
+        }
+      }}
+    >
       <div style={{ fontSize: '13.5px', fontWeight: '700', color: '#1e293b', marginBottom: '8px', flexShrink: 0, pointerEvents: 'auto' }}>
         Личные заметки
       </div>
@@ -90,7 +98,14 @@ export default function TerritoryNotes({ notes, setNotes, expandedNoteId, setExp
                   <button
                     type="button"
                     disabled={isExpanded && n.text.trim().length === 0}
-                    onClick={() => setExpandedNoteId(isExpanded ? null : n.id)}
+                    onClick={() => {
+                      if (isExpanded) {
+                        setNotes(notes.filter(item => item.text.trim().length > 0 || item.id !== n.id));
+                        setExpandedNoteId(null);
+                      } else {
+                        setExpandedNoteId(n.id);
+                      }
+                    }}
                     title={isExpanded ? 'Свернуть заметку' : 'Развернуть заметку'}
                     style={{
                       width: '30px',

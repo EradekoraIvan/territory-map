@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { Plus, Trash2, AlertTriangle, Users, ArrowLeftRight, ChevronDown, X, CheckCircle2 } from 'lucide-react';
+import { Plus, Trash2, AlertTriangle, Users, ArrowLeftRight, ChevronDown, X, CheckCircle2, Crosshair } from 'lucide-react';
 import TerritoryNotes from './TerritoryNotes';
 import TerritoryRefusals from './TerritoryRefusals';
 import TerritoryGroup from './TerritoryGroup';
 
 
-export default function TerritoryModal({ territory, onClose, onRequest, requestSent, initialMinimized = false, onReturnTerritory, myCount = 0, onSwitchTerritory }) {
+export default function TerritoryModal({ territory, onClose, onRequest, requestSent, initialMinimized = false, onReturnTerritory, myCount = 0, onSwitchTerritory, onFocusTerritory }) {
   if (!territory) return null;
   const isMine = territory.status === 'mine';
   const isFreeOrStale = territory.status === 'free' || territory.status === 'stale';
@@ -217,7 +217,36 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
                 {territory.status === 'occupied' && 'Занят'}
                 {territory.status === 'resting' && 'Отдых'}
               </span>
-              {isMinimized && <span style={{ fontSize: '13px', color: '#64748b' }}>• Развернуть</span>}
+              {isMine && (
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    if (onFocusTerritory) onFocusTerritory(territory);
+                    setIsMinimized(true);
+                  }}
+                  title="Показать участок на карте"
+                  style={{
+                    width: '28px',
+                    minWidth: '28px',
+                    height: '28px',
+                    minHeight: '28px',
+                    borderRadius: '50%',
+                    backgroundColor: 'rgba(255, 255, 255, 0.18)',
+                    border: '1px solid rgba(255, 255, 255, 0.35)',
+                    color: '#ffffff',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    cursor: 'pointer',
+                    padding: 0,
+                    marginLeft: '4px',
+                    flexShrink: 0,
+                  }}
+                >
+                  <Crosshair size={14} />
+                </button>
+              )}
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginLeft: 'auto', marginTop: '-4px', marginRight: '-2px' }}>
               {isMine && myCount > 1 && (
@@ -233,7 +262,7 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
           {districtOnly && !isMinimized && isDistrictOpen && <div style={{ fontSize: '12.5px', color: '#ede9fe', marginTop: '4px' }}>Район: {districtOnly}</div>}
         </div>
         {!isMinimized && (
-          <div className="tm-modal-body" style={{ display: 'flex', flexDirection: 'column', flex: 1, overflow: 'hidden', width: '100%', padding: '8px 10px 0 10px', boxSizing: 'border-box', pointerEvents: 'none' }}>
+          <div className="tm-modal-body" onClick={() => { setActiveTab(null); setConfirmReturn(false); setExpandedNoteId(null); setNotes(prev => prev.filter(n => n.text.trim().length > 0)); }} style={{ display: 'flex', flexDirection: 'column', flex: 1, overflow: 'hidden', width: '100%', padding: '8px 10px 0 10px', boxSizing: 'border-box', pointerEvents: 'auto' }}>
         {isClosed && (
           <div style={{ marginTop: '12px', padding: '12px', background: '#fef2f2', borderRadius: '10px', color: '#991b1b', fontSize: '14px', pointerEvents: 'auto' }}>
             {territory.status === 'occupied' ? `🔒 Участок занят до ${territory.until || '15.03.2027'}.` : `⏳ Участок на обязательном отдыхе (6 мес.) до ${territory.until || '10.05.2027'}.`}
@@ -254,6 +283,13 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
           <div className="tm-landscape-grid" style={{ pointerEvents: 'none', display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0, overflow: 'hidden' }}>
             <div 
               className="tm-landscape-main"
+              onClick={(e) => {
+                if (e.target === e.currentTarget) {
+                  setActiveTab(null);
+                  setConfirmReturn(false);
+                  setExpandedNoteId(null);
+                }
+              }}
               onTouchStart={(e) => e.stopPropagation()}
               onTouchEnd={(e) => e.stopPropagation()}
               style={{ flex: 1, overflow: 'hidden', minHeight: 0, display: 'flex', flexDirection: 'column', gap: '10px', paddingTop: '10px', paddingBottom: '8px', pointerEvents: 'none' }}
@@ -306,7 +342,7 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
                   <button
                     type="button"
                     className="glass-btn glass-tint-emerald"
-                    onClick={() => setConfirmReturn(true)}
+                    onClick={(e) => { e.stopPropagation(); setConfirmReturn(true); }}
                     style={{ 
                       width: '100%', 
                       padding: '10px', 
@@ -328,7 +364,7 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
                     <CheckCircle2 size={16} color="#059669" /> Сдать участок
                   </button>
                 ) : (
-                  <div style={{ padding: '12px', background: '#f8fafc', borderRadius: '10px', border: '1px solid #cbd5e1', display: 'flex', flexDirection: 'column', gap: '8px', flexShrink: 0 }}>
+                  <div onClick={(e) => e.stopPropagation()} style={{ padding: '12px', background: '#f8fafc', borderRadius: '10px', border: '1px solid #cbd5e1', display: 'flex', flexDirection: 'column', gap: '8px', flexShrink: 0 }}>
                     <div style={{ fontSize: '13.5px', color: '#334155', fontWeight: '500', lineHeight: '1.4' }}>
                       Сдать участок? Личные заметки и группа будут очищены, а участок уйдёт на обязательный отдых на 6 мес. (грубые отказы сохранятся).
                     </div>

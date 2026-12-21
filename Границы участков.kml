@@ -1,0 +1,3815 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Границы участков</name>
+    <Style id="poly-0288D1-1200-76-normal">
+      <LineStyle>
+        <color>ffd18802</color>
+        <width>1.2</width>
+      </LineStyle>
+      <PolyStyle>
+        <color>4cd18802</color>
+        <fill>1</fill>
+        <outline>1</outline>
+      </PolyStyle>
+    </Style>
+    <Style id="poly-0288D1-1200-76-highlight">
+      <LineStyle>
+        <color>ffd18802</color>
+        <width>1.8</width>
+      </LineStyle>
+      <PolyStyle>
+        <color>4cd18802</color>
+        <fill>1</fill>
+        <outline>1</outline>
+      </PolyStyle>
+    </Style>
+    <StyleMap id="poly-0288D1-1200-76">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#poly-0288D1-1200-76-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#poly-0288D1-1200-76-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="poly-BDBDBD-1200-76-normal">
+      <LineStyle>
+        <color>ffbdbdbd</color>
+        <width>1.2</width>
+      </LineStyle>
+      <PolyStyle>
+        <color>4cbdbdbd</color>
+        <fill>1</fill>
+        <outline>1</outline>
+      </PolyStyle>
+    </Style>
+    <Style id="poly-BDBDBD-1200-76-highlight">
+      <LineStyle>
+        <color>ffbdbdbd</color>
+        <width>1.8</width>
+      </LineStyle>
+      <PolyStyle>
+        <color>4cbdbdbd</color>
+        <fill>1</fill>
+        <outline>1</outline>
+      </PolyStyle>
+    </Style>
+    <StyleMap id="poly-BDBDBD-1200-76">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#poly-BDBDBD-1200-76-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#poly-BDBDBD-1200-76-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="poly-FF5252-1200-76-normal">
+      <LineStyle>
+        <color>ff5252ff</color>
+        <width>1.2</width>
+      </LineStyle>
+      <PolyStyle>
+        <color>4c5252ff</color>
+        <fill>1</fill>
+        <outline>1</outline>
+      </PolyStyle>
+    </Style>
+    <Style id="poly-FF5252-1200-76-highlight">
+      <LineStyle>
+        <color>ff5252ff</color>
+        <width>1.8</width>
+      </LineStyle>
+      <PolyStyle>
+        <color>4c5252ff</color>
+        <fill>1</fill>
+        <outline>1</outline>
+      </PolyStyle>
+    </Style>
+    <StyleMap id="poly-FF5252-1200-76">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#poly-FF5252-1200-76-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#poly-FF5252-1200-76-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="poly-FFEA00-1200-76-normal">
+      <LineStyle>
+        <color>ff00eaff</color>
+        <width>1.2</width>
+      </LineStyle>
+      <PolyStyle>
+        <color>4c00eaff</color>
+        <fill>1</fill>
+        <outline>1</outline>
+      </PolyStyle>
+    </Style>
+    <Style id="poly-FFEA00-1200-76-highlight">
+      <LineStyle>
+        <color>ff00eaff</color>
+        <width>1.8</width>
+      </LineStyle>
+      <PolyStyle>
+        <color>4c00eaff</color>
+        <fill>1</fill>
+        <outline>1</outline>
+      </PolyStyle>
+    </Style>
+    <StyleMap id="poly-FFEA00-1200-76">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#poly-FFEA00-1200-76-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#poly-FFEA00-1200-76-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 1<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=1<br>Текущий Статус: Занят]]></description>
+      <styleUrl>#poly-FF5252-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>1</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=1]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Занят</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.257898,48.492134,0
+              32.256954,48.490399,0
+              32.260581,48.489468,0
+              32.261589,48.491246,0
+              32.257898,48.492134,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 2<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=2<br>Текущий Статус: Занят]]></description>
+      <styleUrl>#poly-FF5252-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>2</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=2]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Занят</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.259919,48.491792,0
+              32.261656,48.491314,0
+              32.267251,48.495804,0
+              32.267238,48.496293,0
+              32.265248,48.496149,0
+              32.262212,48.49576,0
+              32.259919,48.491792,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 3<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=3<br>Текущий Статус: Недавно обследован]]></description>
+      <styleUrl>#poly-FF5252-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>3</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=3]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Недавно обследован</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.270529,48.4925858,0
+              32.2711632,48.4926183,0
+              32.2714905,48.4932654,0
+              32.271646,48.4933827,0
+              32.2718874,48.4938342,0
+              32.2724185,48.4946731,0
+              32.2729765,48.4950487,0
+              32.2745268,48.4956744,0
+              32.2752242,48.496005,0
+              32.2764975,48.4967541,0
+              32.2750437,48.4979876,0
+              32.2748262,48.4979949,0
+              32.2740269,48.4978384,0
+              32.2734641,48.497671,0
+              32.2723108,48.4976177,0
+              32.2714528,48.4973299,0
+              32.2701653,48.49792,0
+              32.2693499,48.4968394,0
+              32.2696577,48.4964007,0
+              32.2687511,48.4959279,0
+              32.2700085,48.4945368,0
+              32.2702553,48.4936232,0
+              32.270529,48.4925858,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 4<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=4<br>Текущий Статус: Свободен]]></description>
+      <styleUrl>#poly-0288D1-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>4</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=4]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Свободен</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.262032,48.491256,0
+              32.266186,48.490137,0
+              32.266637,48.49131,0
+              32.266901,48.491505,0
+              32.270044,48.491356,0
+              32.270259,48.492746,0
+              32.26968,48.494729,0
+              32.268178,48.496386,0
+              32.262032,48.491256,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 5<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=5<br>Текущий Статус: Залежался]]></description>
+      <styleUrl>#poly-FFEA00-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>5</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=5]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Залежался</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.269603,48.488473,0
+              32.269928,48.491271,0
+              32.266796,48.49142,0
+              32.26596,48.488704,0
+              32.269603,48.488473,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 6<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=6<br>Текущий Статус: Занят]]></description>
+      <styleUrl>#poly-FF5252-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>6</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=6]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Занят</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.26177,48.491187,0
+              32.259785,48.487632,0
+              32.261577,48.487131,0
+              32.263691,48.490679,0
+              32.26177,48.491187,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 7<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=7<br>Текущий Статус: Свободен]]></description>
+      <styleUrl>#poly-0288D1-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>7</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=7]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Свободен</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.2637957,48.490586,0
+              32.2617019,48.4871193,0
+              32.2650385,48.4862802,0
+              32.2653926,48.4873397,0
+              32.2657788,48.4887264,0
+              32.2661668,48.4899816,0
+              32.2637957,48.490586,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 8<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=8<br>Текущий Статус: Занят]]></description>
+      <styleUrl>#poly-FF5252-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>8</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=8]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Занят</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.265938,48.488647,0
+              32.2656307,48.48744,0
+              32.2651893,48.4862259,0
+              32.269669,48.485088,0
+              32.269841,48.488356,0
+              32.265938,48.488647,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 9<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=9<br>Текущий Статус: Занят]]></description>
+      <styleUrl>#poly-FF5252-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>9</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=9]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Занят</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.263401,48.486575,0
+              32.262461,48.484969,0
+              32.261436,48.485186,0
+              32.261044,48.484454,0
+              32.262436,48.483958,0
+              32.265028,48.483321,0
+              32.265172,48.483424,0
+              32.265369,48.483836,0
+              32.265391,48.484028,0
+              32.265364,48.484179,0
+              32.265359,48.484312,0
+              32.265439,48.484467,0
+              32.26575,48.485404,0
+              32.265804,48.485724,0
+              32.265884,48.485952,0
+              32.263401,48.486575,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 10<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=10<br>Текущий Статус: Свободен]]></description>
+      <styleUrl>#poly-0288D1-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>10</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=10]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Свободен</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.26596,48.485935,0
+              32.265556,48.484484,0
+              32.265472,48.484363,0
+              32.265443,48.484242,0
+              32.265456,48.484137,0
+              32.26548,48.484004,0
+              32.265462,48.483853,0
+              32.265443,48.483734,0
+              32.265188,48.483262,0
+              32.269823,48.482087,0
+              32.269716,48.485017,0
+              32.26596,48.485935,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 11<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=11<br>Текущий Статус: Свободен]]></description>
+      <styleUrl>#poly-0288D1-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>11</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=11]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Свободен</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.269033,48.482199,0
+              32.26398,48.483489,0
+              32.263535,48.482803,0
+              32.263267,48.481925,0
+              32.263256,48.481398,0
+              32.266153,48.48031,0
+              32.265595,48.479172,0
+              32.267001,48.478749,0
+              32.268213,48.478493,0
+              32.269462,48.480876,0
+              32.268614,48.481125,0
+              32.269033,48.482199,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 12<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=12<br>Текущий Статус: Залежался]]></description>
+      <styleUrl>#poly-FFEA00-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>12</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=12]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Залежался</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.268315,48.478497,0
+              32.268266,48.478398,0
+              32.266968,48.478686,0
+              32.266764,48.478263,0
+              32.26906,48.477815,0
+              32.269361,48.478341,0
+              32.270745,48.478341,0
+              32.271464,48.479977,0
+              32.26994,48.482002,0
+              32.269146,48.482194,0
+              32.26877,48.481177,0
+              32.269629,48.480885,0
+              32.268315,48.478497,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 13<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=13<br>Текущий Статус: Свободен]]></description>
+      <styleUrl>#poly-0288D1-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>13</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=13]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Свободен</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.270162,48.486722,0
+              32.272222,48.486722,0
+              32.272834,48.48759,0
+              32.272807,48.488482,0
+              32.27264,48.489503,0
+              32.272576,48.489716,0
+              32.272286,48.490079,0
+              32.271991,48.490317,0
+              32.271573,48.490491,0
+              32.271455,48.49058,0
+              32.270409,48.49058,0
+              32.270162,48.486722,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 14<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=14<br>Текущий Статус: Занят]]></description>
+      <styleUrl>#poly-FF5252-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>14</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=14]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Занят</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.270225,48.486613,0
+              32.270058,48.484017,0
+              32.270088,48.482638,0
+              32.270431,48.481863,0
+              32.272705,48.482311,0
+              32.272868,48.485599,0
+              32.272289,48.486182,0
+              32.271988,48.486645,0
+              32.270225,48.486613,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 15<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=15<br>Текущий Статус: Залежался]]></description>
+      <styleUrl>#poly-FFEA00-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>15</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=15]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Залежался</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.271927,48.476312,0
+              32.269052,48.475828,0
+              32.269041,48.475245,0
+              32.269009,48.474662,0
+              32.26917,48.473602,0
+              32.269669,48.47304,0
+              32.270093,48.47208,0
+              32.27034,48.47208,0
+              32.270887,48.47336,0
+              32.27594,48.473474,0
+              32.274267,48.474965,0
+              32.274047,48.475264,0
+              32.273983,48.475445,0
+              32.271783,48.475331,0
+              32.272116,48.476362,0
+              32.271927,48.476312,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 16<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=16<br>Текущий Статус: Занят]]></description>
+      <styleUrl>#poly-FF5252-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>16</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=16]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Занят</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.268962,48.475598,0
+              32.26863,48.475399,0
+              32.266763,48.474595,0
+              32.264596,48.473507,0
+              32.262611,48.47247,0
+              32.262681,48.471435,0
+              32.263615,48.471435,0
+              32.263894,48.471474,0
+              32.264795,48.471901,0
+              32.265924,48.472413,0
+              32.26771,48.47322,0
+              32.268677,48.473603,0
+              32.268833,48.47365,0
+              32.269053,48.473639,0
+              32.268924,48.474524,0
+              32.268962,48.475598,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 17<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=17<br>Текущий Статус: Занят]]></description>
+      <styleUrl>#poly-FF5252-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>17</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=17]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Занят</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.261034,48.472851,0
+              32.261378,48.473036,0
+              32.261958,48.472606,0
+              32.262226,48.472567,0
+              32.262602,48.472545,0
+              32.26383,48.473192,0
+              32.264978,48.473802,0
+              32.266135,48.474397,0
+              32.267548,48.475025,0
+              32.268558,48.475463,0
+              32.268644,48.475577,0
+              32.267308,48.476316,0
+              32.267131,48.47632,0
+              32.260787,48.473089,0
+              32.261034,48.472851,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 18<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=18<br>Текущий Статус: Занят]]></description>
+      <styleUrl>#poly-FF5252-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>18</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=18]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Занят</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.268897,48.47357,0
+              32.267823,48.473178,0
+              32.266257,48.472449,0
+              32.264023,48.471441,0
+              32.265399,48.46979,0
+              32.269988,48.471426,0
+              32.270259,48.471954,0
+              32.270055,48.471997,0
+              32.270007,48.472048,0
+              32.269557,48.472998,0
+              32.269342,48.473005,0
+              32.269165,48.4733,0
+              32.269042,48.473483,0
+              32.268897,48.47357,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 19<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=19<br>Текущий Статус: Недавно обследован]]></description>
+      <styleUrl>#poly-FF5252-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>19</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=19]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Недавно обследован</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.262825,48.471306,0
+              32.262922,48.469094,0
+              32.262876,48.468248,0
+              32.262748,48.467366,0
+              32.262673,48.466989,0
+              32.262458,48.465751,0
+              32.264786,48.465623,0
+              32.265194,48.467878,0
+              32.265344,48.468995,0
+              32.26536,48.469705,0
+              32.263965,48.471412,0
+              32.262825,48.471306,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 20<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=20<br>Текущий Статус: Недавно обследован]]></description>
+      <styleUrl>#poly-FF5252-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>20</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=20]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Недавно обследован</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.262314,48.465755,0
+              32.262718,48.468103,0
+              32.262763,48.469099,0
+              32.262655,48.471293,0
+              32.262537,48.471485,0
+              32.262521,48.472465,0
+              32.26185,48.472566,0
+              32.261378,48.472965,0
+              32.261098,48.4728,0
+              32.261245,48.471979,0
+              32.261332,48.471524,0
+              32.261554,48.471218,0
+              32.261522,48.471014,0
+              32.261295,48.467687,0
+              32.261166,48.465602,0
+              32.262314,48.465755,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 21<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=21<br>Текущий Статус: Свободен]]></description>
+      <styleUrl>#poly-0288D1-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>21</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=21]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Свободен</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.265955,48.465574,0
+              32.266235,48.467416,0
+              32.266456,48.468864,0
+              32.268752,48.468729,0
+              32.269879,48.471304,0
+              32.265469,48.469661,0
+              32.265394,48.468772,0
+              32.265233,48.467441,0
+              32.264872,48.465648,0
+              32.265955,48.465574,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 22<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=22<br>Текущий Статус: Недавно обследован]]></description>
+      <styleUrl>#poly-FF5252-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>22</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=22]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Недавно обследован</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.266055,48.465564,0
+              32.267517,48.465514,0
+              32.267883,48.466565,0
+              32.268237,48.467468,0
+              32.268725,48.468585,0
+              32.266566,48.468777,0
+              32.266055,48.465564,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 23<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=23<br>Текущий Статус: Залежался]]></description>
+      <styleUrl>#poly-FFEA00-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>23</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=23]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Залежался</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.271079,48.473241,0
+              32.268404,48.467159,0
+              32.277709,48.467156,0
+              32.277744,48.469048,0
+              32.27707,48.469905,0
+              32.276721,48.470143,0
+              32.276292,48.470584,0
+              32.275101,48.472014,0
+              32.274243,48.473127,0
+              32.274217,48.473281,0
+              32.271079,48.473241,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 24<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=24<br>Текущий Статус: Занят]]></description>
+      <styleUrl>#poly-FF5252-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>24</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=24]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Занят</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.253477,48.470843,0
+              32.253338,48.469697,0
+              32.253928,48.469591,0
+              32.25381,48.46459,0
+              32.26029,48.46459,0
+              32.260086,48.467165,0
+              32.260258,48.468111,0
+              32.260408,48.47048,0
+              32.25897,48.470394,0
+              32.25867,48.471533,0
+              32.253477,48.470843,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 25<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=25<br>Текущий Статус: Залежался]]></description>
+      <styleUrl>#poly-FFEA00-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>25</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=25]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Залежался</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.257809,48.471557,0
+              32.259727,48.471572,0
+              32.259767,48.47445,0
+              32.25926,48.474845,0
+              32.259252,48.475089,0
+              32.259156,48.475466,0
+              32.258888,48.475794,0
+              32.258233,48.476666,0
+              32.25754,48.477307,0
+              32.256795,48.476976,0
+              32.257218,48.476386,0
+              32.257192,48.476048,0
+              32.256489,48.475874,0
+              32.257224,48.474379,0
+              32.25739,48.47429,0
+              32.257809,48.471557,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 26<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=26<br>Текущий Статус: Залежался]]></description>
+      <styleUrl>#poly-FFEA00-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>26</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=26]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Залежался</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.257726,48.47156,0
+              32.25749,48.472828,0
+              32.257329,48.474073,0
+              32.257136,48.4743,0
+              32.255902,48.476584,0
+              32.254883,48.476384,0
+              32.255894,48.474108,0
+              32.256224,48.472879,0
+              32.256594,48.471389,0
+              32.257726,48.47156,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 27<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=27<br>Текущий Статус: Залежался]]></description>
+      <styleUrl>#poly-FFEA00-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>27</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=27]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Залежался</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.256482,48.471384,0
+              32.256147,48.472582,0
+              32.255804,48.474134,0
+              32.254755,48.476348,0
+              32.253452,48.476108,0
+              32.25342,48.473712,0
+              32.253522,48.47095,0
+              32.256482,48.471384,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 28<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=28<br>Текущий Статус: Занят]]></description>
+      <styleUrl>#poly-FF5252-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>28</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=28]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Занят</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.25351,48.476213,0
+              32.254718,48.476444,0
+              32.255699,48.476661,0
+              32.255898,48.476671,0
+              32.257464,48.477372,0
+              32.255463,48.478862,0
+              32.255302,48.479068,0
+              32.254025,48.479722,0
+              32.253725,48.479374,0
+              32.253779,48.479104,0
+              32.253596,48.478542,0
+              32.253554,48.477603,0
+              32.25351,48.476213,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 29<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=29<br>Текущий Статус: Залежался]]></description>
+      <styleUrl>#poly-FFEA00-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>29</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=29]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Залежался</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.253916,48.481147,0
+              32.253332,48.480877,0
+              32.253074,48.480909,0
+              32.252843,48.480635,0
+              32.252688,48.480333,0
+              32.253053,48.480251,0
+              32.253471,48.480095,0
+              32.254244,48.479743,0
+              32.25484,48.479472,0
+              32.255194,48.479316,0
+              32.255516,48.47907,0
+              32.255934,48.478711,0
+              32.256562,48.478206,0
+              32.25706,48.477847,0
+              32.257522,48.477502,0
+              32.258144,48.476976,0
+              32.25853,48.476542,0
+              32.258986,48.475926,0
+              32.259179,48.475646,0
+              32.259313,48.475404,0
+              32.259485,48.475041,0
+              32.259587,48.474803,0
+              32.2597,48.474625,0
+              32.259914,48.474461,0
+              32.260317,48.474273,0
+              32.260853,48.474106,0
+              32.261175,48.474059,0
+              32.261255,48.474369,0
+              32.260714,48.474486,0
+              32.260284,48.47466,0
+              32.260064,48.474941,0
+              32.259866,48.47539,0
+              32.259678,48.47577,0
+              32.26088,48.476392,0
+              32.258359,48.478096,0
+              32.25809,48.47821,0
+              32.257672,48.477946,0
+              32.25617,48.479028,0
+              32.256578,48.479248,0
+              32.256159,48.479625,0
+              32.255494,48.480101,0
+              32.25484,48.480514,0
+              32.253916,48.481147,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 30<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=30<br>Текущий Статус: Свободен]]></description>
+      <styleUrl>#poly-0288D1-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>30</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=30]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Свободен</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.247979,48.480431,0
+              32.248023,48.479637,0
+              32.24806,48.479011,0
+              32.248106,48.478533,0
+              32.253452,48.478396,0
+              32.253473,48.478655,0
+              32.253527,48.478808,0
+              32.253618,48.478933,0
+              32.253591,48.479114,0
+              32.253511,48.479246,0
+              32.253511,48.47932,0
+              32.253875,48.479818,0
+              32.252931,48.480195,0
+              32.252608,48.480226,0
+              32.247979,48.480431,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 31<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=31<br>Текущий Статус: Занят]]></description>
+      <styleUrl>#poly-FF5252-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>31</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=31]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Занят</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.248105,48.477694,0
+              32.247965,48.478163,0
+              32.247987,48.478362,0
+              32.247954,48.478896,0
+              32.247879,48.479813,0
+              32.247869,48.480439,0
+              32.246839,48.480439,0
+              32.246098,48.480482,0
+              32.245562,48.480411,0
+              32.245133,48.480233,0
+              32.244736,48.480027,0
+              32.244328,48.479756,0
+              32.244017,48.479529,0
+              32.24362,48.479323,0
+              32.243073,48.479131,0
+              32.243169,48.478875,0
+              32.243169,48.478576,0
+              32.243287,48.478291,0
+              32.243384,48.478156,0
+              32.243556,48.477068,0
+              32.248105,48.477694,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 32<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=32<br>Текущий Статус: Свободен]]></description>
+      <styleUrl>#poly-0288D1-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>32</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=32]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Свободен</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.243092,48.479221,0
+              32.243773,48.479511,0
+              32.244041,48.479667,0
+              32.244368,48.479902,0
+              32.244696,48.48013,0
+              32.244975,48.480268,0
+              32.245489,48.480513,0
+              32.245896,48.480591,0
+              32.246486,48.480563,0
+              32.24787,48.480534,0
+              32.252419,48.480353,0
+              32.252468,48.480421,0
+              32.252698,48.480712,0
+              32.252865,48.480894,0
+              32.253074,48.481007,0
+              32.253331,48.481025,0
+              32.253508,48.481078,0
+              32.25368,48.481214,0
+              32.253712,48.481349,0
+              32.253589,48.481452,0
+              32.252485,48.481877,0
+              32.249213,48.481685,0
+              32.248065,48.481735,0
+              32.247442,48.481856,0
+              32.246219,48.481799,0
+              32.244717,48.481571,0
+              32.242496,48.48012,0
+              32.242818,48.47985,0
+              32.243092,48.479221,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 33<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=33<br>Текущий Статус: Залежался]]></description>
+      <styleUrl>#poly-FFEA00-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>33</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=33]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Залежался</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.275952,48.475467,0
+              32.275829,48.475602,0
+              32.275354,48.475401,0
+              32.275024,48.475122,0
+              32.274874,48.474752,0
+              32.275099,48.474715,0
+              32.275228,48.475026,0
+              32.27552,48.47528,0
+              32.275952,48.475467,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 34<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=34<br>Текущий Статус: Залежался]]></description>
+      <styleUrl>#poly-FFEA00-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>34</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=34]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Залежался</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.276204,48.475443,0
+              32.275922,48.475365,0
+              32.27607,48.475054,0
+              32.275619,48.474956,0
+              32.275678,48.474801,0
+              32.276389,48.474922,0
+              32.276346,48.475095,0
+              32.276204,48.475443,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 35<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=35<br>Текущий Статус: Залежался]]></description>
+      <styleUrl>#poly-FFEA00-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>35</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=35]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Залежался</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.277564,48.475542,0
+              32.277038,48.475835,0
+              32.276915,48.475853,0
+              32.276778,48.475847,0
+              32.276574,48.475814,0
+              32.276202,48.475696,0
+              32.276376,48.475481,0
+              32.276867,48.475609,0
+              32.277309,48.47536,0
+              32.277564,48.475542,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 36<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=36<br>Текущий Статус: Занят]]></description>
+      <styleUrl>#poly-FF5252-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>36</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=36]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Занят</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.276443,48.475122,0
+              32.276494,48.47486,0
+              32.278406,48.475209,0
+              32.278302,48.475462,0
+              32.276443,48.475122,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 37<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=37<br>Текущий Статус: Недавно обследован]]></description>
+      <styleUrl>#poly-FF5252-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>37</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=37]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Недавно обследован</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.277867,48.475557,0
+              32.278193,48.475775,0
+              32.27859,48.475535,0
+              32.278598,48.475541,0
+              32.278791,48.475665,0
+              32.278179,48.476024,0
+              32.277657,48.475691,0
+              32.277867,48.475557,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 38<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=38<br>Текущий Статус: Недавно обследован]]></description>
+      <styleUrl>#poly-FF5252-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>38</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=38]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Недавно обследован</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.281147,48.473834,0
+              32.279876,48.475698,0
+              32.279178,48.475673,0
+              32.279226,48.475456,0
+              32.279629,48.47547,0
+              32.279749,48.475477,0
+              32.279778,48.47543,0
+              32.279928,48.475163,0
+              32.280163,48.474792,0
+              32.280471,48.474342,0
+              32.280804,48.473887,0
+              32.280935,48.473727,0
+              32.281147,48.473834,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 39<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=39<br>Текущий Статус: Залежался]]></description>
+      <styleUrl>#poly-FFEA00-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>39</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=39]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Залежался</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.278116,48.474344,0
+              32.277968,48.474711,0
+              32.275573,48.474266,0
+              32.27575,48.47383,0
+              32.276155,48.4739,0
+              32.276373,48.47399,0
+              32.276807,48.474097,0
+              32.277242,48.474181,0
+              32.277604,48.474234,0
+              32.278116,48.474344,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 40<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=40<br>Текущий Статус: Занят]]></description>
+      <styleUrl>#poly-FF5252-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>40</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=40]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Занят</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.275276,48.474807,0
+              32.275443,48.474357,0
+              32.276365,48.474542,0
+              32.278203,48.474855,0
+              32.278998,48.475049,0
+              32.278786,48.475473,0
+              32.278435,48.475387,0
+              32.278539,48.47516,0
+              32.275624,48.474633,0
+              32.275525,48.474873,0
+              32.275276,48.474807,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 41<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=41<br>Текущий Статус: Занят]]></description>
+      <styleUrl>#poly-FF5252-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>41</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=41]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Занят</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.279771,48.472544,0
+              32.280104,48.472847,0
+              32.280361,48.47306,0
+              32.279758,48.473738,0
+              32.279078,48.47444,0
+              32.278891,48.474652,0
+              32.278682,48.474863,0
+              32.278296,48.474782,0
+              32.278344,48.474614,0
+              32.278296,48.474419,0
+              32.278183,48.474291,0
+              32.278065,48.474191,0
+              32.278902,48.473352,0
+              32.27924,48.473018,0
+              32.279476,48.472687,0
+              32.279771,48.472544,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 42<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=42<br>Текущий Статус: Залежался]]></description>
+      <styleUrl>#poly-FFEA00-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>42</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=42]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Залежался</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.282168,48.474236,0
+              32.281859,48.474547,0
+              32.281505,48.475048,0
+              32.281296,48.475011,0
+              32.281216,48.475018,0
+              32.281173,48.475054,0
+              32.280926,48.475379,0
+              32.280883,48.47542,0
+              32.280821,48.475429,0
+              32.280505,48.475329,0
+              32.281336,48.474046,0
+              32.281382,48.473914,0
+              32.281816,48.474042,0
+              32.282168,48.474236,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 43<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=43<br>Текущий Статус: Недавно обследован]]></description>
+      <styleUrl>#poly-FF5252-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>43</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=43]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Недавно обследован</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.282202,48.474819,0
+              32.281979,48.474743,0
+              32.282263,48.47435,0
+              32.282804,48.474103,0
+              32.282939,48.47425,0
+              32.282463,48.474474,0
+              32.282202,48.474819,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 44<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=44<br>Текущий Статус: Залежался]]></description>
+      <styleUrl>#poly-FFEA00-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>44</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=44]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Залежался</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.28388,48.473189,0
+              32.284055,48.473372,0
+              32.282478,48.474096,0
+              32.282311,48.473907,0
+              32.28388,48.473189,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 45<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=45<br>Текущий Статус: Залежался]]></description>
+      <styleUrl>#poly-FFEA00-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>45</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=45]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Залежался</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.283006,48.473438,0
+              32.282819,48.473236,0
+              32.2837,48.472837,0
+              32.283884,48.473032,0
+              32.283006,48.473438,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 46<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=46<br>Текущий Статус: Недавно обследован]]></description>
+      <styleUrl>#poly-FF5252-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>46</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=46]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Недавно обследован</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.280767,48.473255,0
+              32.278911,48.471544,0
+              32.27942,48.471288,0
+              32.28125,48.473031,0
+              32.280767,48.473255,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 47<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=47<br>Текущий Статус: Залежался]]></description>
+      <styleUrl>#poly-FFEA00-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>47</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=47]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Залежался</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.280662,48.472021,0
+              32.280957,48.471886,0
+              32.281746,48.472627,0
+              32.281459,48.472764,0
+              32.280662,48.472021,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 47А<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=47%D0%90<br>Текущий Статус: Залежался]]></description>
+      <styleUrl>#poly-FFEA00-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>47А</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=47%D0%90]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Залежался</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.280164,48.471042,0
+              32.280883,48.471729,0
+              32.28054,48.47188,0
+              32.279813,48.471195,0
+              32.280164,48.471042,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 48<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=48<br>Текущий Статус: Залежался]]></description>
+      <styleUrl>#poly-FFEA00-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>48</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=48]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Залежался</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.282103,48.472594,0
+              32.281893,48.472418,0
+              32.282848,48.471963,0
+              32.283031,48.472162,0
+              32.282103,48.472594,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 49<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=49<br>Текущий Статус: Занят]]></description>
+      <styleUrl>#poly-FF5252-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>49</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=49]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Занят</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.282241,48.472729,0
+              32.282708,48.472526,0
+              32.282917,48.472739,0
+              32.282486,48.472942,0
+              32.282241,48.472729,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 50<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=50<br>Текущий Статус: Залежался]]></description>
+      <styleUrl>#poly-FFEA00-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>50</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=50]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Залежался</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.282929,48.471955,0
+              32.283676,48.471602,0
+              32.28383,48.471757,0
+              32.283085,48.472106,0
+              32.282929,48.471955,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 51<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=51<br>Текущий Статус: Занят]]></description>
+      <styleUrl>#poly-FF5252-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>51</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=51]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Занят</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.282881,48.473489,0
+              32.281846,48.473946,0
+              32.281379,48.473811,0
+              32.280901,48.473334,0
+              32.282143,48.472764,0
+              32.282881,48.473489,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 52<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=52<br>Текущий Статус: Занят]]></description>
+      <styleUrl>#poly-FF5252-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>52</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=52]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Занят</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.2846509,48.4755002,0
+              32.2867442,48.4743923,0
+              32.2882892,48.4736667,0
+              32.2891582,48.4730479,0
+              32.2914047,48.4712678,0
+              32.2918768,48.4716128,0
+              32.2920688,48.4727963,0
+              32.2905024,48.4745247,0
+              32.2892428,48.4749525,0
+              32.287494,48.4755002,0
+              32.2853321,48.4757314,0
+              32.2846509,48.4755002,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 52А<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=52%D0%90<br>Текущий Статус: Залежался]]></description>
+      <styleUrl>#poly-FFEA00-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>52А</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=52%D0%90]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Залежался</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.29166,48.4712737,0
+              32.2969386,48.4647149,0
+              32.3011443,48.4655971,0
+              32.2918934,48.4714071,0
+              32.29166,48.4712737,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 53<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=53<br>Текущий Статус: Залежался]]></description>
+      <styleUrl>#poly-FFEA00-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>53</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=53]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Залежался</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.2937248,48.4636764,0
+              32.2960315,48.4644518,0
+              32.2936384,48.4676261,0
+              32.2912663,48.4707839,0
+              32.2890347,48.472804,0
+              32.2866743,48.4742977,0
+              32.2866786,48.4738767,0
+              32.2878312,48.4731615,0
+              32.2872518,48.4710062,0
+              32.2893761,48.4695764,0
+              32.2937248,48.4636764,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 53А<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=53%D0%90<br>Текущий Статус: Залежался]]></description>
+      <styleUrl>#poly-FFEA00-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>53А</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=53%D0%90]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Залежался</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.2881922,48.4619375,0
+              32.2931919,48.4634172,0
+              32.2889432,48.4694071,0
+              32.287012,48.4686531,0
+              32.2867545,48.467899,0
+              32.2879562,48.4660921,0
+              32.2866258,48.4654803,0
+              32.2864541,48.4649112,0
+              32.28654,48.464214,0
+              32.2867331,48.4637303,0
+              32.2881922,48.4619375,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 54<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=54<br>Текущий Статус: Залежался]]></description>
+      <styleUrl>#poly-FFEA00-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>54</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=54]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Залежался</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.3045803,48.4539005,0
+              32.3035665,48.4554802,0
+              32.3025794,48.4552027,0
+              32.3036255,48.4536302,0
+              32.3045803,48.4539005,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 55<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=55<br>Текущий Статус: Свободен]]></description>
+      <ExtendedData>
+        <Data name="№">
+          <value>55</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=55]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Свободен</value>
+        </Data>
+      </ExtendedData>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 56<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=56<br>Текущий Статус: Свободен]]></description>
+      <ExtendedData>
+        <Data name="№">
+          <value>56</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=56]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Свободен</value>
+        </Data>
+      </ExtendedData>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 57<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=57<br>Текущий Статус: Свободен]]></description>
+      <ExtendedData>
+        <Data name="№">
+          <value>57</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=57]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Свободен</value>
+        </Data>
+      </ExtendedData>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 58<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=58<br>Текущий Статус: Занят]]></description>
+      <styleUrl>#poly-FF5252-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>58</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=58]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Занят</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.246936,48.495538,0
+              32.248111,48.495188,0
+              32.248403,48.495642,0
+              32.248017,48.495752,0
+              32.247918,48.495576,0
+              32.247086,48.495794,0
+              32.246936,48.495538,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 59<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=59<br>Текущий Статус: Занят]]></description>
+      <styleUrl>#poly-FF5252-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>59</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=59]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Занят</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.2505725,48.4946025,0
+              32.2506986,48.4948175,0
+              32.2497035,48.4950931,0
+              32.249564,48.4948726,0
+              32.2505725,48.4946025,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 60<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=60<br>Текущий Статус: Свободен]]></description>
+      <styleUrl>#poly-0288D1-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>60</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=60]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Свободен</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.2497617,48.4952569,0
+              32.2505957,48.4950503,0
+              32.2507974,48.4953668,0
+              32.24988,48.495578,0
+              32.2497617,48.4952569,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 61<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=61<br>Текущий Статус: Свободен]]></description>
+      <styleUrl>#poly-0288D1-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>61</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=61]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Свободен</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.252211,48.494436,0
+              32.251217,48.494692,0
+              32.251043,48.494429,0
+              32.252046,48.494151,0
+              32.252211,48.494436,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 62<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=62<br>Текущий Статус: Недавно обследован]]></description>
+      <styleUrl>#poly-FF5252-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>62</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=62]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Недавно обследован</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.2525123,48.4940934,0
+              32.2528797,48.4946124,0
+              32.2525713,48.4946942,0
+              32.2522226,48.494168,0
+              32.2525123,48.4940934,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 63<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=63<br>Текущий Статус: Свободен]]></description>
+      <ExtendedData>
+        <Data name="№">
+          <value>63</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=63]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Свободен</value>
+        </Data>
+      </ExtendedData>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 63<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=63<br>Текущий Статус: Свободен]]></description>
+      <styleUrl>#poly-0288D1-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>63</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=63]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Свободен</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.253074,48.4939522,0
+              32.2534173,48.4944542,0
+              32.2531577,48.4945324,0
+              32.2528165,48.4940119,0
+              32.253074,48.4939522,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 64<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=64<br>Текущий Статус: Свободен]]></description>
+      <styleUrl>#poly-0288D1-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>64</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=64]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Свободен</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.2485039,48.4991108,0
+              32.2489035,48.4997773,0
+              32.24863,48.4998395,0
+              32.248241,48.4991765,0
+              32.2485039,48.4991108,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 65<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=65<br>Текущий Статус: Занят]]></description>
+      <styleUrl>#poly-FF5252-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>65</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=65]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Занят</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.248259,48.499598,0
+              32.24832,48.499605,0
+              32.248368,48.499628,0
+              32.248406,48.499656,0
+              32.248802,48.500329,0
+              32.248421,48.500441,0
+              32.247919,48.499694,0
+              32.248259,48.499598,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 66<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=66<br>Текущий Статус: Занят]]></description>
+      <styleUrl>#poly-FF5252-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>66</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=66]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Занят</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.24905,48.500581,0
+              32.248672,48.499936,0
+              32.249018,48.499847,0
+              32.249398,48.50051,0
+              32.24905,48.500581,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 67<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=67<br>Текущий Статус: Занят]]></description>
+      <styleUrl>#poly-FF5252-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>67</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=67]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Занят</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.249706,48.500719,0
+              32.249325,48.500058,0
+              32.249652,48.499959,0
+              32.250054,48.500666,0
+              32.249706,48.500719,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 68<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=68<br>Текущий Статус: Занят]]></description>
+      <styleUrl>#poly-FF5252-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>68</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=68]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Занят</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.250483,48.50091,0
+              32.250041,48.500287,0
+              32.250363,48.500175,0
+              32.250811,48.50084,0
+              32.250483,48.50091,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 69<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=69<br>Текущий Статус: Занят]]></description>
+      <styleUrl>#poly-FF5252-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>69</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=69]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Занят</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.250743,48.50098,0
+              32.250883,48.500776,0
+              32.251851,48.501062,0
+              32.251701,48.501275,0
+              32.250743,48.50098,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 70<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=70<br>Текущий Статус: Залежался]]></description>
+      <ExtendedData>
+        <Data name="№">
+          <value>70</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=70]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Залежался</value>
+        </Data>
+      </ExtendedData>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 71<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=71<br>Текущий Статус: Занят]]></description>
+      <ExtendedData>
+        <Data name="№">
+          <value>71</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=71]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Занят</value>
+        </Data>
+      </ExtendedData>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 71<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=71<br>Текущий Статус: Занят]]></description>
+      <styleUrl>#poly-FF5252-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>71</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=71]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Занят</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.2467652,48.4955282,0
+              32.248003,48.4975333,0
+              32.242321,48.4990348,0
+              32.2412257,48.4972042,0
+              32.2467652,48.4955282,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 72<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=72<br>Текущий Статус: Недавно обследован]]></description>
+      <ExtendedData>
+        <Data name="№">
+          <value>72</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=72]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Недавно обследован</value>
+        </Data>
+      </ExtendedData>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 72<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=72<br>Текущий Статус: Недавно обследован]]></description>
+      <styleUrl>#poly-FF5252-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>72</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=72]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Недавно обследован</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.2391208,48.4913913,0
+              32.2425283,48.4966555,0
+              32.2411121,48.4970991,0
+              32.237799,48.4917894,0
+              32.2391208,48.4913913,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 73<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=73<br>Текущий Статус: Занят]]></description>
+      <styleUrl>#poly-FF5252-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>73</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=73]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Занят</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.239318,48.491377,0
+              32.240563,48.491015,0
+              32.241668,48.492735,0
+              32.242795,48.494499,0
+              32.243873,48.496212,0
+              32.242618,48.496582,0
+              32.241573,48.494864,0
+              32.240436,48.493118,0
+              32.239318,48.491377,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 74<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=74<br>Текущий Статус: Занят]]></description>
+      <ExtendedData>
+        <Data name="№">
+          <value>74</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=74]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Занят</value>
+        </Data>
+      </ExtendedData>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 75<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=75<br>Текущий Статус: Занят]]></description>
+      <ExtendedData>
+        <Data name="№">
+          <value>75</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=75]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Занят</value>
+        </Data>
+      </ExtendedData>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 76<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=76<br>Текущий Статус: Недавно обследован]]></description>
+      <styleUrl>#poly-FF5252-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>76</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=76]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Недавно обследован</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.244885,48.489819,0
+              32.24746,48.489108,0
+              32.250239,48.488319,0
+              32.250497,48.488802,0
+              32.24775,48.489556,0
+              32.248791,48.49117,0
+              32.246205,48.491888,0
+              32.244885,48.489819,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 77<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=77<br>Текущий Статус: Недавно обследован]]></description>
+      <styleUrl>#poly-FF5252-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>77</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=77]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Недавно обследован</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.248124,48.494982,0
+              32.246842,48.492945,0
+              32.24946,48.492234,0
+              32.250136,48.493272,0
+              32.250769,48.494268,0
+              32.248124,48.494982,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 78<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=78<br>Текущий Статус: Занят]]></description>
+      <styleUrl>#poly-FF5252-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>78</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=78]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Занят</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.2453527,48.4958246,0
+              32.2421095,48.4905925,0
+              32.2447059,48.489853,0
+              32.2479759,48.4950318,0
+              32.2453527,48.4958246,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 79<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=79<br>Текущий Статус: Занят]]></description>
+      <styleUrl>#poly-FF5252-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>79</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=79]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Занят</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.2431877,48.4901129,0
+              32.2377468,48.491617,0
+              32.2367329,48.4899176,0
+              32.2388626,48.4884386,0
+              32.2431877,48.4901129,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 80<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=80<br>Текущий Статус: Недавно обследован]]></description>
+      <styleUrl>#poly-FF5252-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>80</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=80]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Недавно обследован</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.243399,48.4901,0
+              32.241791,48.489448,0
+              32.240106,48.48879,0
+              32.238883,48.488326,0
+              32.239701,48.487761,0
+              32.2405,48.487146,0
+              32.241138,48.486702,0
+              32.241272,48.48662,0
+              32.241396,48.486588,0
+              32.241567,48.486606,0
+              32.241712,48.48667,0
+              32.243617,48.487434,0
+              32.245414,48.488124,0
+              32.247087,48.488771,0
+              32.247302,48.488883,0
+              32.247428,48.488992,0
+              32.246932,48.489118,0
+              32.246149,48.489317,0
+              32.244751,48.489724,0
+              32.243399,48.4901,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 81<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=81<br>Текущий Статус: Занят]]></description>
+      <styleUrl>#poly-FF5252-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>81</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=81]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Занят</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.247508,48.488931,0
+              32.247434,48.488871,0
+              32.24733,48.488809,0
+              32.247119,48.4887,0
+              32.245405,48.48803,0
+              32.243624,48.487341,0
+              32.241543,48.486505,0
+              32.241682,48.48637,0
+              32.242337,48.485894,0
+              32.243037,48.485352,0
+              32.244877,48.486044,0
+              32.246529,48.486694,0
+              32.246637,48.486704,0
+              32.248375,48.487393,0
+              32.250137,48.488063,0
+              32.250137,48.488213,0
+              32.247508,48.488931,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 82<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=82<br>Текущий Статус: Занят]]></description>
+      <styleUrl>#poly-FF5252-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>82</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=82]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Занят</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.253796,48.487158,0
+              32.253646,48.487253,0
+              32.253379,48.487337,0
+              32.252252,48.487641,0
+              32.250439,48.488139,0
+              32.25031,48.48784,0
+              32.250128,48.487179,0
+              32.249838,48.487236,0
+              32.249602,48.487456,0
+              32.248787,48.48715,0
+              32.248497,48.48698,0
+              32.248304,48.486745,0
+              32.249409,48.484853,0
+              32.252456,48.484619,0
+              32.253324,48.48633,0
+              32.253452,48.486527,0
+              32.253554,48.486728,0
+              32.253796,48.487158,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 83<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=83<br>Текущий Статус: Свободен]]></description>
+      <styleUrl>#poly-0288D1-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>83</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=83]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Свободен</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.243333,48.485361,0
+              32.244788,48.483593,0
+              32.246805,48.484532,0
+              32.248865,48.48483,0
+              32.248028,48.486921,0
+              32.249557,48.487532,0
+              32.249449,48.487671,0
+              32.243333,48.485361,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 84<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=84<br>Текущий Статус: Свободен]]></description>
+      <styleUrl>#poly-0288D1-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>84</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=84]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Свободен</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.241424,48.486371,0
+              32.240726,48.485965,0
+              32.240083,48.485599,0
+              32.239777,48.485635,0
+              32.238323,48.484764,0
+              32.237309,48.484223,0
+              32.24086,48.481805,0
+              32.24453,48.48353,0
+              32.243146,48.48529,0
+              32.242958,48.485222,0
+              32.242164,48.485859,0
+              32.241424,48.486371,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 85<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=85<br>Текущий Статус: Свободен]]></description>
+      <styleUrl>#poly-0288D1-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>85</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=85]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Свободен</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.235292,48.486156,0
+              32.235356,48.486074,0
+              32.23623,48.485413,0
+              32.237577,48.484453,0
+              32.239717,48.485722,0
+              32.235586,48.48847,0
+              32.235292,48.486156,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 86<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=86<br>Текущий Статус: Свободен]]></description>
+      <styleUrl>#poly-0288D1-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>86</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=86]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Свободен</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.236631,48.489746,0
+              32.235869,48.488481,0
+              32.239914,48.485676,0
+              32.240059,48.485676,0
+              32.241279,48.486461,0
+              32.239485,48.487729,0
+              32.237887,48.488859,0
+              32.236631,48.489746,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 87<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=87<br>Текущий Статус: Свободен]]></description>
+      <styleUrl>#poly-0288D1-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value>87</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=87]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Свободен</value>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.258647,48.493636,0
+              32.258999,48.494294,0
+              32.258185,48.494485,0
+              32.258045,48.494207,0
+              32.258497,48.494094,0
+              32.258299,48.493729,0
+              32.258647,48.493636,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 88<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=88<br>Текущий Статус: Свободен]]></description>
+      <ExtendedData>
+        <Data name="№">
+          <value>88</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=88]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Свободен</value>
+        </Data>
+      </ExtendedData>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 89<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=89<br>Текущий Статус: Свободен]]></description>
+      <ExtendedData>
+        <Data name="№">
+          <value>89</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=89]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Свободен</value>
+        </Data>
+      </ExtendedData>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 90<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=90<br>Текущий Статус: Свободен]]></description>
+      <ExtendedData>
+        <Data name="№">
+          <value>90</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=90]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Свободен</value>
+        </Data>
+      </ExtendedData>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 91<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=91<br>Текущий Статус: Занят]]></description>
+      <ExtendedData>
+        <Data name="№">
+          <value>91</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=91]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Занят</value>
+        </Data>
+      </ExtendedData>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 92<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=92<br>Текущий Статус: Свободен]]></description>
+      <ExtendedData>
+        <Data name="№">
+          <value>92</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=92]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Свободен</value>
+        </Data>
+      </ExtendedData>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 93<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=93<br>Текущий Статус: Свободен]]></description>
+      <ExtendedData>
+        <Data name="№">
+          <value>93</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=93]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Свободен</value>
+        </Data>
+      </ExtendedData>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 94<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=94<br>Текущий Статус: Свободен]]></description>
+      <ExtendedData>
+        <Data name="№">
+          <value>94</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=94]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Свободен</value>
+        </Data>
+      </ExtendedData>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 95<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=95<br>Текущий Статус: Свободен]]></description>
+      <ExtendedData>
+        <Data name="№">
+          <value>95</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=95]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Свободен</value>
+        </Data>
+      </ExtendedData>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 96<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=96<br>Текущий Статус: Свободен]]></description>
+      <ExtendedData>
+        <Data name="№">
+          <value>96</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=96]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Свободен</value>
+        </Data>
+      </ExtendedData>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 97<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=97<br>Текущий Статус: Свободен]]></description>
+      <ExtendedData>
+        <Data name="№">
+          <value>97</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=97]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Свободен</value>
+        </Data>
+      </ExtendedData>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 98<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=98<br>Текущий Статус: Свободен]]></description>
+      <ExtendedData>
+        <Data name="№">
+          <value>98</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=98]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Свободен</value>
+        </Data>
+      </ExtendedData>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 99<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=99<br>Текущий Статус: Свободен]]></description>
+      <ExtendedData>
+        <Data name="№">
+          <value>99</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=99]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Свободен</value>
+        </Data>
+      </ExtendedData>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 100<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=100<br>Текущий Статус: Свободен]]></description>
+      <ExtendedData>
+        <Data name="№">
+          <value>100</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=100]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Свободен</value>
+        </Data>
+      </ExtendedData>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 101<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=101<br>Текущий Статус: Свободен]]></description>
+      <ExtendedData>
+        <Data name="№">
+          <value>101</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=101]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Свободен</value>
+        </Data>
+      </ExtendedData>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 102<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=102<br>Текущий Статус: Свободен]]></description>
+      <ExtendedData>
+        <Data name="№">
+          <value>102</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=102]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Свободен</value>
+        </Data>
+      </ExtendedData>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 103<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=103<br>Текущий Статус: Свободен]]></description>
+      <ExtendedData>
+        <Data name="№">
+          <value>103</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=103]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Свободен</value>
+        </Data>
+      </ExtendedData>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 104<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=104<br>Текущий Статус: Занят]]></description>
+      <ExtendedData>
+        <Data name="№">
+          <value>104</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=104]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Занят</value>
+        </Data>
+      </ExtendedData>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 105<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=105<br>Текущий Статус: Свободен]]></description>
+      <ExtendedData>
+        <Data name="№">
+          <value>105</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=105]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Свободен</value>
+        </Data>
+      </ExtendedData>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 106<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=106<br>Текущий Статус: Свободен]]></description>
+      <ExtendedData>
+        <Data name="№">
+          <value>106</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=106]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Свободен</value>
+        </Data>
+      </ExtendedData>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 107<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=107<br>Текущий Статус: Свободен]]></description>
+      <ExtendedData>
+        <Data name="№">
+          <value>107</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=107]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Свободен</value>
+        </Data>
+      </ExtendedData>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 108<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=108<br>Текущий Статус: Свободен]]></description>
+      <ExtendedData>
+        <Data name="№">
+          <value>108</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=108]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Свободен</value>
+        </Data>
+      </ExtendedData>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 109<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=109<br>Текущий Статус: Свободен]]></description>
+      <ExtendedData>
+        <Data name="№">
+          <value>109</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=109]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Свободен</value>
+        </Data>
+      </ExtendedData>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 110<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=110<br>Текущий Статус: Свободен]]></description>
+      <ExtendedData>
+        <Data name="№">
+          <value>110</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=110]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Свободен</value>
+        </Data>
+      </ExtendedData>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 111<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=111<br>Текущий Статус: Свободен]]></description>
+      <ExtendedData>
+        <Data name="№">
+          <value>111</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=111]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Свободен</value>
+        </Data>
+      </ExtendedData>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 112<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=112<br>Текущий Статус: Свободен]]></description>
+      <ExtendedData>
+        <Data name="№">
+          <value>112</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=112]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Свободен</value>
+        </Data>
+      </ExtendedData>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 113<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=113<br>Текущий Статус: Свободен]]></description>
+      <ExtendedData>
+        <Data name="№">
+          <value>113</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=113]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Свободен</value>
+        </Data>
+      </ExtendedData>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 114<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=114<br>Текущий Статус: Свободен]]></description>
+      <ExtendedData>
+        <Data name="№">
+          <value>114</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=114]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Свободен</value>
+        </Data>
+      </ExtendedData>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 115<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=115<br>Текущий Статус: Свободен]]></description>
+      <ExtendedData>
+        <Data name="№">
+          <value>115</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=115]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Свободен</value>
+        </Data>
+      </ExtendedData>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 116<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=116<br>Текущий Статус: Свободен]]></description>
+      <ExtendedData>
+        <Data name="№">
+          <value>116</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=116]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Свободен</value>
+        </Data>
+      </ExtendedData>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 117<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=117<br>Текущий Статус: Свободен]]></description>
+      <ExtendedData>
+        <Data name="№">
+          <value>117</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=117]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Свободен</value>
+        </Data>
+      </ExtendedData>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 118<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=118<br>Текущий Статус: Свободен]]></description>
+      <ExtendedData>
+        <Data name="№">
+          <value>118</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=118]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Свободен</value>
+        </Data>
+      </ExtendedData>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 119<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=119<br>Текущий Статус: Свободен]]></description>
+      <ExtendedData>
+        <Data name="№">
+          <value>119</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=119]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Свободен</value>
+        </Data>
+      </ExtendedData>
+    </Placemark>
+    <Placemark>
+      <name/>
+      <description><![CDATA[№: 120<br>Ссылка для заметки: https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=120<br>Текущий Статус: Свободен]]></description>
+      <ExtendedData>
+        <Data name="№">
+          <value>120</value>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value><![CDATA[https://docs.google.com/forms/d/e/1FAIpQLSdNgDHXeuN88hL7R9mCcYFsakhlxts21pkpkxJgxhnowiD17Q/viewform?usp=pp_url&entry.1003404922=120]]></value>
+        </Data>
+        <Data name="Текущий Статус">
+          <value>Свободен</value>
+        </Data>
+      </ExtendedData>
+    </Placemark>
+    <Placemark>
+      <name>новый1</name>
+      <description><![CDATA[№: <br>Ссылка для заметки: <br>Текущий Статус: ]]></description>
+      <styleUrl>#poly-BDBDBD-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value/>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value/>
+        </Data>
+        <Data name="Текущий Статус">
+          <value/>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.2425106,48.4991621,0
+              32.2466266,48.4980246,0
+              32.2476604,48.4994077,0
+              32.2433299,48.5004934,0
+              32.2425106,48.4991621,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>новый2</name>
+      <description><![CDATA[№: <br>Ссылка для заметки: <br>Текущий Статус: ]]></description>
+      <styleUrl>#poly-BDBDBD-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value/>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value/>
+        </Data>
+        <Data name="Текущий Статус">
+          <value/>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.240752,48.4909955,0
+              32.2419428,48.4906385,0
+              32.2451801,48.495818,0
+              32.2440291,48.4961541,0
+              32.240752,48.4909955,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>новый3</name>
+      <description><![CDATA[№: <br>Ссылка для заметки: <br>Текущий Статус: ]]></description>
+      <styleUrl>#poly-BDBDBD-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value/>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value/>
+        </Data>
+        <Data name="Текущий Статус">
+          <value/>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.2506634,48.4888499,0
+              32.2534967,48.4934755,0
+              32.2509851,48.49418,0
+              32.248025,48.4895545,0
+              32.2506634,48.4888499,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>новый 4</name>
+      <description><![CDATA[№: <br>Ссылка для заметки: <br>Текущий Статус: ]]></description>
+      <styleUrl>#poly-BDBDBD-1200-76</styleUrl>
+      <ExtendedData>
+        <Data name="№">
+          <value/>
+        </Data>
+        <Data name="Ссылка для заметки">
+          <value/>
+        </Data>
+        <Data name="Текущий Статус">
+          <value/>
+        </Data>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <tessellate>1</tessellate>
+            <coordinates>
+              32.2803854,48.4732333,0
+              32.2808975,48.4736342,0
+              32.2793798,48.4753231,0
+              32.2790579,48.4751841,0
+              32.2789897,48.4747832,0
+              32.2803854,48.4732333,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+  </Document>
+</kml>

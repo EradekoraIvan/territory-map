@@ -1,14 +1,59 @@
-import React, { useState, useEffect } from 'react';
-import { MapContainer, TileLayer, Polygon, Popup, useMapEvents } from 'react-leaflet';
-import { INITIAL_ZOOM, INITIAL_TERRITORIES } from './territoriesData';
+import React, { useState, useEffect, useRef } from 'react';
+import { MapContainer, TileLayer, Polygon, Popup, useMapEvents, Marker, useMap } from 'react-leaflet';
+import L from 'leaflet';
+import { INITIAL_ZOOM, INITIAL_TERRITORIES, INITIAL_CENTER } from './territoriesData';
 import HelpModal from './components/HelpModal';
 import BottomSheet from './components/BottomSheet';
 import TerritoryModal from './components/TerritoryModal';
 import AuthScreen from './components/AuthScreen';
 import { getStoredSession, clearSession } from './services/api';
-import { LogOut } from 'lucide-react';
+import { LogOut, LocateFixed } from 'lucide-react';
 import './App.css';
 
+function MapAutoFocus({ territories, isReady, flyToTarget, onArrived }) {
+  const map = useMap();
+  const didFly = useRef(false);
+
+  useEffect(() => {
+    if (!isReady || didFly.current || !territories?.length) return;
+
+    const mine = territories.filter(t => t.status === 'mine' && (t.polygon || t.coords)?.length);
+    const target = mine.length > 0 ? mine : territories.filter(t => (t.polygon || t.coords)?.length);
+    if (!target.length) return;
+
+    const timer = setTimeout(() => {
+      didFly.current = true;
+      map.invalidateSize();
+      if (mine.length > 0) {
+        const bounds = L.latLngBounds(mine.flatMap(t => (t.polygon || t.coords)));
+        map.flyToBounds(bounds, {
+          padding: [50, 50],
+          maxZoom: 16,
+          duration: 0.9
+        });
+      }
+      if (onArrived) {
+        setTimeout(() => onArrived(), 950);
+      }
+    }, 400);
+
+    return () => clearTimeout(timer);
+  }, [isReady, territories, map, onArrived]);
+
+  useEffect(() => {
+    if (!flyToTarget) return;
+    if (flyToTarget.territory) {
+      const pts = flyToTarget.territory.polygon || flyToTarget.territory.coords;
+      if (pts?.length) {
+        map.flyToBounds(L.latLngBounds(pts), { padding: [50, 50], maxZoom: 16, duration: 0.9 });
+      }
+    } else if (flyToTarget.coords) {
+      map.flyTo(flyToTarget.coords, 16, { duration: 0.9 });
+    }
+  }, [flyToTarget, map]);
+
+  return null;
+}
 
 function AutoClosePopup() {
   const map = useMapEvents({
@@ -18,9 +63,11 @@ function AutoClosePopup() {
   });
   return null;
 }
-
-
 export default function App() {
+  const [userPos, setUserPos] = useState(null);
+  const [flyToTarget, setFlyToTarget] = useState(null);
+  const [isMapReady, setIsMapReady] = useState(false);
+  const [isCameraArrived, setIsCameraArrived] = useState(false);
   const [session, setSession] = useState(() => getStoredSession());
   const [territories, setTerritories] = useState(INITIAL_TERRITORIES);
   const [selectedTerritory, setSelectedTerritory] = useState(null);
@@ -28,6 +75,15 @@ export default function App() {
   const [isCollapsed, setIsCollapsed] = useState(true);
   const [requestSent, setRequestSent] = useState({});
   const [showTapHint, setShowTapHint] = useState(false);
+
+  useEffect(() => {
+    const watchId = navigator.geolocation.watchPosition(
+      (pos) => setUserPos([pos.coords.latitude, pos.coords.longitude]),
+      (err) => console.error(err),
+      { enableHighAccuracy: true }
+    );
+    return () => navigator.geolocation.clearWatch(watchId);
+  }, []);
 
   const closeMapPopup = () => {
     const closeBtn = document.querySelector('.leaflet-popup-close-button');
@@ -120,7 +176,7 @@ export default function App() {
           </button>
         </div>
       )}
-      <button
+        <button
         onClick={() => {
           clearSession();
           setSession(null);
@@ -132,21 +188,49 @@ export default function App() {
       </button>
 
       <button
-        onClick={() => setIsHelpOpen(true)}
-        title="Справка и правила"
-        style={{ position: 'fixed', top: '16px', right: '16px', zIndex: 1050, width: '44px', height: '44px', borderRadius: '50%', background: 'linear-gradient(180deg, rgba(102, 71, 154, 0.90) 0%, rgba(84, 57, 128, 0.94) 100%)', color: '#ffffff', border: '1px solid rgba(255, 255, 255, 0.45)', boxShadow: '0 4px 12px rgba(46, 26, 71, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.5)', fontSize: '20px', fontWeight: '800', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+        onClick={() => { if (userPos) setFlyToTarget({ coords: userPos, ts: Date.now() }); }}
+        style={{ position: 'fixed', top: '16px', right: '68px', zIndex: 1050, width: '44px', height: '44px', borderRadius: '50%', background: 'rgba(248, 247, 252, 0.82)', backdropFilter: 'blur(12px) saturate(140%)', WebkitBackdropFilter: 'blur(12px) saturate(140%)', border: '1px solid rgba(255, 255, 255, 0.85)', boxShadow: '0 4px 14px rgba(88, 60, 135, 0.22)', color: '#583c87', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', padding: 0 }}
       >
-        ?
+        <LocateFixed size={20} strokeWidth={2.2} />
       </button>
+      <button
+        type="button"
+        onClick={(e) => {
+          e.stopPropagation();
+          clearSession();
+          setSession(null);
+        }}
+        title="Выйти"
+        style={{ position: 'fixed', top: '16px', left: '16px', zIndex: 1100, pointerEvents: 'auto', width: '44px', height: '44px', borderRadius: '50%', background: 'rgba(248, 247, 252, 0.82)', backdropFilter: 'blur(12px) saturate(140%)', WebkitBackdropFilter: 'blur(12px) saturate(140%)', border: '1px solid rgba(255, 255, 255, 0.85)', boxShadow: '0 4px 14px rgba(88, 60, 135, 0.22)', color: '#583c87', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', padding: 0 }}
+      >
+        <LogOut size={18} strokeWidth={2.2} />
+      </button>
+      <button
+        onClick={() => setIsHelpOpen(true)}
+        title="Инструкция"
+        style={{ position: 'fixed', top: '16px', right: '16px', zIndex: 1050, width: '44px', height: '44px', borderRadius: '50%', background: 'rgba(248, 247, 252, 0.82)', backdropFilter: 'blur(12px) saturate(140%)', WebkitBackdropFilter: 'blur(12px) saturate(140%)', border: '1px solid rgba(255, 255, 255, 0.85)', boxShadow: '0 4px 14px rgba(88, 60, 135, 0.22)', color: '#583c87', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', padding: 0 }}
+      >
+        <span style={{ fontSize: '19px', fontWeight: '800', lineHeight: 1 }}>?</span>
+      </button>
+
       <div className="map-wrapper">
-        <MapContainer center={[48.4647, 35.0462]} zoom={INITIAL_ZOOM} style={{ width: '100%', height: '100%' }} zoomControl={false}>
-          <TileLayer attribution='&copy; OpenStreetMap contributors' url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
+        <MapContainer center={[48.4945, 32.2625]} zoom={14} style={{ width: '100%', height: '100%' }} zoomControl={false} whenReady={() => setIsMapReady(true)}>
+          <TileLayer 
+            attribution='&copy; OpenStreetMap contributors' 
+            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" 
+            updateWhenZooming={true} 
+            keepBuffer={4} 
+          />
           <AutoClosePopup />
+          <MapAutoFocus territories={territories} isReady={isMapReady && !isHelpOpen && !showTapHint} flyToTarget={flyToTarget} onArrived={() => setIsCameraArrived(true)} />
+          {userPos && (
+            <Marker position={userPos} icon={L.divIcon({ className: 'gps-sonar-box', html: '<div class="gps-sonar-dot"></div><div class="gps-sonar-ring"></div>' })} />
+          )}
           {territories.map((t) => {
             let fillColor = '#3b82f6';
             let color = '#2563eb';
             let className = '';
-            if (!isHelpOpen && !showTapHint) {
+            if (isCameraArrived) {
               if (t.status === 'stale') {
                 fillColor = '#f59e0b';
                 color = '#d97706';
@@ -172,7 +256,7 @@ export default function App() {
               }
             }
             return (
-              <Polygon key={`${t.id}-${!isHelpOpen && !showTapHint ? 'pulse' : 'idle'}`} positions={t.polygon} pathOptions={{ color, fillColor, fillOpacity: 0.4, weight: 2 }} className={className}>
+              <Polygon key={`${t.id}-${isCameraArrived ? 'pulse' : 'idle'}`} positions={t.polygon} pathOptions={{ color, fillColor, fillOpacity: 0.38, weight: 1.5 }} className={className}>
                 <Popup>
                   <div style={{ fontWeight: 'bold', fontSize: '14px' }}>{t.title || t.name}</div>
                   <div style={{ fontSize: '12px', color: '#475569', marginTop: '2px' }}>{t.areaName || t.district}</div>
@@ -200,6 +284,7 @@ export default function App() {
           requestSent={!!requestSent[selectedTerritory.id]}
           myCount={myTerritories.length}
           onSwitchTerritory={handleNextTerritory}
+          onFocusTerritory={(t) => setFlyToTarget({ territory: t, ts: Date.now() })}
         />
       )}
       {isHelpOpen && <HelpModal isOpen={isHelpOpen} onClose={handleCloseHelp} />}
