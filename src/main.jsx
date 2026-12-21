@@ -1,3 +1,4 @@
+import { playGlassTap } from './services/sound';
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import 'leaflet/dist/leaflet.css'
@@ -10,3 +11,7 @@ createRoot(document.getElementById('root')).render(
   </StrictMode>,
 )
 
+
+document.addEventListener('pointerdown', (e) => {
+  if (e.target.closest('button')) playGlassTap();
+}, { passive: true });
