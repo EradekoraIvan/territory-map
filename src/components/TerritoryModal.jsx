@@ -163,12 +163,11 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
             return;
           }
           e.stopPropagation(); 
-          if (activeTab && !isMinimized) setActiveTab(null); 
+          if (e.target === e.currentTarget && activeTab && !isMinimized) setActiveTab(null); 
           if (expandedNoteId && !isMinimized) setExpandedNoteId(null);
               setNotes(prev => prev.filter(n => n.text.trim().length > 0));
             }} 
-        onTouchStart={handleTouchStart}
-        onTouchEnd={isMinimized ? handleSwipeUp : handleSwipeDown}
+        onTouchEnd={isMinimized ? handleSwipeUp : undefined}
         style={{ 
           backgroundColor: 'rgba(237, 233, 254, 0.78)', 
           backdropFilter: 'blur(22px)', 
