@@ -190,8 +190,8 @@ export default function App() {
 
       <button
         className="top-glass-circle-btn"
-        onClick={() => {
-          if (userPos) setFlyToTarget({ coords: userPos, ts: Date.now() });
+        onClick={(e) => {
+          e.stopPropagation();
           if (navigator.geolocation) {
             navigator.geolocation.getCurrentPosition(
               (pos) => {
@@ -199,8 +199,11 @@ export default function App() {
                 setUserPos(c);
                 setFlyToTarget({ coords: c, ts: Date.now() });
               },
-              () => {},
-              { enableHighAccuracy: true, timeout: 10000 }
+              (err) => {
+                if (userPos) setFlyToTarget({ coords: userPos, ts: Date.now() });
+                else alert('Safari blocked GPS (' + err.code + '). Check iPhone Settings -> Privacy -> Location Services -> Safari Websites.');
+              },
+              { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 }
             );
           }
         }}

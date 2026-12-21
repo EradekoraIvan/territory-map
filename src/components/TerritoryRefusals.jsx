@@ -43,7 +43,7 @@ export default function TerritoryRefusals({ refusals = [], onAddRefusal, onDelet
         </div>
       )}
       <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-        <input 
+        <input autoFocus onClick={(e) => e.stopPropagation()} 
           type="text" 
           placeholder="Адрес (улица, дом, кв.)" 
           value={refAddress} 
@@ -51,7 +51,7 @@ export default function TerritoryRefusals({ refusals = [], onAddRefusal, onDelet
           onFocus={onInputFocus} 
           style={{ width: '100%', boxSizing: 'border-box', padding: '9px', borderRadius: '8px', border: '1px solid #fda4af', fontSize: '14px' }} 
         />
-        <input 
+        <input autoFocus onClick={(e) => e.stopPropagation()} 
           type="text" 
           placeholder="Короткая заметка" 
           value={refNote} 

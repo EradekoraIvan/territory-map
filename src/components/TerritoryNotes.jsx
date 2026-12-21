@@ -48,6 +48,12 @@ export default function TerritoryNotes({ notes, setNotes, expandedNoteId, setExp
                 {isExpanded ? (
                   <textarea
                     autoFocus
+                    onBlur={() => {
+                      setTimeout(() => {
+                        setExpandedNoteId(null);
+                        setNotes((prev) => prev.filter((item) => item.text.trim().length > 0));
+                      }, 120);
+                    }}
                     rows={1}
                     ref={(el) => autoResizeTextarea(el)}
                     onFocus={(e) => {
