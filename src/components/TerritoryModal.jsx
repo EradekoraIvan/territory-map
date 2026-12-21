@@ -144,7 +144,7 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
       onClick={() => { if (!isMinimized) setIsMinimized(true); }} 
       style={{ 
         position: 'fixed', 
-        inset: 0, 
+        top: 0, left: 0, right: 0, bottom: 0, 
         pointerEvents: 'none',
         backgroundColor: isMinimized || !isVisible ? 'rgba(15, 23, 42, 0)' : 'rgba(15, 23, 42, 0.45)', 
         opacity: isClosing ? 0 : 1,
@@ -175,8 +175,8 @@ export default function TerritoryModal({ territory, onClose, onRequest, requestS
           color: '#0f172a', 
           width: '100%', 
           maxWidth: '600px', 
-          height: isMinimized ? '58px' : (isMine ? '82dvh' : 'auto'), 
-          maxHeight: '92dvh', 
+          height: isMinimized ? '58px' : (isMine ? '82vh' : 'auto'), 
+          maxHeight: '92vh', 
           borderTopLeftRadius: '18px', 
           borderTopRightRadius: '18px', 
           borderBottomLeftRadius: 0,

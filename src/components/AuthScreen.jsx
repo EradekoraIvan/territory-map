@@ -149,7 +149,7 @@ export default function AuthScreen({ onAuthenticated }) {
     setStep('form');
   };
   return (
-    <div style={{ minHeight: '100dvh', backgroundColor: '#f8fafc', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px', boxSizing: 'border-box', fontFamily: 'system-ui, -apple-system, sans-serif' }}>
+    <div style={{ minHeight: '100vh', backgroundColor: '#f8fafc', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px', boxSizing: 'border-box', fontFamily: 'system-ui, -apple-system, sans-serif' }}>
       <div style={{ width: '100%', maxWidth: '400px', backgroundColor: '#ffffff', borderRadius: '20px', padding: '24px 20px', boxShadow: '0 10px 30px rgba(0, 0, 0, 0.08)', border: '1px solid #e2e8f0', display: 'flex', flexDirection: 'column', gap: '20px' }}>
         
         {/* Header / Logo */}
