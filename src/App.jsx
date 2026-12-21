@@ -65,6 +65,7 @@ function AutoClosePopup() {
 }
 export default function App() {
   const [userPos, setUserPos] = useState(null);
+  const [geoToast, setGeoToast] = useState('');
   const [mapStyle, setMapStyle] = useState('scheme');
   const [flyToTarget, setFlyToTarget] = useState(null);
   const [isMapReady, setIsMapReady] = useState(false);
@@ -192,7 +193,13 @@ export default function App() {
                 setFlyToTarget({ coords: c, ts: Date.now() });
               },
               (err) => {
-                if (!userPos) alert('Safari blocked GPS (' + err.code + '). Check iPhone Settings -> Privacy -> Location Services -> Safari Websites.');
+                if (!userPos) {
+                  const msg = err.code === 1
+                    ? 'Доступ к геопозиции закрыт. Разрешите его в настройках браузера или телефона'
+                    : 'Не удалось определить локацию. Попробуйте ещё раз';
+                  setGeoToast(msg);
+                  setTimeout(() => setGeoToast(''), 4000);
+                }
               },
               { enableHighAccuracy: false, timeout: 10000, maximumAge: 15000 }
             );
@@ -232,6 +239,35 @@ export default function App() {
       >
         <Layers size={19} strokeWidth={2.2} />
       </button>
+      {geoToast && (
+        <div
+          onClick={() => setGeoToast('')}
+          style={{
+            position: 'fixed',
+            top: '72px',
+            left: '50%',
+            transform: 'translateX(-50%)',
+            maxWidth: '300px',
+            width: 'calc(100% - 140px)',
+            padding: '10px 14px',
+            borderRadius: '14px',
+            background: 'rgba(248, 247, 252, 0.92)',
+            backdropFilter: 'blur(14px)',
+            WebkitBackdropFilter: 'blur(14px)',
+            border: '1px solid rgba(255, 255, 255, 0.95)',
+            boxShadow: '0 8px 24px rgba(46, 16, 101, 0.22)',
+            color: '#1e1b4b',
+            fontSize: '12.5px',
+            fontWeight: '600',
+            lineHeight: '1.35',
+            textAlign: 'center',
+            zIndex: 1150,
+            cursor: 'pointer'
+          }}
+        >
+          {geoToast}
+        </div>
+      )}
       <div className="map-wrapper">
         <MapContainer center={[48.4945, 32.2625]} zoom={14} style={{ width: '100%', height: '100%' }} zoomControl={false} whenReady={() => setIsMapReady(true)}>
           {mapStyle === 'scheme' ? (
